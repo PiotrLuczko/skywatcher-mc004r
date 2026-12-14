@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Pomocnik do prowadzenia ścieżek Freeroutingiem.
+"""Helper for routing with Freerouting.
 
-  python3 route.py prep   <plik.kicad_pcb>   -> eksport <plik>.dsn (wejście autoroutera)
-  python3 route.py auto   <plik.kicad_pcb> [przebiegi]  -> Freerouting (X.dsn -> X.ses), domyślnie 40 przebiegów
-  python3 route.py finish <plik.kicad_pcb>   -> import <plik>.ses, wylewki GND na wszystkich warstwach,
-                                                pełne połączenie pól chłodzących (U1, U6), przelotki GND, DRC
+  python3 route.py prep   <file.kicad_pcb>   -> exports <file>.dsn (the autorouter input)
+  python3 route.py auto   <file.kicad_pcb> [passes]  -> Freerouting (X.dsn -> X.ses), 40 passes by default
+  python3 route.py finish <file.kicad_pcb>   -> imports <file>.ses, GND pours on all layers,
+                                                solid connection of the heat-sinking pads (U1, U6), GND vias, DRC
 """
 import math, subprocess, sys
 from pathlib import Path
 import pcbnew
-import kicadlibs            # biblioteki KiCad 9 także dla kicad-cli (DRC)
+import kicadlibs            # KiCad 9 libraries for kicad-cli too (DRC)
+from repo_paths import make_paths_relative
 
 FREEROUTING = Path.home() / 'opt/freerouting-app/freerouting-2.5.0-linux-x64/bin/freerouting'
 DRC_MARGIN = 0.03
-MIN_TRACK = 0.2            # węższe odcinki z autoroutera (zwężenia przy polach) są poszerzane do tej wartości
-HEAT_PADS = {'U1': None, 'U6': None}    # elementy, których pola GND odprowadzają ciepło: połączenie pełne + przelotki
+MIN_TRACK = 0.2            # narrower autorouter segments (necking at pads) are widened to this value
+HEAT_PADS = {'U1': None, 'U6': None}    # parts whose GND pads carry heat: solid connection + vias
 VIA, VIA_DRILL = 0.6, 0.3
 
 
 def auto(pcb, passes=40, attempts=4):
-    """Freerouting zależy od porządku sieci/pinów w pliku .dsn (PYTHONHASHSEED przy generowaniu płytki).
-    Powtarzamy do skutku (najwyżej `attempts` razy), zmieniając ziarno przy kolejnych próbach."""
+    """Freerouting depends on the order of nets/pins in the .dsn file (PYTHONHASHSEED when generating the board).
+    Repeat until it succeeds (at most `attempts` times), changing the seed on each new attempt."""
     import os, re
     here = Path(__file__).parent
     for k in range(attempts):
@@ -32,10 +33,10 @@ def auto(pcb, passes=40, attempts=4):
                             '-do', str(pcb.with_suffix('.ses')), '-mp', str(passes)], capture_output=True, text=True)
         m = re.findall(r'final score: [\d.]+ \((\d+) unrouted', r.stdout + r.stderr)
         left = int(m[-1]) if m else -1
-        print(f'Freerouting, próba {k + 1}: niepołączonych {left if left >= 0 else "?"}', flush=True)
+        print(f'Freerouting, attempt {k + 1}: unconnected {left if left >= 0 else "?"}', flush=True)
         if left == 0 and pcb.with_suffix('.ses').exists():
             return
-    raise SystemExit('Freerouting nie poprowadził wszystkich połączeń (spróbuj ponownie albo zmień REACH / PWRW)')
+    raise SystemExit('Freerouting did not route all connections (try again or change REACH / PWRW)')
 
 
 def _seg_dist(px, py, x1, y1, x2, y2):
@@ -45,7 +46,7 @@ def _seg_dist(px, py, x1, y1, x2, y2):
 
 
 def _clear(b, x, y, rad, net, clr, skip=None):
-    """Czy koło o promieniu rad w (x, y) zachowuje odstęp clr od miedzi innych sieci (ścieżki, przelotki, pola)."""
+    """Whether a circle of radius rad at (x, y) keeps the clearance clr from copper of other nets (tracks, vias, pads)."""
     T = pcbnew.ToMM
     for t in b.GetTracks():
         if t.GetNetCode() == net or t is skip:
@@ -68,9 +69,9 @@ def _clear(b, x, y, rad, net, clr, skip=None):
 
 
 def add_gnd_vias(b, gnd, VIA_CLR, heat, step):
-    """Przelotki GND: gęsto pod/obok elementów grzejących się (HEAT_PADS), rzadko (co 4 mm) na reszcie płytki.
-    Kandydat odpada, gdy jest za blisko ścieżki, przelotki lub pola innej sieci, w polu lutowniczym
-    (poza radiatorem U1), przy krawędzi albo w strefie bez miedzi."""
+    """GND vias: dense under/next to the parts that get warm (HEAT_PADS), sparse (every 4 mm) on the rest of the board.
+    A candidate is dropped when it is too close to a track, via or pad of another net, inside a solder pad
+    (except the U1 tab), at the edge or in a copper keep-out zone."""
     T = pcbnew.ToMM
     bb = b.GetBoardEdgesBoundingBox()
     L, Tp, R, Bt = T(bb.GetLeft()), T(bb.GetTop()), T(bb.GetRight()), T(bb.GetBottom())
@@ -84,10 +85,10 @@ def add_gnd_vias(b, gnd, VIA_CLR, heat, step):
     heat_boxes = []
     for fp in b.GetFootprints():
         for p in fp.Pads():
-            if not p.IsOnCopperLayer() and not p.HasHole():   # same otwory w paście (np. radiator DPAK)
+            if not p.IsOnCopperLayer() and not p.HasHole():   # paste-only openings (e.g. a DPAK tab)
                 continue
             r = p.GetBoundingBox()
-            g = 0.15 if not p.IsOnCopperLayer() else 0.0      # otwór bez miedzi (kołek gniazda): większy odstęp
+            g = 0.15 if not p.IsOnCopperLayer() else 0.0      # a hole without copper (jack peg): bigger clearance
             box = (T(r.GetLeft()) - g, T(r.GetTop()) - g, T(r.GetRight()) + g, T(r.GetBottom()) + g)
             tab = fp.GetReference() == 'U1' and p.GetNetCode() == gnd.GetNetCode()
             pads.append((box, p.GetNetCode(), tab))
@@ -115,13 +116,13 @@ def add_gnd_vias(b, gnd, VIA_CLR, heat, step):
             d = math.hypot(dx, dy)
             if tab:
                 if 0 < d < rad + 0.1 or (d == 0 and min(x - box[0], box[2] - x, y - box[1], box[3] - y) < rad + 0.2):
-                    return False                      # w radiatorze U1 tak, ale nie na jego krawędzi
+                    return False                      # inside the U1 tab yes, but not at its edge
             elif d < rad + (VIA_CLR if net != gnd.GetNetCode() else 0.15):
                 return False
         return True
 
     cands = []
-    for (x0, y0, x1, y1) in heat_boxes:                 # gęsta siatka 1,2 mm pod/obok U1 i U6
+    for (x0, y0, x1, y1) in heat_boxes:                 # dense 1.2 mm grid under/next to U1 and U6
         y = y0 - 1.5
         while y <= y1 + 1.5:
             x = x0 - 1.5
@@ -142,16 +143,17 @@ def add_gnd_vias(b, gnd, VIA_CLR, heat, step):
 
 def prep(pcb):
     b = pcbnew.LoadBoard(str(pcb))
-    for t in list(b.GetTracks()):          # świeży start: bez starych ścieżek
+    for t in list(b.GetTracks()):          # a fresh start: no old tracks
         b.Remove(t)
     for z in list(b.Zones()):
         if not z.GetIsRuleArea():
             b.Remove(z)
     pcbnew.SaveBoard(str(pcb), b)
     ok = pcbnew.ExportSpecctraDSN(b, str(pcb.with_suffix('.dsn')))
+    make_paths_relative(pcb.with_suffix('.dsn'))
     print('DSN:', ok, pcb.with_suffix('.dsn'))
-    # autorouter dostał odstępy z klas sieci; kontrola DRC używa odstępów o DRC_MARGIN mniejszych, bo Freerouting
-    # zaokrągla współrzędne i zwęża ścieżki przy polach (inaczej kilka fałszywych naruszeń rzędu 0,005-0,02 mm)
+    # the autorouter got the clearances from the net classes; the DRC check uses clearances DRC_MARGIN smaller, because Freerouting
+    # rounds coordinates and necks tracks at pads (otherwise a few false violations of 0.005-0.02 mm)
     import json
     pro = pcb.with_suffix('.kicad_pro')
     d = json.loads(pro.read_text())
@@ -162,7 +164,7 @@ def prep(pcb):
 
 def clean(pcb):
     b = pcbnew.LoadBoard(str(pcb))
-    tracks = list(b.GetTracks())                 # listy przed usuwaniem (inaczej pcbnew gubi typy obiektów)
+    tracks = list(b.GetTracks())                 # lists before deleting (otherwise pcbnew loses object types)
     zones = [z for z in b.Zones() if not z.GetIsRuleArea()]
     for z in zones:
         b.Remove(z)
@@ -174,20 +176,20 @@ def clean(pcb):
 def finish(pcb):
     b = pcbnew.LoadBoard(str(pcb))
     if b.GetTracks() or any(not z.GetIsRuleArea() for z in b.Zones()):
-        # powtórne uruchomienie: stare ścieżki i wylewki usuwa osobny proces (w tym samym pcbnew się wysypuje)
+        # a repeated run: a separate process deletes the old tracks and pours (pcbnew crashes doing it in the same one)
         subprocess.run([sys.executable, __file__, 'clean', str(pcb)], check=True)
         b = pcbnew.LoadBoard(str(pcb))
     print('import SES:', pcbnew.ImportSpecctraSES(b, str(pcb.with_suffix('.ses'))))
     gnd = b.FindNet('GND')
     thin = 0
-    for t in b.GetTracks():                      # zwężenia autoroutera poniżej minimum -> MIN_TRACK
+    for t in b.GetTracks():                      # autorouter necking below the minimum -> MIN_TRACK
         if t.GetClass() != 'PCB_VIA' and pcbnew.ToMM(t.GetWidth()) < MIN_TRACK - 1e-6:
             t.SetWidth(pcbnew.FromMM(MIN_TRACK)); thin += 1
     small = big = mid = 0
     for v in [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']:
         w, d = pcbnew.ToMM(v.GetWidth(pcbnew.F_Cu)), pcbnew.ToMM(v.GetDrill())
-        if d <= 0 or w - d < 0.3 - 1e-6:         # import SES: średnica z klasy domyślnej, otwór nieustawiony
-            cls = v.GetNetClassName()            # (KiCad wziąłby go z klasy sieci: 0,6/0,4 albo 0,6/0,5)
+        if d <= 0 or w - d < 0.3 - 1e-6:         # SES import: diameter from the default class, hole not set
+            cls = v.GetNetClassName()            # (KiCad would take it from the net class: 0.6/0.4 or 0.6/0.5)
             x, y = pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y)
             if 'Power' in cls and _clear(b, x, y, 0.5, v.GetNetCode(), 0.2, v):
                 v.SetWidth(pcbnew.F_Cu, pcbnew.FromMM(1.0)); v.SetDrill(pcbnew.FromMM(0.5)); big += 1
@@ -195,8 +197,8 @@ def finish(pcb):
                 v.SetWidth(pcbnew.F_Cu, pcbnew.FromMM(0.8)); v.SetDrill(pcbnew.FromMM(0.4)); mid += 1
             else:
                 v.SetDrill(pcbnew.FromMM(w - 0.3)); small += d > 0 or cls != 'Default'
-    print(f'przelotki 0,6 mm na sieciach zasilania: {big} powiększone do 1,0/0,5, {mid} do 0,8/0,4, {small} z otworem 0,3')
-    for fp in b.GetFootprints():                 # pola GND odprowadzające ciepło: pełne połączenie z wylewką
+    print(f'0.6 mm vias on power nets: {big} enlarged to 1.0/0.5, {mid} to 0.8/0.4, {small} with a 0.3 hole')
+    for fp in b.GetFootprints():                 # heat-sinking GND pads: solid connection to the pour
         if fp.GetReference() in HEAT_PADS:
             for p in fp.Pads():
                 if p.GetNetCode() == gnd.GetNetCode():
@@ -213,28 +215,28 @@ def finish(pcb):
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         z.SetThermalReliefGap(pcbnew.FromMM(0.5)); z.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.6))
         b.Add(z)
-    origin = pcbnew.VECTOR2I(bb.GetLeft(), bb.GetBottom())      # punkt zerowy plików produkcyjnych: lewy dolny róg
+    origin = pcbnew.VECTOR2I(bb.GetLeft(), bb.GetBottom())      # origin of the production files: bottom left corner
     b.GetDesignSettings().SetAuxOrigin(origin); b.GetDesignSettings().SetGridOrigin(origin)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     import json
     classes = json.loads(pcb.with_suffix('.kicad_pro').read_text())['net_settings']['classes']
     clr = max(c['clearance'] for c in classes) + 0.05
-    smd = b.GetCopperLayerCount() == 4           # płytka SMD: gęsta siatka przy U1/U6 + co 4 mm; przewlekana: co 10 mm
+    smd = b.GetCopperLayerCount() == 4           # SMD board: dense grid at U1/U6 + every 4 mm; through-hole: every 10 mm
     added, n_heat = add_gnd_vias(b, gnd, clr, smd, 4 if smd else 10)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     zones = [z for z in b.Zones() if not z.GetIsRuleArea()]
     lonely = 0
-    for v in added:                              # przelotka musi łączyć wylewki na co najmniej 2 warstwach
+    for v in added:                              # a via must join the pours on at least 2 layers
         n = sum(1 for z in zones if z.HitTestFilledArea(z.GetLayer(), v.GetPosition(), 0))
         if n < 2:
             b.Remove(v); lonely += 1
     if lonely:
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    print(f'poszerzone odcinki: {thin}; dodane przelotki GND: {len(added) - lonely} (w tym przy U1/U6: {n_heat})')
+    print(f'widened segments: {thin}; GND vias added: {len(added) - lonely} (of which at U1/U6: {n_heat})')
     pcbnew.SaveBoard(str(pcb), b)
     tr = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK']
     vi = [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']
-    print(f'ścieżek: {len(tr)}, przelotek: {len(vi)}')
+    print(f'tracks: {len(tr)}, vias: {len(vi)}')
     rpt = pcb.with_name('drc.rpt')
     subprocess.run(['kicad-cli', 'pcb', 'drc', '--severity-all', '-o', str(rpt), str(pcb)], capture_output=True)
     txt = rpt.read_text()
@@ -251,7 +253,7 @@ def finish(pcb):
 
 if __name__ == '__main__':
     import gc, os
-    gc.disable()                      # usuwane obiekty KiCad + GC Pythona = błąd pamięci
+    gc.disable()                      # deleted KiCad objects + Python's GC = memory error
     if sys.argv[1] == 'auto':
         auto(Path(sys.argv[2]).resolve(), int(sys.argv[3]) if len(sys.argv) > 3 else 40)
     else:

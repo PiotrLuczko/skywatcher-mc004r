@@ -1,12 +1,9 @@
-/**
- * Electrical models of the board parts: reference and value from the design -> circuit elements. Parameter sources: README.md.
- * Values are matched exactly as the KiCad design writes them, in Polish (e.g. "zielona 0805" is a green LED, "ferryt" a ferrite).
- */
+/** Electrical models of the board parts: reference and value from the design -> circuit elements. Parameter sources: README.md. */
 import {
   Capacitor, Diode, HalfBridge, LinearRegulator, LogicPin, NChannelMosfet, OperationalAmplifier, Resistor, SchmittInverter,
 } from './elements.js';
 
-const LED_FORWARD_VOLTS = { zielona: 2.0, żółta: 1.9, czerwona: 1.75 };
+const LED_FORWARD_VOLTS = { green: 2.0, yellow: 1.9, red: 1.75 };
 const LED_OHMS = 25;
 
 const bidirectionalTransil = (breakdownVolts) => ({ forwardVolts: breakdownVolts, ohms: 1.5, breakdownVolts });
@@ -30,7 +27,7 @@ export const FUSE_MODELS = {
   'SF-1206F500 (5 A)': { ohms: 0.01, holdAmperes: 5 },
 };
 
-const FERRITE_OHMS = { 'ferryt 600R 0805': 0.25, 'ferryt mocy 120R 0805': 0.03 };
+const FERRITE_OHMS = { 'ferrite 600R 0805': 0.25, 'power ferrite 120R 0805': 0.03 };
 const CLOSED_LINK_OHMS = 0.02;
 
 /** Pins of U5 in the SOIC-28 package (DS40001291H p. 4, table 1). */

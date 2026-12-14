@@ -1,5 +1,7 @@
 # Pomiary oryginalnej płytki MC004 (suwmiarka + zdjęcia, 2026-12-12)
 
+English version: [ORIGINAL_MEASUREMENTS.md](ORIGINAL_MEASUREMENTS.md)
+
 Zastępuje pomiar z linijką z 2026-11-19. Tamten podawał położenie gniazd z ich **górnych** krawędzi, ok. 17 mm nad
 płytką, więc perspektywa odsunęła je na zewnątrz (RJ12 o ok. 2 mm), a obrys wyszedł o ok. 1 mm za mały.
 

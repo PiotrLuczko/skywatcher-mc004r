@@ -1,5 +1,7 @@
 # MC004: firmware `MC004d.hex` porównany ze schematem
 
+English version: [FIRMWARE_VS_SCHEMATIC.md](FIRMWARE_VS_SCHEMATIC.md)
+
 Data analizy: 2026-11-18, poprawka 2026-12-13 (enkodery)
 Firmware: `forum-stargazerslounge-351363/attachments/MC004d.hex` (identyczny z `MC004d_7fb602.hex`, md5 `0f655be7…`)
 Schemat: `forum-stargazerslounge-351363/attachments/Schematic_MC004V1_2025-09-29.pdf` (ozarchie / jmarchbold, rev 1.2)

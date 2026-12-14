@@ -5,10 +5,10 @@
 	(uuid "c6e9aac5-aaa1-5623-ac0d-fb67572837e3")
 	(paper "A0")
 	(title_block
-		(title "MC004-R SMD 4 warstwy")
+		(title "MC004-R SMD 4-layer")
 		(date "2026-12-13")
 		(rev "C")
-		(company "Sky-Watcher Dobson – naprawa")
+		(company "Sky-Watcher Dobsonian – repair")
 	)
 	(lib_symbols
 		(symbol "Connector:Barrel_Jack_Switch"
@@ -6660,7 +6660,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "gniazdo „Power DC 12V”, od spodu płytki"
+		(property "Description" "\"Power DC 12V\" jack, on the bottom of the board"
 			(at 40.64 33.02 0)
 			(effects
 				(font
@@ -6687,7 +6687,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 40.64 33.02 0)
 			(effects
 				(font
@@ -6795,7 +6795,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 101.6 43.18 0)
 			(effects
 				(font
@@ -6848,7 +6848,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 101.6 35.56 0)
 			(effects
 				(font
@@ -6932,7 +6932,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 154.94 43.18 0)
 			(effects
 				(font
@@ -6985,7 +6985,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 154.94 35.56 0)
 			(effects
 				(font
@@ -7095,7 +7095,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: wymienny bezpiecznik samochodowy (płytkowy ATO 5 A); ostateczne zabezpieczenie przy zasilaniu z auta; 5 A, żeby PTC F1 (wyzwala przy ok. 4 A) zadziałał pierwszy"
+		(property "Description" "NEW: replaceable automotive fuse (ATO 5 A blade); last-resort protection when powered from a car; 5 A so that the PTC F1 (trips at about 4 A) acts first"
 			(at 208.28 35.56 0)
 			(effects
 				(font
@@ -7122,7 +7122,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 208.28 35.56 0)
 			(effects
 				(font
@@ -7232,7 +7232,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: bezpiecznik polimerowy, sam wraca po ostygnięciu. Płynie przez niego prąd CAŁEGO teleskopu (obie płytki, oba silniki, pilot), dlatego 2 A; wartość potwierdzić pomiarem poboru przy ruchu obu osi"
+		(property "Description" "NEW: polymer fuse, resets itself after cooling down. The current of the WHOLE telescope flows through it (both boards, both motors, the hand controller), hence 2 A; confirm the value by measuring the draw with both axes moving"
 			(at 264.16 35.56 0)
 			(effects
 				(font
@@ -7259,7 +7259,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 264.16 35.56 0)
 			(effects
 				(font
@@ -7369,7 +7369,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: na wejściu; blokuje odwrotną polaryzację przy każdym prądzie (3 A, 40 V)"
+		(property "Description" "CHANGED: at the input; blocks reverse polarity at any current (3 A, 40 V)"
 			(at 320.04 30.48 0)
 			(effects
 				(font
@@ -7396,7 +7396,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 320.04 30.48 0)
 			(effects
 				(font
@@ -7506,7 +7506,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: TVS 18 V (przewodzi od ok. 20 V) na głównej szynie D12V (za wyłącznikiem J3), dzięki czemu chroni także drugą płytkę (AZ) zasilaną wyłącznie przez RJ45 (oraz wyzwala F3 przy odwrotnym podaniu 12 V na RJ45). Zasilacz 19 V NIE wyzwala ochrony; przy 24 V dioda ulega zwarciu i wyzwala F1/F10 (lub F3)"
+		(property "Description" "NEW: 18 V TVS (conducts from about 20 V) on the main D12V rail (after the switch J3), so it also protects the other board (AZ), powered only through RJ45 (and trips F3 when 12 V is applied to RJ45 the wrong way round). A 19 V supply does NOT trigger the protection; at 24 V the diode fails short and trips F1/F10 (or F3)"
 			(at 50.8 63.5 0)
 			(effects
 				(font
@@ -7533,7 +7533,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 50.8 63.5 0)
 			(effects
 				(font
@@ -7643,7 +7643,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 109.22 68.58 0)
 			(effects
 				(font
@@ -7670,7 +7670,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 109.22 68.58 0)
 			(effects
 				(font
@@ -7754,7 +7754,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 167.64 66.04 0)
 			(effects
 				(font
@@ -7780,7 +7780,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „12V IN” (napięcie z gniazda DC tej płytki, przed wyłącznikiem); nie świeci = brak zasilania z gniazda, odwrotna polaryzacja albo płytka zasilana tylko przez RJ45 (wtedy to normalne)"
+		(property "Description" "NEW: \"12V IN\" LED (voltage from this board's DC jack, before the switch); off = no supply from the jack, reverse polarity, or a board powered only through RJ45 (normal then)"
 			(at 167.64 63.5 0)
 			(effects
 				(font
@@ -7807,7 +7807,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 167.64 63.5 0)
 			(effects
 				(font
@@ -7917,7 +7917,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "wyłącznik ON/OFF w pokrywie; JST-PH 2,0 mm jak w oryginale"
+		(property "Description" "ON/OFF switch in the cover; JST-PH 2.0 mm as on the original"
 			(at 228.6 63.5 0)
 			(effects
 				(font
@@ -7944,7 +7944,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 228.6 63.5 0)
 			(effects
 				(font
@@ -8081,7 +8081,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 279.4 68.58 0)
 			(effects
 				(font
@@ -8165,7 +8165,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 332.74 76.2 0)
 			(effects
 				(font
@@ -8218,7 +8218,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 332.74 68.58 0)
 			(effects
 				(font
@@ -8328,7 +8328,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: 50 V zamiast 25 V; wariant 4 warstwy: ceramiczny 1210 zamiast elektrolitu"
+		(property "Description" "CHANGED: 50 V instead of 25 V; 4-layer variant: 1210 ceramic instead of an electrolytic"
 			(at 48.26 101.6 0)
 			(effects
 				(font
@@ -8355,7 +8355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 101.6 0)
 			(effects
 				(font
@@ -8492,7 +8492,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 101.6 101.6 0)
 			(effects
 				(font
@@ -8602,7 +8602,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: TO-220 leżący (było DPAK); ma wewnętrzne ograniczenie prądu i temperatury"
+		(property "Description" "CHANGED: TO-220 lying flat (was DPAK); has internal current and thermal limiting"
 			(at 162.56 99.06 0)
 			(effects
 				(font
@@ -8629,7 +8629,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 162.56 99.06 0)
 			(effects
 				(font
@@ -8763,7 +8763,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: chroni 7805 gdy 5 V jest wyżej niż wejście"
+		(property "Description" "NEW: protects the 7805 when 5 V is higher than its input"
 			(at 228.6 99.06 0)
 			(effects
 				(font
@@ -8790,7 +8790,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 228.6 99.06 0)
 			(effects
 				(font
@@ -8927,7 +8927,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 287.02 101.6 0)
 			(effects
 				(font
@@ -9064,7 +9064,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 134.62 0)
 			(effects
 				(font
@@ -9148,7 +9148,7 @@
 				)
 			)
 		)
-		(property "Value" "ZW 5V"
+		(property "Value" "JMP 5V"
 			(at 104.14 134.62 0)
 			(effects
 				(font
@@ -9174,7 +9174,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zworka sekcji; zdjęta = 5 V z 7805 odłączone od reszty płytki (test stabilizatora); zworka lutowana: zwarta fabrycznie, przeciąć ścieżkę = rozłączyć"
+		(property "Description" "NEW: section jumper; removed = 5 V from the 7805 disconnected from the rest of the board (regulator test); solder jumper: closed at the factory, cut the track = open"
 			(at 104.14 132.08 0)
 			(effects
 				(font
@@ -9284,7 +9284,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ogranicza 5 V przy zwarciu 7805 (ochrona częściowa: do zadziałania F1/F10 napięcie może dojść do 8-10 V; dioda zwykle ulega wtedy zwarciu i trzeba ją wymienić)"
+		(property "Description" "NEW: clamps 5 V if the 7805 fails short (partial protection: until F1/F10 trip the voltage can reach 8-10 V; the diode then usually fails short and has to be replaced)"
 			(at 167.64 132.08 0)
 			(effects
 				(font
@@ -9311,7 +9311,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 167.64 132.08 0)
 			(effects
 				(font
@@ -9421,7 +9421,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "gniazdo pilota „HC”, od spodu płytki"
+		(property "Description" "hand controller \"HC\" jack, on the bottom of the board"
 			(at 38.1 299.72 0)
 			(effects
 				(font
@@ -9448,7 +9448,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 38.1 299.72 0)
 			(effects
 				(font
@@ -9611,7 +9611,7 @@
 				)
 			)
 		)
-		(property "Value" "ZW 12V WYJ"
+		(property "Value" "JMP 12V OUT"
 			(at 228.6 134.62 0)
 			(effects
 				(font
@@ -9637,7 +9637,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zworka sekcji; zdjęta = brak 12 V do pilota i płytki AZ; zworka lutowana: zwarta fabrycznie, przeciąć ścieżkę = rozłączyć"
+		(property "Description" "NEW: section jumper; removed = no 12 V to the hand controller and the AZ board; solder jumper: closed at the factory, cut the track = open"
 			(at 228.6 132.08 0)
 			(effects
 				(font
@@ -9747,7 +9747,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: 12 V do pilota; zwarcie w źle wpiętym kablu nie spali płytki"
+		(property "Description" "NEW: 12 V to the hand controller; a short in a badly plugged cable will not burn the board"
 			(at 287.02 134.62 0)
 			(effects
 				(font
@@ -9774,7 +9774,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 287.02 134.62 0)
 			(effects
 				(font
@@ -9858,7 +9858,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 101.6 302.26 0)
 			(effects
 				(font
@@ -9911,7 +9911,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 101.6 294.64 0)
 			(effects
 				(font
@@ -9995,7 +9995,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 154.94 302.26 0)
 			(effects
 				(font
@@ -10048,7 +10048,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 154.94 294.64 0)
 			(effects
 				(font
@@ -10132,7 +10132,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 208.28 302.26 0)
 			(effects
 				(font
@@ -10185,7 +10185,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 208.28 294.64 0)
 			(effects
 				(font
@@ -10269,7 +10269,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 264.16 302.26 0)
 			(effects
 				(font
@@ -10322,7 +10322,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 264.16 294.64 0)
 			(effects
 				(font
@@ -10406,7 +10406,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 317.5 302.26 0)
 			(effects
 				(font
@@ -10459,7 +10459,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 317.5 294.64 0)
 			(effects
 				(font
@@ -10596,7 +10596,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 332.74 0)
 			(effects
 				(font
@@ -10706,7 +10706,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "gniazdo „AZ MOTOR” do płytki osi AZ, od spodu płytki"
+		(property "Description" "\"AZ MOTOR\" jack to the AZ axis board, on the bottom of the board"
 			(at 91.44 340.36 0)
 			(effects
 				(font
@@ -10733,7 +10733,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 91.44 340.36 0)
 			(effects
 				(font
@@ -10970,7 +10970,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: 12 V do płytki AZ (zasila też jej silnik); 1,6 A (SMD 1,5 A), poniżej F1"
+		(property "Description" "NEW: 12 V to the AZ board (also powers its motor); 1.6 A (SMD 1.5 A), below F1"
 			(at 48.26 170.18 0)
 			(effects
 				(font
@@ -10997,7 +10997,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 170.18 0)
 			(effects
 				(font
@@ -11081,7 +11081,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 154.94 340.36 0)
 			(effects
 				(font
@@ -11134,7 +11134,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 154.94 332.74 0)
 			(effects
 				(font
@@ -11218,7 +11218,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 208.28 340.36 0)
 			(effects
 				(font
@@ -11271,7 +11271,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 208.28 332.74 0)
 			(effects
 				(font
@@ -11355,7 +11355,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 264.16 340.36 0)
 			(effects
 				(font
@@ -11408,7 +11408,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 264.16 332.74 0)
 			(effects
 				(font
@@ -11492,7 +11492,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 317.5 340.36 0)
 			(effects
 				(font
@@ -11545,7 +11545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 317.5 332.74 0)
 			(effects
 				(font
@@ -11629,7 +11629,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 48.26 386.08 0)
 			(effects
 				(font
@@ -11682,7 +11682,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 378.46 0)
 			(effects
 				(font
@@ -11792,7 +11792,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "puste pole jak w oryginale (czesci.DNP); miejsce na filtr linii TxRxD"
+		(property "Description" "empty pad as on the original (part_numbers.DNP); room for a TxRxD line filter"
 			(at 101.6 378.46 0)
 			(effects
 				(font
@@ -11819,7 +11819,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: filtr linii TxRxD, w oryginale pusty"
+		(property "Assembly" "DNP: TxRxD line filter, empty on the original"
 			(at 101.6 378.46 0)
 			(effects
 				(font
@@ -11929,7 +11929,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "puste pole jak w oryginale (czesci.DNP); miejsce na filtr linii DROP"
+		(property "Description" "empty pad as on the original (part_numbers.DNP); room for a DROP line filter"
 			(at 154.94 378.46 0)
 			(effects
 				(font
@@ -11956,7 +11956,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: filtr linii DROP, w oryginale pusty"
+		(property "Assembly" "DNP: DROP line filter, empty on the original"
 			(at 154.94 378.46 0)
 			(effects
 				(font
@@ -12093,7 +12093,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 208.28 378.46 0)
 			(effects
 				(font
@@ -12203,7 +12203,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "podciągnięcie linii TxRxD"
+		(property "Description" "TxRxD line pull-up"
 			(at 264.16 378.46 0)
 			(effects
 				(font
@@ -12230,7 +12230,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 264.16 378.46 0)
 			(effects
 				(font
@@ -12340,7 +12340,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "podciągnięcie linii DROP"
+		(property "Description" "DROP line pull-up"
 			(at 48.26 508.0 0)
 			(effects
 				(font
@@ -12367,7 +12367,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 508.0 0)
 			(effects
 				(font
@@ -12477,7 +12477,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: TVS dwukierunkowy na TxRxD (ESD, szpilki). Napięcie pracy 18 V (przewodzi od ok. 20 V), żeby 12-15 V z akumulatora podane omyłkowo na linię nie spaliło diody"
+		(property "Description" "NEW: bidirectional TVS on TxRxD (ESD, spikes). 18 V working voltage (conducts from about 20 V), so that 12-15 V from a battery applied to the line by mistake does not burn the diode"
 			(at 104.14 502.92 0)
 			(effects
 				(font
@@ -12504,7 +12504,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 104.14 502.92 0)
 			(effects
 				(font
@@ -12614,7 +12614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: TVS dwukierunkowy na DROP (jak D5)"
+		(property "Description" "NEW: bidirectional TVS on DROP (like D5)"
 			(at 167.64 502.92 0)
 			(effects
 				(font
@@ -12641,7 +12641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 167.64 502.92 0)
 			(effects
 				(font
@@ -12751,7 +12751,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ogranicza prąd do RX (przy 30 V na linii 0,3 mA w diody ochronne PIC-a, dopuszczalne 20 mA). 100 kΩ, żeby PIC bez zasilania (J17, F4) nie obciążał linii danych"
+		(property "Description" "NEW: limits the current into RX (with 30 V on the line 0.3 mA into the PIC protection diodes, 20 mA allowed). 100 kΩ so that an unpowered PIC (J17, F4) does not load the data line"
 			(at 223.52 508.0 0)
 			(effects
 				(font
@@ -12778,7 +12778,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 223.52 508.0 0)
 			(effects
 				(font
@@ -12888,7 +12888,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: jak R50, dla linii DROP (RA4)"
+		(property "Description" "NEW: like R50, for the DROP line (RA4)"
 			(at 279.4 508.0 0)
 			(effects
 				(font
@@ -12915,7 +12915,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 279.4 508.0 0)
 			(effects
 				(font
@@ -13025,7 +13025,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: nadawanie przez tranzystor 60 V zamiast diody D3 wprost z nóżki TX"
+		(property "Description" "CHANGED: transmitting through a 60 V transistor instead of the diode D3 straight from the TX pin"
 			(at 53.34 541.02 0)
 			(effects
 				(font
@@ -13052,7 +13052,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 53.34 541.02 0)
 			(effects
 				(font
@@ -13186,7 +13186,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ogranicza prąd Q1 do ok. 0,14 A, gdy na linii jest 12 V (źle wpięty kabel) w chwili nadawania; poziom niski na linii 0,1-0,45 V (zależnie od podciągnięcia w pilocie, nieznane; oryginał z diodą D3 dawał ok. 0,7 V)"
+		(property "Description" "NEW: limits the Q1 current to about 0.14 A when the line has 12 V on it (badly plugged cable) while transmitting; low level on the line 0.1-0.45 V (depends on the pull-up in the hand controller, unknown; the original with diode D3 gave about 0.7 V)"
 			(at 109.22 541.02 0)
 			(effects
 				(font
@@ -13213,7 +13213,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 109.22 541.02 0)
 			(effects
 				(font
@@ -13323,7 +13323,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: tranzystor wyłączony, gdy brak 74HC14 w podstawce"
+		(property "Description" "NEW: transistor off when there is no 74HC14 in the socket"
 			(at 162.56 541.02 0)
 			(effects
 				(font
@@ -13350,7 +13350,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 162.56 541.02 0)
 			(effects
 				(font
@@ -13460,7 +13460,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: wejście bramki nadawania w spoczynku wysoko (reset, brak PIC, PIC bez zasilania)"
+		(property "Description" "NEW: transmit gate input high at rest (reset, no PIC, unpowered PIC)"
 			(at 215.9 541.02 0)
 			(effects
 				(font
@@ -13487,7 +13487,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 215.9 541.02 0)
 			(effects
 				(font
@@ -13597,7 +13597,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: klucz jak w konwerterze poziomów (bramka na zasilaniu PIC-a): TX niski ściąga wejście bramki; PIC bez zasilania (zworka J17, F4) nie może ściągnąć linii danych"
+		(property "Description" "NEW: switch as in a level shifter (gate on the PIC supply): TX low pulls the gate input down; an unpowered PIC (jumper J17, F4) cannot pull the data line low"
 			(at 276.86 541.02 0)
 			(effects
 				(font
@@ -13624,7 +13624,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 276.86 541.02 0)
 			(effects
 				(font
@@ -13758,7 +13758,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ochrona nóżki TX"
+		(property "Description" "NEW: TX pin protection"
 			(at 332.74 541.02 0)
 			(effects
 				(font
@@ -13785,7 +13785,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 332.74 541.02 0)
 			(effects
 				(font
@@ -13895,7 +13895,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: wejście CMOS 74HC14 diody LED aktywności (100 kΩ minimalizuje obciążenie linii przy wyłączonej płytce)"
+		(property "Description" "NEW: CMOS 74HC14 input of the activity LED (100 kΩ minimises the line load when the board is off)"
 			(at 48.26 576.58 0)
 			(effects
 				(font
@@ -13922,7 +13922,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 48.26 576.58 0)
 			(effects
 				(font
@@ -14032,7 +14032,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: programowanie PICkit"
+		(property "Description" "NEW: PICkit programming"
 			(at 421.64 35.56 0)
 			(effects
 				(font
@@ -14059,7 +14059,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 421.64 35.56 0)
 			(effects
 				(font
@@ -14248,7 +14248,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: 1 GND, 2 do RX adaptera, 3 TX adaptera, 4 DROP"
+		(property "Description" "NEW: 1 GND, 2 to the adapter RX, 3 adapter TX, 4 DROP"
 			(at 474.98 33.02 0)
 			(effects
 				(font
@@ -14275,7 +14275,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 474.98 33.02 0)
 			(effects
 				(font
@@ -14433,7 +14433,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: K do TX adaptera, A do linii (jak w wątku forum)"
+		(property "Description" "NEW: K to the adapter TX, A to the line (as in the forum thread)"
 			(at 528.32 30.48 0)
 			(effects
 				(font
@@ -14460,7 +14460,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 528.32 30.48 0)
 			(effects
 				(font
@@ -14570,7 +14570,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 586.74 35.56 0)
 			(effects
 				(font
@@ -14597,7 +14597,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 586.74 35.56 0)
 			(effects
 				(font
@@ -14681,7 +14681,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 645.16 33.02 0)
 			(effects
 				(font
@@ -14707,7 +14707,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „5V”"
+		(property "Description" "NEW: \"5V\" LED"
 			(at 645.16 30.48 0)
 			(effects
 				(font
@@ -14734,7 +14734,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 645.16 30.48 0)
 			(effects
 				(font
@@ -14844,7 +14844,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 701.04 35.56 0)
 			(effects
 				(font
@@ -14871,7 +14871,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 701.04 35.56 0)
 			(effects
 				(font
@@ -14955,7 +14955,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 421.64 71.12 0)
 			(effects
 				(font
@@ -14981,7 +14981,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „COM”, miga przy rozmowie z pilotem"
+		(property "Description" "NEW: \"COM\" LED, blinks while talking to the hand controller"
 			(at 421.64 68.58 0)
 			(effects
 				(font
@@ -15008,7 +15008,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 421.64 68.58 0)
 			(effects
 				(font
@@ -15118,7 +15118,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE (opcja)"
+		(property "Description" "NEW (optional)"
 			(at 477.52 73.66 0)
 			(effects
 				(font
@@ -15145,7 +15145,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 477.52 73.66 0)
 			(effects
 				(font
@@ -15229,7 +15229,7 @@
 				)
 			)
 		)
-		(property "Value" "czerwona 0805"
+		(property "Value" "red 0805"
 			(at 535.94 71.12 0)
 			(effects
 				(font
@@ -15255,7 +15255,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE (opcja): LED na RC4"
+		(property "Description" "NEW (optional): LED on RC4"
 			(at 535.94 68.58 0)
 			(effects
 				(font
@@ -15282,7 +15282,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 535.94 68.58 0)
 			(effects
 				(font
@@ -15392,7 +15392,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 594.36 68.58 0)
 			(effects
 				(font
@@ -15478,7 +15478,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 647.7 68.58 0)
 			(effects
 				(font
@@ -15564,7 +15564,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 701.04 68.58 0)
 			(effects
 				(font
@@ -15650,7 +15650,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 416.56 104.14 0)
 			(effects
 				(font
@@ -15736,7 +15736,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 469.9 104.14 0)
 			(effects
 				(font
@@ -15822,7 +15822,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 525.78 104.14 0)
 			(effects
 				(font
@@ -15908,7 +15908,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 579.12 104.14 0)
 			(effects
 				(font
@@ -15994,7 +15994,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 632.46 104.14 0)
 			(effects
 				(font
@@ -16080,7 +16080,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 685.8 104.14 0)
 			(effects
 				(font
@@ -16166,7 +16166,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 416.56 129.54 0)
 			(effects
 				(font
@@ -16252,7 +16252,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 469.9 129.54 0)
 			(effects
 				(font
@@ -16338,7 +16338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 525.78 129.54 0)
 			(effects
 				(font
@@ -16424,7 +16424,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 579.12 129.54 0)
 			(effects
 				(font
@@ -16510,7 +16510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 632.46 129.54 0)
 			(effects
 				(font
@@ -16596,7 +16596,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 685.8 129.54 0)
 			(effects
 				(font
@@ -16682,7 +16682,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: punkt testowy"
+		(property "Description" "NEW: test point"
 			(at 416.56 154.94 0)
 			(effects
 				(font
@@ -16768,7 +16768,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-28 w podstawce; przypisanie nóżek 1:1 z oryginałem"
+		(property "Description" "CHANGED: DIP-28 in a socket; pin assignment 1:1 with the original"
 			(at 449.58 320.04 0)
 			(effects
 				(font
@@ -16795,7 +16795,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 449.58 320.04 0)
 			(effects
 				(font
@@ -17452,7 +17452,7 @@
 				)
 			)
 		)
-		(property "Value" "ZW 5V PIC"
+		(property "Value" "JMP 5V PIC"
 			(at 541.02 294.64 0)
 			(effects
 				(font
@@ -17478,7 +17478,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zworka sekcji; zdjęta = PIC bez zasilania (linia danych pozostaje wolna: Q2, R50, R64-R67, R76); zworka lutowana: zwarta fabrycznie, przeciąć ścieżkę = rozłączyć"
+		(property "Description" "NEW: section jumper; removed = unpowered PIC (the data line stays free: Q2, R50, R64-R67, R76); solder jumper: closed at the factory, cut the track = open"
 			(at 541.02 292.1 0)
 			(effects
 				(font
@@ -17588,7 +17588,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: chroni PIC włożony odwrotnie do podstawki"
+		(property "Description" "NEW: protects a PIC inserted backwards into the socket"
 			(at 599.44 294.64 0)
 			(effects
 				(font
@@ -17615,7 +17615,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 599.44 294.64 0)
 			(effects
 				(font
@@ -17752,7 +17752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 652.78 294.64 0)
 			(effects
 				(font
@@ -17862,7 +17862,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: rozładowuje zasilanie PIC-a po przecięciu J17 / zadziałaniu F4 (maks. prąd pasożytniczy z wejść 0,46 mA daje < 1 V na 2,2 kΩ, a mniejszy pobór prądu odciąża stabilizator U1)"
+		(property "Description" "NEW: discharges the PIC supply after cutting J17 / tripping F4 (the maximum parasitic current from the inputs, 0.46 mA, gives < 1 V across 2.2 kΩ, and a lower current draw relieves the regulator U1)"
 			(at 706.12 294.64 0)
 			(effects
 				(font
@@ -17889,7 +17889,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 706.12 294.64 0)
 			(effects
 				(font
@@ -17999,7 +17999,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: napięcie programowania (12 V) z PICkita nie wraca do linii 5 V"
+		(property "Description" "NEW: the programming voltage (12 V) from the PICkit does not get back into the 5 V line"
 			(at 421.64 373.38 0)
 			(effects
 				(font
@@ -18026,7 +18026,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 421.64 373.38 0)
 			(effects
 				(font
@@ -18163,7 +18163,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 477.52 375.92 0)
 			(effects
 				(font
@@ -18273,7 +18273,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: HC-49 przewlekany"
+		(property "Description" "CHANGED: through-hole HC-49"
 			(at 535.94 373.38 0)
 			(effects
 				(font
@@ -18300,7 +18300,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 535.94 373.38 0)
 			(effects
 				(font
@@ -18437,7 +18437,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 594.36 375.92 0)
 			(effects
 				(font
@@ -18574,7 +18574,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 647.7 375.92 0)
 			(effects
 				(font
@@ -18684,7 +18684,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "zworka P4 JP1 (RA0): zalutować = założona zworka; zmienia model montażu (przełożenia, kierunek)"
+		(property "Description" "P4 jumper JP1 (RA0): solder it = jumper fitted; changes the mount model (gear ratios, direction)"
 			(at 421.64 406.4 0)
 			(effects
 				(font
@@ -18794,7 +18794,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "zworka P4 JP2 (RA1): zalutować = założona zworka; zmienia model montażu (przełożenia, kierunek)"
+		(property "Description" "P4 jumper JP2 (RA1): solder it = jumper fitted; changes the mount model (gear ratios, direction)"
 			(at 482.6 406.4 0)
 			(effects
 				(font
@@ -18904,7 +18904,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "zworka P4 JP3 (RA2): zalutować = założona zworka; zmienia model montażu (przełożenia, kierunek)"
+		(property "Description" "P4 jumper JP3 (RA2): solder it = jumper fitted; changes the mount model (gear ratios, direction)"
 			(at 543.56 406.4 0)
 			(effects
 				(font
@@ -19041,7 +19041,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 601.98 411.48 0)
 			(effects
 				(font
@@ -19178,7 +19178,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 655.32 411.48 0)
 			(effects
 				(font
@@ -19315,7 +19315,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 416.56 444.5 0)
 			(effects
 				(font
@@ -19425,7 +19425,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ochrona, gdy zły firmware ustawi nóżkę jako wyjście przy założonej zworce"
+		(property "Description" "NEW: protection if a wrong firmware makes the pin an output with the jumper fitted"
 			(at 469.9 444.5 0)
 			(effects
 				(font
@@ -19452,7 +19452,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 469.9 444.5 0)
 			(effects
 				(font
@@ -19562,7 +19562,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 525.78 444.5 0)
 			(effects
 				(font
@@ -19589,7 +19589,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 525.78 444.5 0)
 			(effects
 				(font
@@ -19699,7 +19699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 579.12 444.5 0)
 			(effects
 				(font
@@ -19726,7 +19726,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 579.12 444.5 0)
 			(effects
 				(font
@@ -19836,7 +19836,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 632.46 444.5 0)
 			(effects
 				(font
@@ -19863,7 +19863,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 632.46 444.5 0)
 			(effects
 				(font
@@ -20000,7 +20000,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 685.8 444.5 0)
 			(effects
 				(font
@@ -20110,7 +20110,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ALT/AZ: listwa 1x3 SMD z wyjmowaną zworką. Zworka na pinach 1-2 = RA3 niski = oś 2 = ALT; zworka na pinach 2-3 (pin 3 wolny, miejsce do przechowania) albo zdjęta = oś 1 = AZ"
+		(property "Description" "ALT/AZ: 1x3 SMD header with a removable jumper. Jumper on pins 1-2 = RA3 low = axis 2 = ALT; jumper on pins 2-3 (pin 3 unused, a place to park it) or removed = axis 1 = AZ"
 			(at 421.64 477.52 0)
 			(effects
 				(font
@@ -20137,7 +20137,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 421.64 477.52 0)
 			(effects
 				(font
@@ -20254,7 +20254,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: nieużywane wejście RB0 nie „wisi” (mniej zakłóceń i poboru prądu)"
+		(property "Description" "NEW: the unused RB0 input does not float (less noise and current draw)"
 			(at 469.9 477.52 0)
 			(effects
 				(font
@@ -20281,7 +20281,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 469.9 477.52 0)
 			(effects
 				(font
@@ -20391,7 +20391,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: nieużywane wejście RB1 nie „wisi”"
+		(property "Description" "NEW: the unused RB1 input does not float"
 			(at 525.78 477.52 0)
 			(effects
 				(font
@@ -20418,7 +20418,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 525.78 477.52 0)
 			(effects
 				(font
@@ -20528,7 +20528,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: RB6/PGC nie „wisi” bez programatora (PICkit ma własne 4,7 kΩ, nie przeszkadza)"
+		(property "Description" "NEW: RB6/PGC does not float without a programmer (the PICkit has its own 4.7 kΩ, no conflict)"
 			(at 579.12 477.52 0)
 			(effects
 				(font
@@ -20555,7 +20555,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 579.12 477.52 0)
 			(effects
 				(font
@@ -20665,7 +20665,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: RB7/PGD nie „wisi” bez programatora"
+		(property "Description" "NEW: RB7/PGD does not float without a programmer"
 			(at 632.46 477.52 0)
 			(effects
 				(font
@@ -20692,7 +20692,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 632.46 477.52 0)
 			(effects
 				(font
@@ -20802,7 +20802,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ochrona przy złym firmware (nóżka jako wyjście); 47 kΩ, żeby 74HC14 nie zasilał PIC-a przez wejścia"
+		(property "Description" "NEW: protection against a wrong firmware (pin as an output); 47 kΩ so that the 74HC14 does not power the PIC through its inputs"
 			(at 685.8 477.52 0)
 			(effects
 				(font
@@ -20829,7 +20829,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 685.8 477.52 0)
 			(effects
 				(font
@@ -20939,7 +20939,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 416.56 510.54 0)
 			(effects
 				(font
@@ -20966,7 +20966,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 416.56 510.54 0)
 			(effects
 				(font
@@ -21076,7 +21076,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 469.9 510.54 0)
 			(effects
 				(font
@@ -21103,7 +21103,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 469.9 510.54 0)
 			(effects
 				(font
@@ -21213,7 +21213,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 525.78 510.54 0)
 			(effects
 				(font
@@ -21240,7 +21240,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 525.78 510.54 0)
 			(effects
 				(font
@@ -21350,7 +21350,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "L293DD SO-20 jak w oryginale; nóżki GND 4-7 i 14-17 odprowadzają ciepło do miedzi"
+		(property "Description" "L293DD SO-20 as on the original; GND pins 4-7 and 14-17 carry heat into the copper"
 			(at 797.56 43.18 0)
 			(effects
 				(font
@@ -21377,7 +21377,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 797.56 43.18 0)
 			(effects
 				(font
@@ -21885,7 +21885,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 861.06 35.56 0)
 			(effects
 				(font
@@ -21912,7 +21912,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 861.06 35.56 0)
 			(effects
 				(font
@@ -22049,7 +22049,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 914.4 35.56 0)
 			(effects
 				(font
@@ -22159,7 +22159,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: ochrona nóżki RC0"
+		(property "Description" "NEW: RC0 pin protection"
 			(at 970.28 35.56 0)
 			(effects
 				(font
@@ -22186,7 +22186,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 970.28 35.56 0)
 			(effects
 				(font
@@ -22296,7 +22296,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: silnik wyłączony, gdy PIC w resecie, brak PIC lub zły firmware"
+		(property "Description" "NEW: motor off while the PIC is in reset, missing, or running a wrong firmware"
 			(at 1023.62 35.56 0)
 			(effects
 				(font
@@ -22323,7 +22323,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1023.62 35.56 0)
 			(effects
 				(font
@@ -22433,7 +22433,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: 220 Ω zamiast 0 Ω (ochrona nóżki RC1/CCP2)"
+		(property "Description" "CHANGED: 220 Ω instead of 0 Ω (protects the RC1/CCP2 pin)"
 			(at 1076.96 35.56 0)
 			(effects
 				(font
@@ -22460,7 +22460,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1076.96 35.56 0)
 			(effects
 				(font
@@ -22570,7 +22570,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 787.4 83.82 0)
 			(effects
 				(font
@@ -22597,7 +22597,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 83.82 0)
 			(effects
 				(font
@@ -22707,7 +22707,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: 220 Ω zamiast 0 Ω (ochrona nóżki RC2/CCP1)"
+		(property "Description" "CHANGED: 220 Ω instead of 0 Ω (protects the RC2/CCP1 pin)"
 			(at 840.74 83.82 0)
 			(effects
 				(font
@@ -22734,7 +22734,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 83.82 0)
 			(effects
 				(font
@@ -22844,7 +22844,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 894.08 83.82 0)
 			(effects
 				(font
@@ -22871,7 +22871,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 894.08 83.82 0)
 			(effects
 				(font
@@ -22955,7 +22955,7 @@
 				)
 			)
 		)
-		(property "Value" "ZW SILNIK"
+		(property "Value" "JMP MOTOR"
 			(at 952.5 81.28 0)
 			(effects
 				(font
@@ -22981,7 +22981,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zworka sekcji; zdjęta = silnik bez zasilania (bezpieczne testy reszty); zworka lutowana: zwarta fabrycznie, przeciąć ścieżkę = rozłączyć"
+		(property "Description" "NEW: section jumper; removed = motor unpowered (safe tests of the rest); solder jumper: closed at the factory, cut the track = open"
 			(at 952.5 78.74 0)
 			(effects
 				(font
@@ -23091,7 +23091,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zwarcie przewodów silnika lub zablokowany silnik; wartość dobrać po pomiarze prądu silnika"
+		(property "Description" "NEW: shorted motor wires or a stalled motor; choose the value after measuring the motor current"
 			(at 1010.92 83.82 0)
 			(effects
 				(font
@@ -23118,7 +23118,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1010.92 83.82 0)
 			(effects
 				(font
@@ -23202,7 +23202,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 1064.26 91.44 0)
 			(effects
 				(font
@@ -23255,7 +23255,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1064.26 83.82 0)
 			(effects
 				(font
@@ -23365,7 +23365,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: 50 V"
+		(property "Description" "CHANGED: 50 V"
 			(at 787.4 116.84 0)
 			(effects
 				(font
@@ -23392,7 +23392,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 116.84 0)
 			(effects
 				(font
@@ -23529,7 +23529,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 116.84 0)
 			(effects
 				(font
@@ -23639,7 +23639,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "puste pole jak w oryginale (czesci.DNP)"
+		(property "Description" "empty pad as on the original (part_numbers.DNP)"
 			(at 894.08 116.84 0)
 			(effects
 				(font
@@ -23666,7 +23666,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: pojemnosc na wyjsciach L293 przy PWM 19,5 kHz tylko go grzeje"
+		(property "Assembly" "DNP: a capacitor across the L293 outputs only heats it at 19.5 kHz PWM"
 			(at 894.08 116.84 0)
 			(effects
 				(font
@@ -23750,7 +23750,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 949.96 124.46 0)
 			(effects
 				(font
@@ -23803,7 +23803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 949.96 116.84 0)
 			(effects
 				(font
@@ -23887,7 +23887,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 1003.3 124.46 0)
 			(effects
 				(font
@@ -23940,7 +23940,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1003.3 116.84 0)
 			(effects
 				(font
@@ -24050,7 +24050,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "JST-PH 3-pin jak w oryginale (potwierdzone ze zdjęć IMG_1089/1094): pin 1 (kwadratowy, czarny) = L13/OUT2, pin 3 (okrągły, czerwony) = L12/OUT1"
+		(property "Description" "JST-PH 3-pin as on the original (confirmed from photos IMG_1089/1094): pin 1 (square, black) = L13/OUT2, pin 3 (round, red) = L12/OUT1"
 			(at 1061.72 116.84 0)
 			(effects
 				(font
@@ -24077,7 +24077,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1061.72 116.84 0)
 			(effects
 				(font
@@ -24168,7 +24168,7 @@
 				)
 			)
 		)
-		(property "Value" "ZW 5V ENK"
+		(property "Value" "JMP 5V ENC"
 			(at 789.94 246.38 0)
 			(effects
 				(font
@@ -24194,7 +24194,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zworka sekcji; zdjęta = enkodery (czujniki, LM2902) bez zasilania; 74HC14 zostaje zasilony (nadawanie); zworka lutowana: zwarta fabrycznie, przeciąć ścieżkę = rozłączyć"
+		(property "Description" "NEW: section jumper; removed = encoders (sensors, LM2902) unpowered; the 74HC14 stays powered (transmitting); solder jumper: closed at the factory, cut the track = open"
 			(at 789.94 243.84 0)
 			(effects
 				(font
@@ -24304,7 +24304,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: zasilanie czujników; zwarcie w kablu czujnika lub wtyk silnika w złym złączu nie położy 5 V"
+		(property "Description" "NEW: sensor supply; a short in a sensor cable or the motor plug in the wrong connector will not take down the 5 V"
 			(at 848.36 246.38 0)
 			(effects
 				(font
@@ -24331,7 +24331,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 848.36 246.38 0)
 			(effects
 				(font
@@ -24441,7 +24441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "enkoder silnika"
+		(property "Description" "motor encoder"
 			(at 906.78 246.38 0)
 			(effects
 				(font
@@ -24468,7 +24468,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 906.78 246.38 0)
 			(effects
 				(font
@@ -24600,7 +24600,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 957.58 254.0 0)
 			(effects
 				(font
@@ -24653,7 +24653,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 957.58 246.38 0)
 			(effects
 				(font
@@ -24737,7 +24737,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 1010.92 254.0 0)
 			(effects
 				(font
@@ -24790,7 +24790,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1010.92 246.38 0)
 			(effects
 				(font
@@ -24874,7 +24874,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 1064.26 254.0 0)
 			(effects
 				(font
@@ -24927,7 +24927,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1064.26 246.38 0)
 			(effects
 				(font
@@ -25011,7 +25011,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 787.4 287.02 0)
 			(effects
 				(font
@@ -25064,7 +25064,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 279.4 0)
 			(effects
 				(font
@@ -25201,7 +25201,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 279.4 0)
 			(effects
 				(font
@@ -25311,7 +25311,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "enkoder osi (płytka DOBGT-F00-034)"
+		(property "Description" "axis encoder (DOBGT-F00-034 board)"
 			(at 899.16 279.4 0)
 			(effects
 				(font
@@ -25338,7 +25338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 899.16 279.4 0)
 			(effects
 				(font
@@ -25470,7 +25470,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 949.96 287.02 0)
 			(effects
 				(font
@@ -25523,7 +25523,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 949.96 279.4 0)
 			(effects
 				(font
@@ -25607,7 +25607,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 1003.3 287.02 0)
 			(effects
 				(font
@@ -25660,7 +25660,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1003.3 279.4 0)
 			(effects
 				(font
@@ -25744,7 +25744,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 1056.64 287.02 0)
 			(effects
 				(font
@@ -25797,7 +25797,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1056.64 279.4 0)
 			(effects
 				(font
@@ -25881,7 +25881,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 787.4 322.58 0)
 			(effects
 				(font
@@ -25934,7 +25934,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 314.96 0)
 			(effects
 				(font
@@ -26071,7 +26071,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 314.96 0)
 			(effects
 				(font
@@ -26208,7 +26208,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 894.08 314.96 0)
 			(effects
 				(font
@@ -26318,7 +26318,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "wartość oryginału nieznana – zmierzyć!"
+		(property "Description" "value on the original unknown – measure it!"
 			(at 949.96 314.96 0)
 			(effects
 				(font
@@ -26345,7 +26345,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 949.96 314.96 0)
 			(effects
 				(font
@@ -26482,7 +26482,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1003.3 314.96 0)
 			(effects
 				(font
@@ -26592,7 +26592,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "wartość oryginału nieznana – zmierzyć!"
+		(property "Description" "value on the original unknown – measure it!"
 			(at 1056.64 314.96 0)
 			(effects
 				(font
@@ -26619,7 +26619,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1056.64 314.96 0)
 			(effects
 				(font
@@ -26756,7 +26756,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 347.98 0)
 			(effects
 				(font
@@ -26866,7 +26866,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "wartość oryginału nieznana – zmierzyć!"
+		(property "Description" "value on the original unknown – measure it!"
 			(at 840.74 347.98 0)
 			(effects
 				(font
@@ -26893,7 +26893,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 347.98 0)
 			(effects
 				(font
@@ -27030,7 +27030,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 894.08 347.98 0)
 			(effects
 				(font
@@ -27140,7 +27140,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "wartość oryginału nieznana – zmierzyć!"
+		(property "Description" "value on the original unknown – measure it!"
 			(at 949.96 347.98 0)
 			(effects
 				(font
@@ -27167,7 +27167,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 949.96 347.98 0)
 			(effects
 				(font
@@ -27277,7 +27277,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: LM2902 (−40…125 °C, ten sam układ nóżek co LM324; teleskop pracuje na mrozie), DIP-14 w podstawce"
+		(property "Description" "CHANGED: LM2902 (−40…125 °C, the same pinout as the LM324; the telescope works in frost), DIP-14 in a socket"
 			(at 1010.92 345.44 0)
 			(effects
 				(font
@@ -27304,7 +27304,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1010.92 345.44 0)
 			(effects
 				(font
@@ -27438,7 +27438,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: LM2902 (−40…125 °C, ten sam układ nóżek co LM324; teleskop pracuje na mrozie), DIP-14 w podstawce"
+		(property "Description" "CHANGED: LM2902 (−40…125 °C, the same pinout as the LM324; the telescope works in frost), DIP-14 in a socket"
 			(at 795.02 381.0 0)
 			(effects
 				(font
@@ -27465,7 +27465,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 795.02 381.0 0)
 			(effects
 				(font
@@ -27599,7 +27599,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: LM2902 (−40…125 °C, ten sam układ nóżek co LM324; teleskop pracuje na mrozie), DIP-14 w podstawce"
+		(property "Description" "CHANGED: LM2902 (−40…125 °C, the same pinout as the LM324; the telescope works in frost), DIP-14 in a socket"
 			(at 863.6 381.0 0)
 			(effects
 				(font
@@ -27626,7 +27626,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 863.6 381.0 0)
 			(effects
 				(font
@@ -27760,7 +27760,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: LM2902 (−40…125 °C, ten sam układ nóżek co LM324; teleskop pracuje na mrozie), DIP-14 w podstawce"
+		(property "Description" "CHANGED: LM2902 (−40…125 °C, the same pinout as the LM324; the telescope works in frost), DIP-14 in a socket"
 			(at 932.18 381.0 0)
 			(effects
 				(font
@@ -27787,7 +27787,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 932.18 381.0 0)
 			(effects
 				(font
@@ -27921,7 +27921,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: LM2902 (−40…125 °C, ten sam układ nóżek co LM324; teleskop pracuje na mrozie), DIP-14 w podstawce"
+		(property "Description" "CHANGED: LM2902 (−40…125 °C, the same pinout as the LM324; the telescope works in frost), DIP-14 in a socket"
 			(at 998.22 386.08 0)
 			(effects
 				(font
@@ -27948,7 +27948,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 998.22 386.08 0)
 			(effects
 				(font
@@ -28058,7 +28058,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: chroni LM324 włożony odwrotnie"
+		(property "Description" "NEW: protects an LM324 inserted backwards"
 			(at 1049.02 381.0 0)
 			(effects
 				(font
@@ -28085,7 +28085,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1049.02 381.0 0)
 			(effects
 				(font
@@ -28222,7 +28222,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 421.64 0)
 			(effects
 				(font
@@ -28359,7 +28359,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 421.64 0)
 			(effects
 				(font
@@ -28496,7 +28496,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: obejscie wzmacniacza LM2902, potrzebne tylko bez U7"
+		(property "Assembly" "DNP: LM2902 amplifier bypass, needed only without U7"
 			(at 894.08 421.64 0)
 			(effects
 				(font
@@ -28633,7 +28633,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 949.96 421.64 0)
 			(effects
 				(font
@@ -28770,7 +28770,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1003.3 421.64 0)
 			(effects
 				(font
@@ -28907,7 +28907,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: obejscie wzmacniacza LM2902, potrzebne tylko bez U7"
+		(property "Assembly" "DNP: LM2902 amplifier bypass, needed only without U7"
 			(at 1056.64 421.64 0)
 			(effects
 				(font
@@ -29044,7 +29044,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 457.2 0)
 			(effects
 				(font
@@ -29181,7 +29181,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 840.74 457.2 0)
 			(effects
 				(font
@@ -29318,7 +29318,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: obejscie wzmacniacza LM2902, potrzebne tylko bez U7"
+		(property "Assembly" "DNP: LM2902 amplifier bypass, needed only without U7"
 			(at 894.08 457.2 0)
 			(effects
 				(font
@@ -29455,7 +29455,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 949.96 457.2 0)
 			(effects
 				(font
@@ -29592,7 +29592,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1003.3 457.2 0)
 			(effects
 				(font
@@ -29729,7 +29729,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "DNP: obejscie wzmacniacza LM2902, potrzebne tylko bez U7"
+		(property "Assembly" "DNP: LM2902 amplifier bypass, needed only without U7"
 			(at 1056.64 457.2 0)
 			(effects
 				(font
@@ -29866,7 +29866,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 787.4 490.22 0)
 			(effects
 				(font
@@ -29976,7 +29976,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 848.36 485.14 0)
 			(effects
 				(font
@@ -30003,7 +30003,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 848.36 485.14 0)
 			(effects
 				(font
@@ -30113,7 +30113,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 916.94 485.14 0)
 			(effects
 				(font
@@ -30140,7 +30140,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 916.94 485.14 0)
 			(effects
 				(font
@@ -30250,7 +30250,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 988.06 485.14 0)
 			(effects
 				(font
@@ -30277,7 +30277,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 988.06 485.14 0)
 			(effects
 				(font
@@ -30387,7 +30387,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 1056.64 485.14 0)
 			(effects
 				(font
@@ -30414,7 +30414,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1056.64 485.14 0)
 			(effects
 				(font
@@ -30524,7 +30524,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 795.02 520.7 0)
 			(effects
 				(font
@@ -30551,7 +30551,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 795.02 520.7 0)
 			(effects
 				(font
@@ -30661,7 +30661,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 863.6 520.7 0)
 			(effects
 				(font
@@ -30688,7 +30688,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 863.6 520.7 0)
 			(effects
 				(font
@@ -30798,7 +30798,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ZMIANA: DIP-14; bramki 2 i 3 (w oryginale nieużywane, wejścia 3 i 5 spięte z RB5 i RB3) użyte do TX i LED"
+		(property "Description" "CHANGED: DIP-14; gates 2 and 3 (unused on the original, inputs 3 and 5 tied to RB5 and RB3) used for TX and the LED"
 			(at 924.56 533.4 0)
 			(effects
 				(font
@@ -30825,7 +30825,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 924.56 533.4 0)
 			(effects
 				(font
@@ -30935,7 +30935,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: chroni 74HC14 włożony odwrotnie; zasilanie wprost z 5 V (nie przez J16), bo przez U8 idzie nadawanie"
+		(property "Description" "NEW: protects a 74HC14 inserted backwards; powered straight from 5 V (not through J16), because transmitting goes through U8"
 			(at 980.44 523.24 0)
 			(effects
 				(font
@@ -30962,7 +30962,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 980.44 523.24 0)
 			(effects
 				(font
@@ -31099,7 +31099,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1033.78 523.24 0)
 			(effects
 				(font
@@ -31209,7 +31209,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED zasilania sekcji „12V SILNIK”"
+		(property "Description" "NEW: section power LED \"12V MOTOR\""
 			(at 1158.24 35.56 0)
 			(effects
 				(font
@@ -31236,7 +31236,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1158.24 35.56 0)
 			(effects
 				(font
@@ -31320,7 +31320,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 1214.12 33.02 0)
 			(effects
 				(font
@@ -31346,7 +31346,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „12V SILNIK”; zgaszona = zdjęta zworka albo zadziałał bezpiecznik sekcji"
+		(property "Description" "NEW: \"12V MOTOR\" LED; off = jumper removed or the section fuse has tripped"
 			(at 1214.12 30.48 0)
 			(effects
 				(font
@@ -31373,7 +31373,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1214.12 30.48 0)
 			(effects
 				(font
@@ -31483,7 +31483,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED zasilania sekcji „12V WYJ”"
+		(property "Description" "NEW: section power LED \"12V OUT\""
 			(at 1272.54 35.56 0)
 			(effects
 				(font
@@ -31510,7 +31510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1272.54 35.56 0)
 			(effects
 				(font
@@ -31594,7 +31594,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 1330.96 33.02 0)
 			(effects
 				(font
@@ -31620,7 +31620,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „12V WYJ”; zgaszona = zdjęta zworka albo zadziałał bezpiecznik sekcji"
+		(property "Description" "NEW: \"12V OUT\" LED; off = jumper removed or the section fuse has tripped"
 			(at 1330.96 30.48 0)
 			(effects
 				(font
@@ -31647,7 +31647,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1330.96 30.48 0)
 			(effects
 				(font
@@ -31757,7 +31757,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED zasilania sekcji „5V PIC”"
+		(property "Description" "NEW: section power LED \"5V PIC\""
 			(at 1389.38 35.56 0)
 			(effects
 				(font
@@ -31784,7 +31784,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1389.38 35.56 0)
 			(effects
 				(font
@@ -31868,7 +31868,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 1160.78 66.04 0)
 			(effects
 				(font
@@ -31894,7 +31894,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „5V PIC”; zgaszona = zdjęta zworka albo zadziałał bezpiecznik sekcji"
+		(property "Description" "NEW: \"5V PIC\" LED; off = jumper removed or the section fuse has tripped"
 			(at 1160.78 63.5 0)
 			(effects
 				(font
@@ -31921,7 +31921,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1160.78 63.5 0)
 			(effects
 				(font
@@ -32031,7 +32031,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED zasilania sekcji „5V ENK”"
+		(property "Description" "NEW: section power LED \"5V ENC\""
 			(at 1219.2 68.58 0)
 			(effects
 				(font
@@ -32058,7 +32058,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1219.2 68.58 0)
 			(effects
 				(font
@@ -32142,7 +32142,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 1277.62 66.04 0)
 			(effects
 				(font
@@ -32168,7 +32168,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „5V ENK”; zgaszona = zdjęta zworka albo zadziałał bezpiecznik sekcji"
+		(property "Description" "NEW: \"5V ENC\" LED; off = jumper removed or the section fuse has tripped"
 			(at 1277.62 63.5 0)
 			(effects
 				(font
@@ -32195,7 +32195,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1277.62 63.5 0)
 			(effects
 				(font
@@ -32305,7 +32305,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: diody kierunku silnika"
+		(property "Description" "NEW: motor direction LEDs"
 			(at 1333.5 68.58 0)
 			(effects
 				(font
@@ -32332,7 +32332,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1333.5 68.58 0)
 			(effects
 				(font
@@ -32416,7 +32416,7 @@
 				)
 			)
 		)
-		(property "Value" "czerwona 0805"
+		(property "Value" "red 0805"
 			(at 1391.92 66.04 0)
 			(effects
 				(font
@@ -32442,7 +32442,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „SILNIK →”, świeci przy obrocie w jedną stronę"
+		(property "Description" "NEW: \"MOTOR →\" LED, lights while turning one way"
 			(at 1391.92 63.5 0)
 			(effects
 				(font
@@ -32469,7 +32469,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1391.92 63.5 0)
 			(effects
 				(font
@@ -32553,7 +32553,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 1160.78 101.6 0)
 			(effects
 				(font
@@ -32579,7 +32579,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED „SILNIK ←”, świeci przy obrocie w drugą stronę"
+		(property "Description" "NEW: \"MOTOR ←\" LED, lights while turning the other way"
 			(at 1160.78 99.06 0)
 			(effects
 				(font
@@ -32606,7 +32606,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1160.78 99.06 0)
 			(effects
 				(font
@@ -32716,7 +32716,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 1219.2 101.6 0)
 			(effects
 				(font
@@ -32743,7 +32743,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1219.2 101.6 0)
 			(effects
 				(font
@@ -32827,7 +32827,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 1277.62 101.6 0)
 			(effects
 				(font
@@ -32853,7 +32853,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED enkodera (RB2); miga przy obrocie = czujnik działa"
+		(property "Description" "NEW: encoder LED (RB2); blinks while turning = the sensor works"
 			(at 1277.62 99.06 0)
 			(effects
 				(font
@@ -32880,7 +32880,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1277.62 99.06 0)
 			(effects
 				(font
@@ -32990,7 +32990,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 1333.5 101.6 0)
 			(effects
 				(font
@@ -33017,7 +33017,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1333.5 101.6 0)
 			(effects
 				(font
@@ -33101,7 +33101,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 1391.92 101.6 0)
 			(effects
 				(font
@@ -33127,7 +33127,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED enkodera (RB3); miga przy obrocie = czujnik działa"
+		(property "Description" "NEW: encoder LED (RB3); blinks while turning = the sensor works"
 			(at 1391.92 99.06 0)
 			(effects
 				(font
@@ -33154,7 +33154,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1391.92 99.06 0)
 			(effects
 				(font
@@ -33264,7 +33264,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 1158.24 134.62 0)
 			(effects
 				(font
@@ -33291,7 +33291,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1158.24 134.62 0)
 			(effects
 				(font
@@ -33375,7 +33375,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 1214.12 134.62 0)
 			(effects
 				(font
@@ -33401,7 +33401,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED enkodera (RB4); miga przy obrocie = czujnik działa"
+		(property "Description" "NEW: encoder LED (RB4); blinks while turning = the sensor works"
 			(at 1214.12 132.08 0)
 			(effects
 				(font
@@ -33428,7 +33428,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1214.12 132.08 0)
 			(effects
 				(font
@@ -33538,7 +33538,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE"
+		(property "Description" "NEW"
 			(at 1272.54 134.62 0)
 			(effects
 				(font
@@ -33565,7 +33565,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1272.54 134.62 0)
 			(effects
 				(font
@@ -33649,7 +33649,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 1330.96 134.62 0)
 			(effects
 				(font
@@ -33675,7 +33675,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NOWE: LED enkodera (RB5); miga przy obrocie = czujnik działa"
+		(property "Description" "NEW: encoder LED (RB5); blinks while turning = the sensor works"
 			(at 1330.96 132.08 0)
 			(effects
 				(font
@@ -33702,7 +33702,7 @@
 				(hide yes)
 			)
 		)
-		(property "Montaz" "PCBWay"
+		(property "Assembly" "PCBWay"
 			(at 1330.96 132.08 0)
 			(effects
 				(font
@@ -33812,7 +33812,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "otwór montażowy"
+		(property "Description" "mounting hole"
 			(at 1135.38 243.84 0)
 			(effects
 				(font
@@ -33874,7 +33874,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "otwór montażowy"
+		(property "Description" "mounting hole"
 			(at 1145.54 243.84 0)
 			(effects
 				(font
@@ -33936,7 +33936,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "otwór montażowy"
+		(property "Description" "mounting hole"
 			(at 1155.7 243.84 0)
 			(effects
 				(font
@@ -33998,7 +33998,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "otwór montażowy"
+		(property "Description" "mounting hole"
 			(at 1165.86 243.84 0)
 			(effects
 				(font
@@ -34709,7 +34709,7 @@
 			)
 		)
 	)
-	(text "MC004-R: płytka osi Dobsona Sky-Watcher (Flextube 300P SynScan), SMD, 4 warstwy, 63,8 x 53,3 mm (rozmiar oryginału)."
+	(text "MC004-R: Sky-Watcher Dobsonian axis board (Flextube 300P SynScan), SMD, 4 layers, 63.8 x 53.3 mm (the size of the original)."
 		(exclude_from_sim no)
 		(at 25 800 0)
 		(effects
@@ -34720,7 +34720,7 @@
 		)
 		(uuid "9a9d26fe-475c-5e90-87d4-44d87607e2cb")
 	)
-	(text "Połączenia PIC16F886 1:1 z MC004 (schemat ozarchie 2025-09-29 + deasemblacja MC004d.hex; enkodery wg ścieżek oryginału, schemat ma tam błąd)."
+	(text "PIC16F886 connections 1:1 with MC004 (ozarchie schematic 2025-09-29 + disassembly of MC004d.hex; encoders follow the original tracks, the schematic is wrong there)."
 		(exclude_from_sim no)
 		(at 25 804 0)
 		(effects
@@ -34731,7 +34731,7 @@
 		)
 		(uuid "8eb78191-202d-59ec-9d6f-c12781631859")
 	)
-	(text "Zmiany: zabezpieczenia linii TxRxD/DROP i zasilania, nadawanie przez 74HC14 + 2N7002 (Q1, Q2), ICSP, UART, LED, TP."
+	(text "Changes: protection of the TxRxD/DROP lines and the supply, transmitting through 74HC14 + 2N7002 (Q1, Q2), ICSP, UART, LEDs, TPs."
 		(exclude_from_sim no)
 		(at 25 808 0)
 		(effects
@@ -34742,7 +34742,7 @@
 		)
 		(uuid "e51d51ee-7d9a-5923-ad5b-caa08a78f2dc")
 	)
-	(text "J9 ALT/AZ: zworka na pinach 1-2 = oś 2 (ALT), na 2-3 lub brak = oś 1 (AZ). JP1-JP3 rozwarte. Pola LCSC / MPN / Montaz (ukryte) przy symbolach."
+	(text "J9 ALT/AZ: jumper on pins 1-2 = axis 2 (ALT), on 2-3 or none = axis 1 (AZ). JP1-JP3 open. LCSC / MPN / Assembly fields (hidden) next to the symbols."
 		(exclude_from_sim no)
 		(at 25 812 0)
 		(effects
@@ -34753,7 +34753,7 @@
 		)
 		(uuid "fce905d4-40dc-5db4-a736-243486edef1c")
 	)
-	(text "Każdy pin ma etykietę sieci; nazwy sieci opisane w kicad/netlist.py (połączenia) i netlist_smd.py (obudowy SMD)."
+	(text "Every pin has a net label; net names are described in kicad/netlist.py (connections) and netlist_smd.py (SMD footprints)."
 		(exclude_from_sim no)
 		(at 25 816 0)
 		(effects

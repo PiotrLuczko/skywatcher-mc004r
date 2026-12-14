@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Porządkuje opisy (silkscreen) na gotowej, poprowadzonej płytce; ścieżek nie rusza.
+"""Tidies up the silkscreen on a finished, routed board; it does not touch the tracks.
 
-  python3 fix_silk.py <plik.kicad_pcb> [--min 0.8]
+  python3 fix_silk.py <file.kicad_pcb> [--min 0.8]
 
-- przenosi na warstwę Fab fragmenty obrysów elementów wystające poza płytkę (np. złącza wystające za krawędź),
-- dla każdego oznaczenia (R12, U5...) i napisu (ICSP, 5V...) zostawia je, jeśli nie koliduje; inaczej szuka
-  wolnego miejsca obok elementu / w pobliżu, zmniejszając czcionkę do --min mm; gdy się nie da: ukrywa
-  (oznaczenie zostaje na warstwie montażowej Fab i w pliku pozycji).
+- moves the parts of part outlines that stick out past the board (e.g. connectors over the edge) to the Fab layer,
+- keeps every reference (R12, U5...) and board text (ICSP, 5V...) where it is if it does not collide; otherwise looks for
+  free space next to the part / nearby, shrinking the font down to --min mm; when that fails it hides it
+  (the reference stays on the Fab assembly layer and in the position file).
 """
 import gc, os, sys
 from collections import defaultdict
@@ -15,9 +15,9 @@ import pcbnew
 
 MM = pcbnew.FromMM
 TO = pcbnew.ToMM
-PAD_GAP = 0.15     # odstęp opisu od pól (maska)
-SILK_GAP = 0.15    # odstęp między opisami
-EDGE_GAP = 0.3     # od krawędzi płytki
+PAD_GAP = 0.15     # gap between text and pads (solder mask)
+SILK_GAP = 0.15    # gap between texts
+EDGE_GAP = 0.3     # from the board edge
 CELL = 2.0
 
 
@@ -49,7 +49,7 @@ def rect(bb, grow=0.0):
 
 
 def seg_rects(shape, grow):
-    """Prostokąty obejmujące kształt opisu (odcinek: wąski, nie cały bbox)."""
+    """Rectangles covering the shape of a text (a segment: narrow, not its whole bbox)."""
     w = TO(shape.GetWidth()) / 2 + grow
     if shape.GetShape() == pcbnew.SHAPE_T_SEGMENT:
         a, b = shape.GetStart(), shape.GetEnd()
@@ -65,7 +65,7 @@ def seg_rects(shape, grow):
 
 
 def main(pcb, min_size):
-    gc.disable()                          # usunięte obiekty KiCad + GC Pythona = segfault
+    gc.disable()                          # deleted KiCad objects + Python's GC = segfault
     b = pcbnew.LoadBoard(str(pcb))
     outline = pcbnew.SHAPE_POLY_SET()
     b.GetBoardPolygonOutlines(outline)
@@ -78,25 +78,25 @@ def main(pcb, min_size):
     silk = {pcbnew.F_SilkS: 'F', pcbnew.B_SilkS: 'B'}
     grids = {'F': Grid(), 'B': Grid()}
     removed = 0
-    padgrid = {'F': Grid(), 'B': Grid()}             # pola i otwory: obrys elementu nie może na nie wchodzić
+    padgrid = {'F': Grid(), 'B': Grid()}             # pads and holes: a part outline must not cover them
     for pad in b.GetPads():
         r = rect(pad.GetBoundingBox(), 0.05)
         for side, layer in (('F', pcbnew.F_Mask), ('B', pcbnew.B_Mask)):
             if pad.IsOnLayer(layer) or (pad.HasHole() and not pad.IsOnCopperLayer()):
                 padgrid[side].add(r)
-    # 1) obrysy elementów: poza płytką albo na polu/otworze -> na warstwę Fab; reszta = przeszkody
+    # 1) part outlines: off the board or over a pad/hole -> Fab layer; the rest are obstacles
     for fp in b.GetFootprints():
         for it in list(fp.GraphicalItems()):
             if it.GetLayer() in silk and isinstance(it, pcbnew.PCB_SHAPE):
                 rs = seg_rects(it, 0)
-                if it.GetShape() == pcbnew.SHAPE_T_CIRCLE:      # okrąg: sprawdzamy obwód, nie cały prostokąt
+                if it.GetShape() == pcbnew.SHAPE_T_CIRCLE:      # circle: check the circumference, not the whole rectangle
                     import math
                     c, rad = it.GetCenter(), TO(it.GetRadius())
                     rs = [(TO(c.x) + rad * math.cos(a) - 0.1, TO(c.y) + rad * math.sin(a) - 0.1,
                            TO(c.x) + rad * math.cos(a) + 0.1, TO(c.y) + rad * math.sin(a) + 0.1)
                           for a in [k * math.pi / 18 for k in range(36)]]
                 if not all(inside(r, 0.0) for r in rs) or any(padgrid[silk[it.GetLayer()]].hit(r) for r in rs):
-                    it.SetLayer(pcbnew.F_Fab if it.GetLayer() == pcbnew.F_SilkS else pcbnew.B_Fab)   # przenieś na Fab
+                    it.SetLayer(pcbnew.F_Fab if it.GetLayer() == pcbnew.F_SilkS else pcbnew.B_Fab)   # move to Fab
                     removed += 1
                     continue
                 for r in seg_rects(it, SILK_GAP):
@@ -106,12 +106,12 @@ def main(pcb, min_size):
         for side, layer in (('F', pcbnew.F_Mask), ('B', pcbnew.B_Mask)):
             if pad.IsOnLayer(layer):
                 grids[side].add(r, ('pad', pad.GetParentFootprint().GetReference()))
-    for fp in b.GetFootprints():                         # otwory montażowe (bez pól)
+    for fp in b.GetFootprints():                         # mounting holes (no pads)
         if 'MountingHole' in fp.GetFPIDAsString():
             for side in 'FB':
                 grids[side].add(rect(fp.GetBoundingBox(), 0.2), ('hole', fp.GetReference()))
-    # napisy płytki (tytuły sekcji, etykiety), które nie kolidują z elementami: zostają na miejscu,
-    # a linie sekcji przerywają się wokół nich
+    # board texts (section titles, labels) that do not collide with parts stay where they are,
+    # and the section lines are broken around them
     prekept = set()
     for d in b.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in silk:
@@ -120,7 +120,7 @@ def main(pcb, min_size):
             if inside(r) and not grids[side].hit(r):
                 grids[side].add(rect(d.GetBoundingBox(), SILK_GAP), 'text')
                 prekept.add(d.m_Uuid.AsString())
-    # linie sekcji: przerwij tam, gdzie przecinają elementy lub inne linie
+    # section lines: break them where they cross parts or other lines
     secgrid = {'F': Grid(), 'B': Grid()}
     cut = 0
     for d in list(b.GetDrawings()):
@@ -162,18 +162,18 @@ def main(pcb, min_size):
         for k, v in secgrid[side].cells.items():
             grids[side].cells[k].extend(v)
 
-    # 2) teksty do ułożenia: oznaczenia elementów i napisy płytki
+    # 2) texts to place: part references and board texts
     items = []
     for fp in b.GetFootprints():
         ref = fp.Reference()
         if 'MountingHole' in fp.GetFPIDAsString():
-            ref.SetVisible(False)                        # H1..H4: oznaczenie otworu niepotrzebne na płytce
+            ref.SetVisible(False)                        # H1..H4: a hole reference is not needed on the board
         elif ref.IsVisible() and ref.GetLayer() in silk:
             items.append(('ref', ref, fp))
     for d in b.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in silk and d.m_Uuid.AsString() not in prekept:
             items.append(('txt', d, None))
-    # duże napisy (tytuły sekcji) najpierw, potem większe elementy
+    # large texts (section titles) first, then the bigger parts
     items.sort(key=lambda it: (it[0] != 'txt', -TO(it[1].GetTextHeight()),
                                -(it[2].GetArea() if it[2] else 0)))
 
@@ -218,7 +218,7 @@ def main(pcb, min_size):
                                   (cx0 - g - tw / 2, my + f * (cy1 - cy0)), (cx1 + g + tw / 2, my + f * (cy1 - cy0))]
                     for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
                         cands.append((mx + dx * ((cx1 - cx0) / 2 + g + tw / 2), my + dy * ((cy1 - cy0) / 2 + g + th / 2)))
-                elif TO(h0) >= 1.5:     # tytuł sekcji: tylko w poziomie, nie przeskakuje linii sekcji
+                elif TO(h0) >= 1.5:     # section title: horizontal only, does not jump over section lines
                     for dx in [0] + [s * k * 0.5 for k in range(1, 81) for s in (1, -1)]:
                         cands.append((x + dx, y))
                 else:
@@ -228,9 +228,9 @@ def main(pcb, min_size):
                                 cands.append((x + dx * rr, y + dy * rr))
                 for px, py in cands:
                     t.SetPosition(pcbnew.VECTOR2I(MM(px), MM(py)))
-                    if not fp:          # napis płytki: pozycja = punkt zaczepienia
+                    if not fp:          # board text: position = anchor point
                         pass
-                    else:               # oznaczenie: wyśrodkuj prostokąt na kandydacie
+                    else:               # reference: centre the rectangle on the candidate
                         r = bbox_of(t)
                         t.Move(pcbnew.VECTOR2I(MM(px - (r[0] + r[2]) / 2), MM(py - (r[1] + r[3]) / 2)))
                     if ok(t, side, owner):
@@ -250,11 +250,11 @@ def main(pcb, min_size):
             t.SetVisible(False) if kind == 'ref' else t.SetLayer(pcbnew.Cmts_User)
             hidden += 1
     pcbnew.SaveBoard(str(pcb), b)
-    pro = pcb.with_suffix('.kicad_pro')                 # obrysy złączy przycięte celowo -> bez ostrzeżeń o bibliotece
+    pro = pcb.with_suffix('.kicad_pro')                 # connector outlines trimmed on purpose -> no library warnings
     if pro.exists():
         pro.write_text(pro.read_text().replace('"lib_footprint_mismatch": "warning"', '"lib_footprint_mismatch": "ignore"'))
-    print(f'{pcb.name}: bez zmian {kept}, przesunięte {moved} (w tym zmniejszone {shrunk}), '
-          f'ukryte {hidden}, fragmenty obrysów poza płytką -> Fab {removed}, przerwane linie sekcji {cut}')
+    print(f'{pcb.name}: unchanged {kept}, moved {moved} (of which shrunk {shrunk}), '
+          f'hidden {hidden}, outline parts off the board -> Fab {removed}, section lines broken {cut}')
 
 
 if __name__ == '__main__':

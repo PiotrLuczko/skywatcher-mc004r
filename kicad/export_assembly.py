@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Paczka zamówienia PCBWay z pełnym montażem (turnkey): płytka SMD 4 warstwy, elementy po obu stronach.
+"""PCBWay order package with full (turnkey) assembly: 4-layer SMD board, parts on both sides.
 
-Uruchamiane przez zamowienia.py -> mc004r/orders/pcbway/smd_4layer/:
-<nazwa>_gerber.zip, <nazwa>_BOM.csv (części producenta + numery LCSC z czesci.py), <nazwa>_CPL.csv,
-<nazwa>_assembly_top.pdf / _bottom.pdf (rysunek montażowy), ASSEMBLY_NOTES.txt (dla fabryki, po angielsku),
-ZAMOWIENIE.md (instrukcja), MC004d.hex, preview/ (rendery, nie wgrywać). PIC programuje klient (PICkit, J6).
-(Wariant przewlekany i paczki JLCPCB wycofane 2026-11-26; archiwum: mc004r/jedna_plytka_archiwum_2026-11-26.zip.)
+Run by orders.py -> mc004r/orders/pcbway/smd_4layer/:
+<name>_gerber.zip, <name>_BOM.csv (manufacturer parts + LCSC numbers from part_numbers.py), <name>_CPL.csv,
+<name>_assembly_top.pdf / _bottom.pdf (assembly drawing), ASSEMBLY_NOTES.txt (for the factory, in English),
+ORDER.md (instructions), MC004d.hex, preview/ (renders, do not upload). The customer programs the PIC (PICkit, J6).
+(The through-hole variant and the JLCPCB packages were retired on 2026-11-26; archive: mc004r/single_board_archive_2026-11-26.zip.)
 """
 import csv, shutil
 from collections import defaultdict
 from pathlib import Path
 import pcbnew
 import export_fab
-import czesci as J
+import part_numbers as J
 import orig
 
 HERE = Path(__file__).parent
@@ -26,7 +26,7 @@ def refkey(r):
 
 
 def merge_rows(rows, fp_idx, same):
-    """Łączy wiersze tej samej części (pola `same` równe), wartości jako 'a / b'; sortuje po obudowie."""
+    """Merges rows of the same part (equal `same` fields), values as 'a / b'; sorts by footprint."""
     out = {}
     for key, refs in rows.items():
         k = tuple(key[i] for i in same)
@@ -41,12 +41,12 @@ def merge_rows(rows, fp_idx, same):
 
 
 def en_vals(val):
-    """'100n / 100n/50V' -> '100nF' (opisy po angielsku dla obsługi fabryki, bez powtórzeń)."""
+    """'100n / 100n/50V' -> '100nF' (English descriptions for the factory staff, no repeats)."""
     return ' / '.join(dict.fromkeys(J.en(v) for v in val.split(' / ')))
 
 
 def supplier(lc):
-    """Kolumny dla PCBWay: preferowany dostawca LCSC (sprawdzone numery)."""
+    """Columns for PCBWay: LCSC as the preferred supplier (checked numbers)."""
     return ['LCSC', lc, f'https://www.lcsc.com/product-detail/{lc}.html'] if lc else ['', '', '']
 
 
@@ -91,24 +91,24 @@ Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shu
    crossed out on the assembly drawings.
 """
 
-ZAMOWIENIE_SMD = """# Zamówienie PCBWay: MC004-R SMD 4 warstwy (pełny montaż)
+ORDER_GUIDE = """# PCBWay order: MC004-R SMD, 4 layers (full assembly)
 
-PCBWay kupuje wszystkie części z BOM (wg numerów producenta) i lutuje **wszystko**, także gniazda J2, J4, J5 i listwę
-UART J7. Po otrzymaniu zostaje tylko programowanie PIC-a i sprawdzenie zworki J9 (piny 1-2 = ALT, 2-3 lub brak = AZ).
+PCBWay buys all parts in the BOM (by manufacturer part number) and solders **everything**, including the jacks J2, J4, J5
+and the UART header J7. On arrival only programming the PIC and checking jumper J9 remain (pins 1-2 = ALT, 2-3 or none = AZ).
 
-## Pliki
-| Plik | Gdzie wgrać |
+## Files
+| File | Where to upload |
 |---|---|
 | `mc004r_smd4_gerber.zip` | PCB: „Upload Gerber File” |
 | `mc004r_smd4_BOM.csv` | Assembly: „BOM file” |
 | `mc004r_smd4_CPL.csv` | Assembly: „Centroid / Pick&Place file” |
-| `mc004r_smd4_assembly_top.pdf`, `mc004r_smd4_assembly_bottom.pdf` | Assembly: dołączyć jako rysunek montażowy (albo wysłać mailem opiekunowi zamówienia) |
-| `ASSEMBLY_NOTES.txt` | Assembly: pole „Notes / Remarks” (wkleić tekst) |
-| `preview/` | rendery 3D, tylko do obejrzenia (nie wgrywać) |
-| `MC004d.hex` | firmware; wgrywasz sam PICkitem przez J6 |
+| `mc004r_smd4_assembly_top.pdf`, `mc004r_smd4_assembly_bottom.pdf` | Assembly: attach as the assembly drawing (or email it to the order contact) |
+| `ASSEMBLY_NOTES.txt` | Assembly: the "Notes / Remarks" field (paste the text) |
+| `preview/` | 3D renders, for viewing only (do not upload) |
+| `MC004d.hex` | firmware; you program it yourself with a PICkit through J6 |
 
-## Formularz PCB Assembly (pcbway.com -> PCB Assembly -> Quote Now)
-| Pole | Wpisz |
+## PCB Assembly form (pcbway.com -> PCB Assembly -> Quote Now)
+| Field | Enter |
 |---|---|
 | Service | **Turnkey** |
 | Board type | Single pieces |
@@ -119,43 +119,43 @@ UART J7. Po otrzymaniu zostaje tylko programowanie PIC-a i sprawdzenie zworki J9
 | Number of BGA/QFP Parts | **0** |
 | Number of Through-Hole Parts | **{tht}** |
 
-## Parametry płytki
-Layers **4**, {size}, FR-4, **1,6 mm**, Surface finish **ENIG** (drobne nóżki SOIC),
-Copper: **outer 1 oz, inner 1 oz** (warstwami wewnętrznymi płynie 12 V do 2 A; domyślne 0,5 oz to za mało),
-Via process: **Tenting vias** (standardowe zakrycie maską, bez płatnego żywicowania VIPPO pod U1),
-Min track/spacing 6/6 mil (na płytce: ścieżki od 0,2 mm, odstępy 0,2 mm), min hole 0,3 mm,
-Solder mask zielona, Silkscreen biały, Quantity 5 (PCB) / 2 (Assembly).
+## Board parameters
+Layers **4**, {size}, FR-4, **1.6 mm**, Surface finish **ENIG** (fine SOIC pins),
+Copper: **outer 1 oz, inner 1 oz** (the inner layers carry 12 V at up to 2 A; the default 0.5 oz is too little),
+Via process: **Tenting vias** (standard solder mask cover, no paid VIPPO resin fill under U1),
+Min track/spacing 6/6 mil (on the board: tracks from 0.2 mm, gaps 0.2 mm), min hole 0.3 mm,
+Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 
-## Zanim zamówisz (gniazda są pionowe jak w oryginale, układ pól i pinów potwierdzony ze zdjęć)
-- **Sprawdź miernikiem tor enkoderów na oryginalnej płytce** (bez zasilania, złącza odpięte). Połączenia odczytałem
-  ze zdjęć, a kilka odcinków jest schowanych pod układami. Każda para ma mieć przejście: U5.23–U8.8, U5.24–U8.10,
+## Before you order (the jacks are vertical as on the original, pad and pin layout confirmed from photos)
+- **Check the encoder path on the original board with a meter** (unpowered, connectors unplugged). I read the connections
+  from photos, and a few segments are hidden under the chips. Every pair must have continuity: U5.23–U8.8, U5.24–U8.10,
   U5.25–U8.2, U5.26–U8.12, MOTOR-IR 3–U7.5, MOTOR-IR 4–U7.3, AXIS-IR 3–U7.12, AXIS-IR 4–U7.10,
-  U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. Jeśli któraś nie ma, nie zamawiaj.
-- Wydrukuj `kicad/mc004r/smd_4layer/render/mc004r_smd4_wydruk_1do1.pdf` w skali 100 % i przyłóż do oryginalnej
-  płytki: otwory montażowe, środki gniazd, złącza JST.
-- Gniazda montuje PCBWay (J2: Same Sky/CUI **PJ-006A** 5,5/2,0 mm pod standardowy wtyk 5,5/2,1 mm, pionowe, wys. 13,2 mm;
-  J4: On-Shore **PJ012-6P6CX** RJ12 pionowe; J5: On-Shore **PJ012-8P8CX** RJ45 pionowe, oba wys. 16,4 mm; w oryginale
-  zmierzono 17,0 mm). **Zmierz suwmiarką na oryginalnej płytce wysokość gniazda DC nad laminatem** (w projekcie 13,2 mm)
-  i średnicę bolca (2,0 czy 2,1 mm) oraz rozstaw otworów montażowych (w projekcie 55,9 x 45,6 mm).
+  U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. If any of them does not, do not order.
+- Print `kicad/mc004r/smd_4layer/render/mc004r_smd4_print_1to1.pdf` at 100 % scale and lay it on the original
+  board: mounting holes, jack centres, JST connectors.
+- PCBWay fits the jacks (J2: Same Sky/CUI **PJ-006A** 5.5/2.0 mm for a standard 5.5/2.1 mm plug, vertical, height 13.2 mm;
+  J4: On-Shore **PJ012-6P6CX** RJ12 vertical; J5: On-Shore **PJ012-8P8CX** RJ45 vertical, both 16.4 mm high; 17.0 mm was
+  measured on the original). **Measure with a caliper on the original board the height of the DC jack above the laminate** (13.2 mm in the design)
+  and the pin diameter (2.0 or 2.1 mm), and the mounting hole spacing (55.9 x 45.6 mm in the design).
 
-## Potem
-- Pola {dnp} mają zostać **puste** (jak na oryginalnych płytkach). Nie ma ich w BOM ani CPL, a na rysunku
-  montażowym są przekreślone; jeśli PCBWay o nie zapyta, potwierdź „DNP”.
-- PCBWay sprawdzi pliki i BOM (1-2 dni) i może zaproponować zamienniki. Rezystory, kondensatory, LED, ferryty:
-  akceptuj. Układy scalone, U1, diody, bezpieczniki, złącza: podeślij mi propozycję przed akceptacją.
-- Jeśli zapytają o obrót/biegunowość elementu: obowiązuje rysunek montażowy (PDF), nie nadruk.
-- Gniazda J2, J4, J5 i listwa J7 nie mają numerów LCSC (PCBWay kupi je np. w Digi-Key / Mouser); zamienników gniazd
-  nie akceptuj bez sprawdzenia rysunku (wysokość, rozstaw nóżek). Dostępności tych części nie sprawdzałem.
-- Przed pierwszym włączeniem sprawdź miernikiem na gotowej płytce: środkowy pin gniazda DC = plus, brak zwarcia
-  12 V–GND, oraz które styki RJ12/RJ45 to 12 V i GND (porównaj z oryginalną płytką), zanim wepniesz pilota.
-- Zworka J9 (ALT/AZ, wyjmowana, listwa 3-pin od spodu płytki): na pinach 1-2 = oś ALT; na pinach 2-3 (pin 3 jest
-  wolny, to tylko miejsce do przechowania) albo zdjęta = oś AZ. PCBWay ma ją założyć; sprawdź po odbiorze miernikiem:
-  na płytce ALT pin 1 listwy J9 ma przejście do masy. JP1-JP3 zostają rozwarte (jak na oryginalnych płytkach; wybierają model montażu).
+## Then
+- Pads {dnp} must stay **empty** (as on the original boards). They are not in the BOM or the CPL, and they are crossed out
+  on the assembly drawing; if PCBWay asks about them, confirm "DNP".
+- PCBWay checks the files and the BOM (1-2 days) and may propose substitutes. Resistors, capacitors, LEDs, ferrites:
+  accept. ICs, U1, diodes, fuses, connectors: send me the proposal before accepting.
+- If they ask about the rotation/polarity of a part: the assembly drawing (PDF) applies, not the silkscreen.
+- The jacks J2, J4, J5 and the header J7 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept
+  substitute jacks without checking the drawing (height, pin spacing). I have not checked the availability of these parts.
+- Before the first power-up check the finished board with a meter: the DC jack centre pin = plus, no short
+  12 V–GND, and which RJ12/RJ45 contacts are 12 V and GND (compare with the original board), before plugging in the hand controller.
+- Jumper J9 (ALT/AZ, removable, 3-pin header on the bottom of the board): on pins 1-2 = ALT axis; on pins 2-3 (pin 3 is
+  unused, only a place to park it) or removed = AZ axis. PCBWay is to fit it; check with a meter on arrival:
+  on the ALT board pin 1 of header J9 has continuity to ground. JP1-JP3 stay open (as on the original boards; they select the mount model).
 
-## Po otrzymaniu
-1. Zasil płytkę z 12 V (PICkit sam jej nie uciągnie: J6 pin 2 to główne 5 V płytki, nie używaj `-w`) i zaprogramuj
-   PIC przez J6: `pkcmd -p16F886 -f"MC004d.hex" -mpec`, potem odczyt i porównanie.
-2. Test na stole: diody IN / 5V / PIC, adapter USB-UART na J7 (`:e1` / `:e2`, 9600 8N1).
+## On arrival
+1. Power the board from 12 V (a PICkit alone cannot supply it: J6 pin 2 is the board's main 5 V, do not use `-w`) and program
+   the PIC through J6: `pkcmd -p16F886 -f"MC004d.hex" -mpec`, then read back and compare.
+2. Bench test: LEDs IN / 5V / PIC, a USB-UART adapter on J7 (`:e1` / `:e2`, 9600 8N1).
 """
 
 
@@ -171,7 +171,7 @@ def build_smd4():
         if any(k in fpid for k in J.NO_PART) or ref in J.DNP:
             continue
         if val not in J.LCSC:
-            raise SystemExit(f'brak w tabeli czesci.py: {ref} {val}')
+            raise SystemExit(f'not in the part_numbers.py table: {ref} {val}')
         lc, desc = J.LCSC[val]
         mfr, mpn = mfr_split(desc)
         tht = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in f.Pads())
@@ -199,8 +199,8 @@ def build_smd4():
     dnp = ', '.join(sorted(J.DNP, key=refkey))
     (dest / 'ASSEMBLY_NOTES.txt').write_text(NOTES_SMD.format(size=orig.SIZE_TEXT, tht=n_tht, dnp=dnp))
     uniq = len(merge_rows(rows, 4, (1, 2, 3, 4, 5, 6)))
-    (dest / 'ZAMOWIENIE.md').write_text(ZAMOWIENIE_SMD.format(size=orig.SIZE_TEXT_PL, uniq=uniq, smd=n_smd, tht=n_tht, dnp=dnp))
-    print(f'smd_4layer: {n_smd} SMD + {n_tht} THT elementów, {uniq} pozycji BOM; nieobsadzone: {dnp}')
+    (dest / 'ORDER.md').write_text(ORDER_GUIDE.format(size=orig.SIZE_TEXT, uniq=uniq, smd=n_smd, tht=n_tht, dnp=dnp))
+    print(f'smd_4layer: {n_smd} SMD + {n_tht} THT parts, {uniq} BOM lines; unpopulated: {dnp}')
 
 
 def main():

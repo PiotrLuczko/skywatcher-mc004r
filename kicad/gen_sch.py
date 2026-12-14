@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generuje schemat KiCad (mc004r/smd_4layer/mc004r_smd4.kicad_sch) z netlist_smd.PARTS4: python3 gen_sch.py
+"""Generates the KiCad schematic (mc004r/smd_4layer/mc004r_smd4.kicad_sch) from netlist_smd.PARTS4: python3 gen_sch.py
 
-Każdy pin dostaje etykietę sieci (local label) dokładnie w punkcie przyłączenia; piny bez sieci
-dostają znacznik no-connect. Symbole są brane z bibliotek KiCada zainstalowanych w systemie
-i osadzane w pliku (z rozwinięciem dziedziczenia `extends`).
+Every pin gets a net label (local label) exactly at its connection point; pins without a net
+get a no-connect marker. Symbols are taken from the KiCad libraries installed on the system
+and embedded in the file (with `extends` inheritance expanded).
 """
 import re, uuid, json
 from pathlib import Path
@@ -28,14 +28,14 @@ def snap(v):
 _libcache = {}
 def lib_symbols(lib):
     if lib not in _libcache:
-        local = Path(__file__).parent / 'lib' / f'{lib}.kicad_sym'     # biblioteka własna projektu
+        local = Path(__file__).parent / 'lib' / f'{lib}.kicad_sym'     # the project's own library
         tree = parse((local if local.exists() else LIBDIR / f'{lib}.kicad_sym').read_text())[0]
         _libcache[lib] = {s[1]: s for s in find(tree, 'symbol')}
     return _libcache[lib]
 
 
 def flat_symbol(lib, name):
-    """Symbol z biblioteki z rozwiniętym `extends`, nazwa 'Lib:Name'."""
+    """A library symbol with `extends` expanded, name 'Lib:Name'."""
     syms = lib_symbols(lib)
     s = syms[name]
     ext = first(s, 'extends')
@@ -48,7 +48,7 @@ def flat_symbol(lib, name):
     out = ['symbol', Str(f'{lib}:{name}')]
     child_props = {p[1]: p for p in find(s, 'property')}
     parent_props = {e[1] for e in parent[2:] if isinstance(e, list) and e[0] == 'property'}
-    extra = [p for name, p in child_props.items() if name not in parent_props]   # właściwości tylko w symbolu pochodnym
+    extra = [p for name, p in child_props.items() if name not in parent_props]   # properties only in the derived symbol
     for e in parent[2:]:
         if isinstance(e, list) and e[0] == 'property' and e[1] in child_props:
             out.append(child_props[e[1]])
@@ -63,7 +63,7 @@ def flat_symbol(lib, name):
 
 
 def pins_by_unit(sym):
-    """{unit: [(number, x, y, angle)]}; unit 0 = wspólne dla wszystkich jednostek. Tylko styl 1."""
+    """{unit: [(number, x, y, angle)]}; unit 0 = shared by all units. Style 1 only."""
     name = sym[1].split(':', 1)[1]
     res = {}
     for sub in find(sym, 'symbol'):
@@ -89,7 +89,7 @@ def prop(name, value, x, y, hide=False, angle=0):
 
 
 def glabel(net, x, y, ang, just, uuid):
-    """Etykieta globalna: sieć ma w netliście nazwę bez "/" (tak jak na płytce)."""
+    """Global label: the net has a name without "/" in the netlist (as on the board)."""
     return ['global_label', Str(net), ['shape', 'passive'], ['at', x, y, ang], ['fields_autoplaced', 'yes'],
             ['effects', ['font', ['size', 1.27, 1.27]], ['justify', just]], ['uuid', Str(uuid)],
             ['property', Str('Intersheetrefs'), Str('${INTERSHEET_REFS}'), ['at', x, y, 0],
@@ -100,7 +100,7 @@ def no_bom(part):
     return part['group'] == 'mech' or any(k in part['fp'] for k in ('TestPoint', 'MountingHole', 'SolderJumper'))
 
 
-def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD 4 warstwy', notes=None):
+def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD 4-layer', notes=None):
     global OUT, PROJECT, ROOT_UUID
     import netlist_smd as S
     parts = parts if parts is not None else S.PARTS4
@@ -109,9 +109,9 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
     if project:
         PROJECT = project; ROOT_UUID = str(uuid.uuid5(uuid.NAMESPACE_URL, project + '-root'))
     lib_embed = {}
-    items = []          # symbole, etykiety, no_connect
-    placed = []         # do sprawdzenia: (ref, unit, x, y)
-    # rozkład: grupy w kolumnach
+    items = []          # symbols, labels, no_connect
+    placed = []         # for checking: (ref, unit, x, y)
+    # layout: groups in columns
     groups = []
     for prt in parts:
         if prt['group'] not in groups:
@@ -119,7 +119,7 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
     GW, PAGE_H = 340, 760
     origin, width, cursor, rowh = {}, {}, {}, {}
     gx, gy = 25, 25
-    # wysokość grupy szacujemy z liczby symboli (wiersze po ~6 symboli, ~45 mm na wiersz)
+    # group height estimated from the number of symbols (rows of ~6 symbols, ~45 mm per row)
     for g in groups:
         n = sum(1 for prt in parts if prt['group'] == g) + 3
         est = (n // 6 + 1) * 48
@@ -150,7 +150,7 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
                 minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
             else:
                 minx = maxx = miny = maxy = 0
-            lab = 22 if part['group'] != 'mech' else 0      # miejsce na etykiety
+            lab = 22 if part['group'] != 'mech' else 0      # room for labels
             w = (maxx - minx) + 2 * lab + 4
             h = (maxy - miny) + 14
             ox, oy = place(part['group'], w, h)
@@ -164,7 +164,7 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
                         prop('Footprint', part['fp'], sx, sy, hide=True),
                         prop('Datasheet', '', sx, sy, hide=True),
                         prop('Description', part['note'], sx, sy, hide=True)]
-            for fname, fval in part.get('fields', {}).items():   # np. LCSC, MPN (do zamówienia)
+            for fname, fval in part.get('fields', {}).items():   # e.g. LCSC, MPN (for ordering)
                 sym_inst.append(prop(fname, fval, sx, sy, hide=True))
             for (num, px, py, ang) in pins:
                 sym_inst.append(['pin', Str(num), ['uuid', Str(uid(part['ref'], 'pin', num, u))]])
@@ -174,24 +174,24 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
             for (num, px, py, ang) in pins:
                 x, y = round(sx + px, 4), round(sy - py, 4)
                 if (part['ref'], num) in pinpos:
-                    continue     # pin wspólny (unit 0) już obsłużony
+                    continue     # shared pin (unit 0) already handled
                 pinpos[(part['ref'], num)] = (x, y)
                 net = part['pins'].get(num, '__MISSING__')
                 if net == '__MISSING__':
-                    raise SystemExit(f'{part["ref"]}: brak przypisania pinu {num}')
+                    raise SystemExit(f'{part["ref"]}: no assignment for pin {num}')
                 if net is None:
                     items.append(['no_connect', ['at', x, y], ['uuid', Str(uid(part['ref'], 'nc', num))]])
                 else:
                     la = (ang + 180) % 360
                     just = {0: 'left', 90: 'left', 180: 'right', 270: 'right'}[la]
                     items.append(glabel(net, x, y, la, just, uid(part['ref'], 'lbl', num)))
-        # kontrola: czy w netlist.py nie ma pinów, których symbol nie ma
+        # check: does netlist.py have pins the symbol does not have
         allpins = {p[0] for ps in pu.values() for p in ps}
         extra = set(part['pins']) - allpins
         if extra:
-            raise SystemExit(f'{part["ref"]}: piny spoza symbolu: {extra}')
+            raise SystemExit(f'{part["ref"]}: pins not in the symbol: {extra}')
 
-    # flagi zasilania
+    # power flags
     flag = flat_symbol('power', 'PWR_FLAG')
     lib_embed['power:PWR_FLAG'] = flag
     for i, net in enumerate(pwr_flags):
@@ -207,11 +207,11 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
         items.append(glabel(net, x, y, 270, 'right', uid('flag', net, 'l')))
 
     notes = notes or [
-        f'MC004-R: płytka osi Dobsona Sky-Watcher (Flextube 300P SynScan), SMD, 4 warstwy, {orig.SIZE_TEXT_PL} (rozmiar oryginału).',
-        'Połączenia PIC16F886 1:1 z MC004 (schemat ozarchie 2025-09-29 + deasemblacja MC004d.hex; enkodery wg ścieżek oryginału, schemat ma tam błąd).',
-        'Zmiany: zabezpieczenia linii TxRxD/DROP i zasilania, nadawanie przez 74HC14 + 2N7002 (Q1, Q2), ICSP, UART, LED, TP.',
-        'J9 ALT/AZ: zworka na pinach 1-2 = oś 2 (ALT), na 2-3 lub brak = oś 1 (AZ). JP1-JP3 rozwarte. Pola LCSC / MPN / Montaz (ukryte) przy symbolach.',
-        'Każdy pin ma etykietę sieci; nazwy sieci opisane w kicad/netlist.py (połączenia) i netlist_smd.py (obudowy SMD).',
+        f'MC004-R: Sky-Watcher Dobsonian axis board (Flextube 300P SynScan), SMD, 4 layers, {orig.SIZE_TEXT} (the size of the original).',
+        'PIC16F886 connections 1:1 with MC004 (ozarchie schematic 2025-09-29 + disassembly of MC004d.hex; encoders follow the original tracks, the schematic is wrong there).',
+        'Changes: protection of the TxRxD/DROP lines and the supply, transmitting through 74HC14 + 2N7002 (Q1, Q2), ICSP, UART, LEDs, TPs.',
+        'J9 ALT/AZ: jumper on pins 1-2 = axis 2 (ALT), on 2-3 or none = axis 1 (AZ). JP1-JP3 open. LCSC / MPN / Assembly fields (hidden) next to the symbols.',
+        'Every pin has a net label; net names are described in kicad/netlist.py (connections) and netlist_smd.py (SMD footprints).',
     ]
     for i, t in enumerate(notes):
         items.append(['text', Str(t), ['exclude_from_sim', 'no'], ['at', 25, 800 + i * 4, 0],
@@ -220,7 +220,7 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
     sch = ['kicad_sch', ['version', 20250114], ['generator', Str('eeschema')], ['generator_version', Str('9.0')],
            ['uuid', Str(ROOT_UUID)], ['paper', Str('A0')],
            ['title_block', ['title', Str(title)], ['date', Str('2026-12-13')], ['rev', Str('C')],
-            ['company', Str('Sky-Watcher Dobson – naprawa')]],
+            ['company', Str('Sky-Watcher Dobsonian – repair')]],
            ['lib_symbols'] + list(lib_embed.values())] + items + \
           [['sheet_instances', ['path', Str('/'), ['page', Str('1')]]], ['embedded_fonts', 'no']]
     OUT.mkdir(parents=True, exist_ok=True)
@@ -228,7 +228,7 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
     pro = OUT / f'{PROJECT}.kicad_pro'
     if not pro.exists() or json.loads(pro.read_text()).get('meta', {}).get('version', 0) < 3:
         pro.write_text(json.dumps({'meta': {'filename': f'{PROJECT}.kicad_pro', 'version': 3}}, indent=2))
-    print(f'OK: {len(parts)} elementów, {sum(1 for i in items if i[0]=="label")} etykiet, '
+    print(f'OK: {len(parts)} parts, {sum(1 for i in items if i[0]=="label")} labels, '
           f'{sum(1 for i in items if i[0]=="no_connect")} NC')
 
 

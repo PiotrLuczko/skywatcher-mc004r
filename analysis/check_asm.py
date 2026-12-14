@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Składa opisane źródło MC004d_opisany.asm i porównuje wynik z oryginalnym MC004d.hex, słowo po słowie.
+"""Assembles the annotated source MC004d_annotated.asm and compares the result with the original MC004d.hex, word by word.
 
-Mały asembler obsługuje tylko to, czego używa to źródło: EQU, ORG, __CONFIG, etykiety i 35 rozkazów PIC16.
-Użycie: python3 sprawdz_asm.py [źródło.asm] [oryginał.hex]
+The small assembler handles only what this source uses: EQU, ORG, __CONFIG, labels and 35 PIC16 instructions.
+Usage: python3 check_asm.py [source.asm] [original.hex]
 """
 import re
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 from pic14dasm import load_words
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_SOURCE = HERE / 'MC004d_opisany.asm'
+DEFAULT_SOURCE = HERE / 'MC004d_annotated.asm'
 DEFAULT_HEX = HERE.parent / 'forum-stargazerslounge-351363/attachments/MC004d.hex'
 
 ERASED_WORD = 0x3FFF
@@ -30,7 +30,7 @@ LITERALS = {'MOVLW': 0x3000, 'RETLW': 0x3400, 'IORLW': 0x3800, 'ANDLW': 0x3900, 
 
 
 def assemble(source):
-    """Adres słowa -> wartość. Pierwszy przebieg zbiera symbole, drugi koduje rozkazy."""
+    """Word address -> value. The first pass collects the symbols, the second encodes the instructions."""
     statements, symbols = collect_statements(source)
     return {address: encode(mnemonic, [value_of(operand, symbols) for operand in operands])
             for address, mnemonic, operands in statements}
@@ -91,8 +91,8 @@ def main(source_path=DEFAULT_SOURCE, hex_path=DEFAULT_HEX):
     assembled = assemble(Path(source_path).read_text(encoding='utf-8'))
     mismatches = differences(assembled, load_words(hex_path))
     for address, ours, theirs in mismatches[:20]:
-        print(f'0x{address:04X}: złożono 0x{ours:04X}, w oryginale 0x{theirs:04X}')
-    print(f'{len(assembled)} słów, różnic: {len(mismatches)}')
+        print(f'0x{address:04X}: assembled 0x{ours:04X}, the original has 0x{theirs:04X}')
+    print(f'{len(assembled)} words, differences: {len(mismatches)}')
     return 1 if mismatches else 0
 
 

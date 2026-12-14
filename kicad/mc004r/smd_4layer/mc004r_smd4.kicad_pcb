@@ -1646,7 +1646,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "bc229b30-f3f1-4981-a9c6-ce71d9b51517")
@@ -1919,7 +1919,7 @@
 				)
 			)
 		)
-		(property "Value" "ZW 5V"
+		(property "Value" "JMP 5V"
 			(at 0 1.9 90)
 			(layer "F.Fab")
 			(uuid "d9c1c2be-1340-4a86-a270-4e9a72aef60f")
@@ -2194,7 +2194,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "8030b2cb-d9b3-488f-8d7c-0d4e2849bce1")
@@ -2331,7 +2331,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "7a976ba0-7631-4c5c-a8d9-c0f9b70bdfc6")
@@ -2604,7 +2604,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "8346b03c-8b91-42c7-96b1-5c8704a2554f")
@@ -3220,7 +3220,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "722e7a01-72b3-4337-a65c-cac48930f4e2")
@@ -4657,7 +4657,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "0edea6d1-0cff-4dd2-8121-37f7b5c594b3")
@@ -4794,7 +4794,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "728e49a7-add9-4697-bd97-65394f6d6c33")
@@ -5719,7 +5719,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "99b20bef-e2b6-4d7e-a658-7d66c4a09809")
@@ -5943,7 +5943,7 @@
 				)
 			)
 		)
-		(property "Value" "czerwona 0805"
+		(property "Value" "red 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "d367a810-b034-42cd-b81c-bb035f4fad2c")
@@ -6632,7 +6632,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "a64c2528-6d30-41a6-b666-fe18e04bb511")
@@ -7636,7 +7636,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "b0dcc404-d425-4f26-aa73-c84f9ebd5225")
@@ -8036,7 +8036,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "24c78a06-ae00-4a9b-8df5-5541c1ac1028")
@@ -8172,7 +8172,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "a45cb85a-64bb-4968-a209-e039a82b468a")
@@ -8308,7 +8308,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "67a3b1a0-293e-425f-a048-e56e738dd6aa")
@@ -8494,7 +8494,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "bfbac623-41a2-4102-9c70-e15274e2f1bb")
@@ -8903,7 +8903,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "914f843b-068d-4d87-bc16-9bd33c41cac0")
@@ -9950,7 +9950,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "14e43709-435c-4bc9-b9e9-eee18c22de9e")
@@ -10136,7 +10136,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "fcaf5e1d-1b75-40d0-9114-8cd210330e00")
@@ -10408,7 +10408,7 @@
 				)
 			)
 		)
-		(property "Value" "czerwona 0805"
+		(property "Value" "red 0805"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "a9d955ff-2e32-49e8-9463-ff9877023bb4")
@@ -11676,7 +11676,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "4419c9fe-781f-4deb-b201-970b9df3ea44")
@@ -11812,7 +11812,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "b172a82b-7257-4ddd-8e96-6a8e2a6501a3")
@@ -12085,7 +12085,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "88e373de-692f-436c-ae27-2f319737cd7c")
@@ -12446,7 +12446,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "1011b800-da0b-435e-be9b-f7f121c89ab7")
@@ -12582,7 +12582,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 0)
 			(layer "F.Fab")
 			(uuid "e201a323-2d8d-4163-ac25-94b5eec99a43")
@@ -12718,7 +12718,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "c3dd53ed-d54b-426f-9a01-97a380dd95c2")
@@ -12854,7 +12854,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "4c4a84ad-b01c-4f89-86c2-85e0969330a7")
@@ -14030,7 +14030,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "f0b7492c-cc01-400d-871b-98ece14ba24a")
@@ -14577,7 +14577,7 @@
 				)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "d1c23f4a-9523-4210-8a5e-aa92696d6a61")
@@ -15478,7 +15478,7 @@
 				)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "773b1a01-73a3-435d-86ac-383b3d93740d")
@@ -15663,7 +15663,7 @@
 				)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 1.55 90)
 			(layer "F.Fab")
 			(uuid "462c10cd-1cb7-4a9b-8dcb-745f9937ded8")
@@ -15801,7 +15801,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 -1.55 0)
 			(layer "B.Fab")
 			(uuid "3b48dc92-6d50-4ea0-b1a9-5d703f3fb369")
@@ -15942,7 +15942,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "17c30c93-a254-4d5a-b6c1-ae190a3b9d83")
@@ -17273,7 +17273,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "zielona 0805"
+		(property "Value" "green 0805"
 			(at 0 -1.65 90)
 			(layer "B.Fab")
 			(uuid "4b5292fb-0db6-45ee-99fc-b8e249436776")
@@ -18310,7 +18310,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ZW SILNIK"
+		(property "Value" "JMP MOTOR"
 			(at 0 -1.9 0)
 			(layer "B.Fab")
 			(uuid "4ce2d104-2f1e-4091-8141-463650837fc0")
@@ -18589,7 +18589,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "4134e4a9-508d-4fd8-859a-84a3119b2dab")
@@ -20038,7 +20038,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ferryt mocy 120R 0805"
+		(property "Value" "power ferrite 120R 0805"
 			(at 0 -1.55 0)
 			(layer "B.Fab")
 			(uuid "bf7d48b5-175b-4a94-b0af-71057c72b542")
@@ -20745,7 +20745,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ZW 12V WYJ"
+		(property "Value" "JMP 12V OUT"
 			(at 0 -1.9 90)
 			(layer "B.Fab")
 			(uuid "0ae79508-6c9c-4406-95e7-97f545f2f4c0")
@@ -22759,7 +22759,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ZW 5V ENK"
+		(property "Value" "JMP 5V ENC"
 			(at 0 -1.9 90)
 			(layer "B.Fab")
 			(uuid "8c255e81-a5f5-48fa-abd5-f787c28992f7")
@@ -23038,7 +23038,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "żółta 0805"
+		(property "Value" "yellow 0805"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "6efaf3b3-595b-458b-908f-6cdb9c73e1a6")
@@ -23762,7 +23762,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 -1.55 0)
 			(layer "B.Fab")
 			(uuid "c8b2a627-66bb-4ae9-ab4c-18b1cf58d5a0")
@@ -23904,7 +23904,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ferryt 600R 0805"
+		(property "Value" "ferrite 600R 0805"
 			(at 0 -1.55 90)
 			(layer "B.Fab")
 			(uuid "9dbdd763-dfb2-4ff4-b826-85159ecd7c2a")
@@ -28466,7 +28466,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ZW 5V PIC"
+		(property "Value" "JMP 5V PIC"
 			(at 0 -1.9 0)
 			(layer "B.Fab")
 			(uuid "bce492c9-6287-4524-a116-c30d3784762b")

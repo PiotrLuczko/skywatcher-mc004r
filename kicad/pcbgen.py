@@ -1,8 +1,8 @@
-"""Biblioteka generowania płytek MC004-R (KiCad 9, pcbnew).
+"""Library for generating the MC004-R boards (KiCad 9, pcbnew).
 
-build(cfg) tworzy plik .kicad_pcb: obrys, otwory, footprinty z sieciami, rozmieszczenie (stałe pozycje +
-automatyczne przy pinach, z którymi element się łączy, tylko w obszarze swojej sekcji), ramki i nazwy sekcji
-na nadruku, pas bez ścieżek przy krawędziach. Współrzędne w mm od lewego górnego rogu płytki, oś y w dół.
+build(cfg) creates the .kicad_pcb file: outline, holes, footprints with nets, placement (fixed positions +
+automatic next to the pins a part connects to, only within its own section), section frames and names
+on the silkscreen, a no-track strip at the edges. Coordinates in mm from the top left corner of the board, y axis down.
 """
 import json, math, uuid
 from pathlib import Path
@@ -10,7 +10,7 @@ import pcbnew
 from pcbnew import FromMM, ToMM, VECTOR2I
 
 from kicadlibs import FPDIR
-OX, OY = 100.0, 60.0                 # położenie płytki na arkuszu
+OX, OY = 100.0, 60.0                 # board position on the sheet
 
 
 def mm(v):
@@ -19,11 +19,11 @@ def mm(v):
 
 def fp_load(fpid):
     lib, name = fpid.split(':')
-    local = Path(__file__).parent / 'lib' / f'{lib}.pretty'          # biblioteka własna projektu (MC004R)
+    local = Path(__file__).parent / 'lib' / f'{lib}.pretty'          # the project's own library (MC004R)
     fp = pcbnew.FootprintLoad(str(local if local.exists() else FPDIR / f'{lib}.pretty'), name)
     if fp is None:
-        raise SystemExit(f'brak footprintu {fpid}')
-    for p in fp.Pads():                      # biblioteczne gniazdo PJ012 ma otwory kołków także na warstwie opisowej
+        raise SystemExit(f'no footprint {fpid}')
+    for p in fp.Pads():                      # the library PJ012 jack has its peg holes on the silkscreen layer too
         ls = p.GetLayerSet()
         if ls.Contains(pcbnew.F_SilkS) or ls.Contains(pcbnew.B_SilkS):
             ls.RemoveLayer(pcbnew.F_SilkS); ls.RemoveLayer(pcbnew.B_SilkS); p.SetLayerSet(ls)
@@ -37,7 +37,7 @@ LOCAL_3D_IN_BOARD = '${KIPRJMOD}/../../lib/3d'
 
 
 def fix_3d_model(fp):
-    """Gdy biblioteka KiCad nie ma modelu 3D (np. gniazda RJ Amphenol), podstaw prosty model z lib/3d/."""
+    """When the KiCad library has no 3D model (e.g. Amphenol RJ jacks), use a simple model from lib/3d/."""
     name = fp.GetFPID().GetLibItemName().wx_str()
     local = LOCAL_3D / f'{name}.wrl'
     if not local.exists():
@@ -103,7 +103,7 @@ def build(cfg):
     big_nets = set(cfg.get('big_nets', ['GND', 'VCC', 'D12V', 'VMOT']))
     sections, gsec = cfg.get('sections', {}), cfg.get('group_section', {})
     labels = cfg.get('labels', {})
-    def lbl_extra(ref):                # miejsce pod elementem na napis (nie dla drobnych pól, np. TP)
+    def lbl_extra(ref):                # room under the part for a label (not for tiny pads such as TPs)
         return 3.0 if ref in labels and not ref.startswith(tuple(cfg.get('labels_no_space', ('~',)))) else 0.0
     board = pcbnew.BOARD()
     nlayers = cfg.get('layers', 2)
@@ -113,7 +113,7 @@ def build(cfg):
     outline = cfg.get('outline') or [(0, 0), (BW, 0), (BW, BH), (0, BH)]
     for (x0, y0), (x1, y1) in zip(outline, outline[1:] + outline[:1]):
         add_segment(board, pcbnew.Edge_Cuts, x0, y0, x1, y1, 0.1)
-    cutouts = cfg.get('cutouts', [])          # prostokąty poza płytką (np. wycięcie nad bezpiecznikiem)
+    cutouts = cfg.get('cutouts', [])          # rectangles outside the board (e.g. a cut-out above the fuse)
 
     nets = {}
     def net(name):
@@ -128,7 +128,7 @@ def build(cfg):
         fp = fp_load(part['fp'])
         fp.SetReference(part['ref']); fp.SetValue(part['value']); fp.SetFPIDAsString(part['fp'])
         fp.SetDNP(part.get('dnp', False))
-        if 'TestPoint' in part['fp']:              # punkt testowy to samo pole: bez oznaczenia na rysunku montażowym
+        if 'TestPoint' in part['fp']:              # a test point is just a pad: no reference on the assembly drawing
             for it in list(fp.GraphicalItems()):
                 if it.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab) and isinstance(it, pcbnew.PCB_TEXT):
                     fp.Remove(it)
@@ -145,7 +145,7 @@ def build(cfg):
         side = 'B' if fp.IsFlipped() else 'F'
         x0, y0, x1, y1 = crt_bbox(fp)
         occupied[side].append((fp.GetReference(), (x0, y0, x1, y1 + extra)))
-        if any(p.HasHole() for p in fp.Pads()):      # przewlekane: pady blokują też drugą stronę
+        if any(p.HasHole() for p in fp.Pads()):      # through-hole: the pads block the other side too
             xs = [ToMM(p.GetPosition().x) - OX for p in fp.Pads()]
             ys = [ToMM(p.GetPosition().y) - OY for p in fp.Pads()]
             other = 'F' if side == 'B' else 'B'
@@ -157,12 +157,12 @@ def build(cfg):
         for side in 'FB':
             occupied[side].append((f'H{i+1}', (hx - k, hy - k, hx + k, hy + k)))
 
-    for name, sec in sections.items():             # miejsce na nazwy sekcji
+    for name, sec in sections.items():             # room for the section names
         lx, ly = sec.get('label_at', sec['outline'][0])
         ts = cfg.get('section_text', 1.6)
         occupied['F'].append(('lbl_' + name, (lx, ly, lx + 2 * ts / 1.6 + 1.25 * ts / 1.6 * len(name), ly + 1.2 + ts)))
 
-    # gniazda od spodu na dolnej krawędzi; otwór gniazda skierowany na zewnątrz (+y)
+    # jacks on the bottom at the bottom edge; the jack opening faces outwards (+y)
     for ref, (cx, overhang) in cfg.get('jacks', {}).items():
         fp = fps[ref]; best = None
         for rot in (0, 90, 180, 270):
@@ -186,9 +186,9 @@ def build(cfg):
     for c in cutouts:
         for side in 'FB':
             occupied[side].append(('cutout', c))
-    for c in cfg.get('keepout_rects', []):    # wolne miejsce na wtyczki kabli itp.
+    for c in cfg.get('keepout_rects', []):    # free space for cable plugs etc.
         occupied['F'].append(('keepout', c))
-    # element ustawiony tak, by środek jego padów był w zadanym punkcie (np. złącze kątowe na krawędzi)
+    # part placed so that the centre of its pads is at the given point (e.g. a right-angle connector at the edge)
     for ref, (px, py, rot, side) in cfg.get('fixed_padc', {}).items():
         fp = fps[ref]
         fp.SetPosition(VECTOR2I(mm(OX), mm(OY)))
@@ -200,7 +200,7 @@ def build(cfg):
         cx = sum(q[0] for q in pads) / len(pads); cy = sum(q[1] for q in pads) / len(pads)
         fp.Move(VECTOR2I(mm(px - cx), mm(py - cy)))
         occupy(fp); placed.add(ref)
-    # element ustawiony tak, by jego pin 1 był w zadanym punkcie (np. listwa między płytkami)
+    # part placed so that its pin 1 is at the given point (e.g. a header between boards)
     for ref, (px, py, rot, side) in cfg.get('fixed_pad1', {}).items():
         fp = fps[ref]
         fp.SetPosition(VECTOR2I(mm(OX), mm(OY)))
@@ -215,10 +215,10 @@ def build(cfg):
         r = crt_bbox(fps[ref])
         hit = [o for o, rr in occupied[side] if overlaps(r, rr, 0.0) and not o.startswith('lbl_')]
         if hit:
-            print(f'UWAGA: element o stałej pozycji {ref} nachodzi na {hit}')
+            print(f'WARNING: fixed-position part {ref} overlaps {hit}')
         occupy(fps[ref], lbl_extra(ref)); placed.add(ref)
-    # pola chłodzące (np. radiator DPAK): pod nimi, po drugiej stronie i na warstwach wewnętrznych, zostaje sama
-    # wylewka GND + przelotki (dodaje je route.py finish) - bez elementów i ścieżek
+    # heat-sinking pads (e.g. a DPAK tab): under them, on the other side and on the inner layers there is only
+    # GND pour + vias (added by route.py finish) - no parts and no tracks
     thermal_rects = []
     for ref, pad, shrink in cfg.get('thermal_pads', []):
         fp = fps[ref]
@@ -237,7 +237,7 @@ def build(cfg):
         return sections[gsec[part['group']]]['rects']
 
     em = cfg.get('edge_margin', 1.0)
-    min_dist = cfg.get('min_dist', {})        # {ref: (inny_ref, mm)}: np. PTC z dala od grzejącego się stabilizatora
+    min_dist = cfg.get('min_dist', {})        # {ref: (other_ref, mm)}: e.g. PTCs away from the warm regulator
     def fits(rect, rects, side='F', ref=None):
         if ref in min_dist:
             other, dist = min_dist[ref]
@@ -289,7 +289,7 @@ def build(cfg):
                 dims[rot] = (x1 - x0, y1 - y0)
             smd_only = not any(p.HasHole() for p in fp.Pads())
             sides = ['F', 'B'] if (cfg.get('allow_bottom') and smd_only) else ['F']
-            if part['ref'] in cfg.get('bottom_only', ()):     # np. listwy: po stronie gniazd jest pewne miejsce na wysokość
+            if part['ref'] in cfg.get('bottom_only', ()):     # e.g. headers: the jack side surely has room for the height
                 sides = ['B']
             rects = allowed_rects(part)
             cands = []
@@ -312,12 +312,12 @@ def build(cfg):
                             w, h = dims[rot]
                             r = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2 + extra)
                             if fits(r, rects, side, part['ref']) and \
-                                    (smd_only or fits(r, rects, 'F' if side == 'B' else 'B')):   # przewlekany: obie strony
+                                    (smd_only or fits(r, rects, 'F' if side == 'B' else 'B')):   # through-hole: both sides
                                 place_center(fp, cx, cy, rot, side); occupy(fp, extra)
                                 placed.add(part['ref'])
                                 return True
                 return False
-            reach = cfg.get('reach')                    # najpierw wierzch blisko, potem spód blisko, potem dalej
+            reach = cfg.get('reach')                    # first the top nearby, then the bottom nearby, then further away
             if part['ref'] in cfg.get('top_first', ()) and 'B' in sides:
                 done = try_place(cands, rects, ['F']) or try_place(cands, rects, ['B'])
             elif reach and len(sides) > 1:
@@ -325,13 +325,13 @@ def build(cfg):
                        try_place(cands, rects)
             else:
                 done = try_place(cands, rects)
-            if not done and cfg.get('overflow'):        # brak miejsca w sekcji: najbliższe wolne miejsce na płytce
+            if not done and cfg.get('overflow'):        # no room in the section: the nearest free spot on the board
                 whole = [(0, 0, BW, BH)]
                 allc = sorted(((x * 0.5 - a[0]) ** 2 + (y * 0.5 - a[1]) ** 2, x * 0.5, y * 0.5)
                               for x in range(int(BW * 2) + 1) for y in range(int(BH * 2) + 1))
                 done = try_place(allc, whole)
                 if done:
-                    print(f'  {part["ref"]}: poza swoją sekcją (brak miejsca)')
+                    print(f'  {part["ref"]}: outside its section (no room)')
             if not done:
                 unplaced.append(part['ref'])
         todo = rest
@@ -339,7 +339,7 @@ def build(cfg):
             break
     unplaced += [p['ref'] for p in todo]
 
-    # nadruk: ramki i nazwy sekcji
+    # silkscreen: section frames and names
     for name, sec in sections.items():
         pts = sec['outline']
         for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
@@ -347,8 +347,8 @@ def build(cfg):
         lx, ly = sec.get('label_at', pts[0])
         ts = cfg.get('section_text', 1.6)
         add_text(board, pcbnew.F_SilkS, name, lx + 0.6 * ts / 1.6, ly + 0.5 * ts / 1.6, ts, max(0.15, 0.3 * ts / 1.6))
-    # opisy funkcji (np. diod diagnostycznych) pod elementem
-    for ref, text in labels.items():               # napis po tej stronie płytki, po której jest element
+    # function labels (e.g. of the diagnostic LEDs) under the part
+    for ref, text in labels.items():               # text on the same side of the board as the part
         x0, y0, x1, y1 = crt_bbox(fps[ref])
         bottom = fps[ref].IsFlipped()
         add_text(board, pcbnew.B_SilkS if bottom else pcbnew.F_SilkS, text, (x0 + x1) / 2, y1 + 0.3, 1.0, 0.15,
@@ -357,10 +357,10 @@ def build(cfg):
         layer = pcbnew.F_SilkS if side == 'F' else pcbnew.B_SilkS
         add_text(board, layer, text, x, y, size, max(0.15, size / 7), 'center', 'center', mirror=(side == 'B'))
 
-    # pas 0,8 mm przy krawędziach bez ścieżek (autorouter go respektuje)
+    # a 0.8 mm strip at the edges without tracks (the autorouter respects it)
     kw = cfg.get('edge_keepout', 0.8)
     strips = [(0, 0, BW, kw), (0, BH - kw, BW, BH), (0, 0, kw, BH), (BW - kw, 0, BW, BH)]
-    for (cx0, cy0, cx1, cy1) in cutouts:      # pas wokół wycięcia
+    for (cx0, cy0, cx1, cy1) in cutouts:      # strip around a cut-out
         strips += [(cx0 - kw, cy0 - kw, cx1 + kw, cy0 + kw), (cx1 - kw, cy0 - kw, cx1 + kw, cy1 + kw)]
     for (x0, y0, x1, y1) in strips:
         z = pcbnew.ZONE(board); z.SetIsRuleArea(True)
@@ -388,7 +388,7 @@ def build(cfg):
         for (x, y) in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]:
             o.Append(mm(OX + x), mm(OY + y))
         board.Add(z)
-    # wokół otworów montażowych: bez ścieżek, przelotek i wylewki (łeb śruby / metalowy dystans)
+    # around the mounting holes: no tracks, vias or pour (screw head / metal standoff)
     hk = cfg.get('hole_copper_keepout', 3.8)
     for (hx, hy) in list(cfg.get('holes', [])) + list(cfg.get('extra_holes', {}).values()):
         z = pcbnew.ZONE(board); z.SetIsRuleArea(True)
@@ -422,7 +422,7 @@ def set_netclasses(pro, netclasses, rules=None):
                'line_style': 0, 'microvia_diameter': 0.3, 'microvia_drill': 0.1, 'pcb_color': 'rgba(0, 0, 0, 0.000)',
                'priority': 2147483647, 'schematic_color': 'rgba(0, 0, 0, 0.000)', 'wire_width': 6}
     classes = [default]
-    for name, spec in netclasses.items():       # (szerokość, [sieci]) albo (szerokość, [sieci], (przelotka, otwór))
+    for name, spec in netclasses.items():       # (width, [nets]) or (width, [nets], (via, hole))
         w = spec[0]
         via = spec[2] if len(spec) > 2 else (rules.get('power_via', 1.2), rules.get('power_via_drill', 0.6))
         c = dict(default); c.update({'name': name, 'track_width': w, 'clearance': rules.get('power_clearance', 0.5),

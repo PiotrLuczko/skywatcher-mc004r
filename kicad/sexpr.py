@@ -1,8 +1,8 @@
-"""Minimalny parser/serializer S-wyrażeń KiCada (listy, atomy, napisy w cudzysłowach)."""
+"""Minimal parser/serializer of KiCad S-expressions (lists, atoms, quoted strings)."""
 
 
 class Str(str):
-    """Atom, który był napisem w cudzysłowie (zachowujemy rozróżnienie przy zapisie)."""
+    """An atom that was a quoted string (the distinction is kept when writing)."""
 
 
 def parse(text):

@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/smd_4layer/mc004r_smd4.kicad_pcb",
- "boardSha256": "865dfbb97378ecffd9aa8e32a1085e075a14f52d1e5bfe32da29568234a90017",
+ "boardSha256": "7d0185091f0d8ca355bd7e9fd06eb4baa1e9f41367c4e7aebd872cf3790e40e6",
  "parts": [
   {
    "ref": "C1",
@@ -229,7 +229,7 @@
   },
   {
    "ref": "D10",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -238,7 +238,7 @@
   },
   {
    "ref": "D11",
-   "value": "żółta 0805",
+   "value": "yellow 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -247,7 +247,7 @@
   },
   {
    "ref": "D12",
-   "value": "czerwona 0805",
+   "value": "red 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -283,7 +283,7 @@
   },
   {
    "ref": "D18",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -292,7 +292,7 @@
   },
   {
    "ref": "D21",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -301,7 +301,7 @@
   },
   {
    "ref": "D22",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -310,7 +310,7 @@
   },
   {
    "ref": "D23",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -319,7 +319,7 @@
   },
   {
    "ref": "D24",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -328,7 +328,7 @@
   },
   {
    "ref": "D25",
-   "value": "czerwona 0805",
+   "value": "red 0805",
    "isFitted": true,
    "pins": {
     "1": "MOT_B",
@@ -337,7 +337,7 @@
   },
   {
    "ref": "D26",
-   "value": "zielona 0805",
+   "value": "green 0805",
    "isFitted": true,
    "pins": {
     "1": "LED_MOT",
@@ -346,7 +346,7 @@
   },
   {
    "ref": "D27",
-   "value": "żółta 0805",
+   "value": "yellow 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -355,7 +355,7 @@
   },
   {
    "ref": "D28",
-   "value": "żółta 0805",
+   "value": "yellow 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -364,7 +364,7 @@
   },
   {
    "ref": "D29",
-   "value": "żółta 0805",
+   "value": "yellow 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -373,7 +373,7 @@
   },
   {
    "ref": "D30",
-   "value": "żółta 0805",
+   "value": "yellow 0805",
    "isFitted": true,
    "pins": {
     "1": "GND",
@@ -563,7 +563,7 @@
   },
   {
    "ref": "J13",
-   "value": "ZW 5V",
+   "value": "JMP 5V",
    "isFitted": true,
    "pins": {
     "1": "VCC_REG",
@@ -572,7 +572,7 @@
   },
   {
    "ref": "J14",
-   "value": "ZW SILNIK",
+   "value": "JMP MOTOR",
    "isFitted": true,
    "pins": {
     "1": "D12V",
@@ -581,7 +581,7 @@
   },
   {
    "ref": "J15",
-   "value": "ZW 12V WYJ",
+   "value": "JMP 12V OUT",
    "isFitted": true,
    "pins": {
     "1": "D12V",
@@ -590,7 +590,7 @@
   },
   {
    "ref": "J16",
-   "value": "ZW 5V ENK",
+   "value": "JMP 5V ENC",
    "isFitted": true,
    "pins": {
     "1": "VCC",
@@ -599,7 +599,7 @@
   },
   {
    "ref": "J17",
-   "value": "ZW 5V PIC",
+   "value": "JMP 5V PIC",
    "isFitted": true,
    "pins": {
     "1": "VCC",
@@ -712,7 +712,7 @@
   },
   {
    "ref": "L1",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "12V_SW",
@@ -721,7 +721,7 @@
   },
   {
    "ref": "L10",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "HC_GND",
@@ -730,7 +730,7 @@
   },
   {
    "ref": "L11",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "HC_DROP",
@@ -739,7 +739,7 @@
   },
   {
    "ref": "L12",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "MOT_A",
@@ -748,7 +748,7 @@
   },
   {
    "ref": "L13",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "MOT_B",
@@ -757,7 +757,7 @@
   },
   {
    "ref": "L14",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "AIR_1",
@@ -766,7 +766,7 @@
   },
   {
    "ref": "L15",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "AIR_2",
@@ -775,7 +775,7 @@
   },
   {
    "ref": "L16",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "AIR_3",
@@ -784,7 +784,7 @@
   },
   {
    "ref": "L17",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "AIR_4",
@@ -793,7 +793,7 @@
   },
   {
    "ref": "L18",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "MIR_1",
@@ -802,7 +802,7 @@
   },
   {
    "ref": "L19",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "MIR_2",
@@ -811,7 +811,7 @@
   },
   {
    "ref": "L2",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "VMOT_F",
@@ -820,7 +820,7 @@
   },
   {
    "ref": "L20",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "MIR_3",
@@ -829,7 +829,7 @@
   },
   {
    "ref": "L21",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "MIR_4",
@@ -838,7 +838,7 @@
   },
   {
    "ref": "L22",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "PWR_RET3",
@@ -847,7 +847,7 @@
   },
   {
    "ref": "L23",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "HC_GND",
@@ -856,7 +856,7 @@
   },
   {
    "ref": "L24",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "J1_GND",
@@ -865,7 +865,7 @@
   },
   {
    "ref": "L3",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "PWR_RET2",
@@ -874,7 +874,7 @@
   },
   {
    "ref": "L4",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "D12V_J1",
@@ -883,7 +883,7 @@
   },
   {
    "ref": "L5",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "J1_TXRX",
@@ -892,7 +892,7 @@
   },
   {
    "ref": "L6",
-   "value": "ferryt mocy 120R 0805",
+   "value": "power ferrite 120R 0805",
    "isFitted": true,
    "pins": {
     "1": "J1_GND",
@@ -901,7 +901,7 @@
   },
   {
    "ref": "L7",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "J1_DROP",
@@ -910,7 +910,7 @@
   },
   {
    "ref": "L8",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "D12V_HC",
@@ -919,7 +919,7 @@
   },
   {
    "ref": "L9",
-   "value": "ferryt 600R 0805",
+   "value": "ferrite 600R 0805",
    "isFitted": true,
    "pins": {
     "1": "HC_TXRX",

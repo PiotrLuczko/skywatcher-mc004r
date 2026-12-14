@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Pliki produkcyjne płytki (biblioteka dla zamowienia.py): Gerbery + wiercenia w ZIP oraz wydruk 1:1.
+"""Board production files (a library for orders.py): Gerbers + drill files in a ZIP and a 1:1 print.
 
-Punkt zerowy we wszystkich plikach = lewy dolny róg płytki (aux origin), tak samo jak w plikach pozycji (CPL).
-  gerber_zip(pcb, dest)  -> dest/<nazwa>_gerber.zip
-  wydruk_1do1(pcb)       -> <projekt>/render/<nazwa>_wydruk_1do1.pdf (obrys, otwory, obrysy elementów; do przymiarki)
-  assembly_pdf(pcb, dest) -> dest/<nazwa>_assembly_top.pdf, _bottom.pdf (rysunek montażowy: oznaczenia + biegunowość)
-  render(pcb, prefix)    -> <projekt>/render/<prefix>_gora.png, _spod.png (podgląd 3D)
-  centroid(fp, bb)       -> środek elementu do pliku pozycji (przewlekane: środek pól, nie pin 1)
+Origin in all files = bottom left corner of the board (aux origin), the same as in the position files (CPL).
+  gerber_zip(pcb, dest)  -> dest/<name>_gerber.zip
+  print_1to1(pcb)       -> <project>/render/<name>_print_1to1.pdf (outline, holes, part outlines; for a test fit)
+  assembly_pdf(pcb, dest) -> dest/<name>_assembly_top.pdf, _bottom.pdf (assembly drawing: references + polarity)
+  render(pcb, prefix)    -> <project>/render/<prefix>_top.png, _bottom.png (3D preview)
+  centroid(fp, bb)       -> part centre for the position file (through-hole: centre of the pads, not pin 1)
 """
 import shutil, subprocess, tempfile, zipfile
 from pathlib import Path
-import kicadlibs            # biblioteki KiCad 9 także dla kicad-cli
+import kicadlibs            # KiCad 9 libraries for kicad-cli too
 
 
 def run(*a):
@@ -36,8 +36,8 @@ def gerber_zip(pcb: Path, dest: Path) -> Path:
     return out
 
 
-def wydruk_1do1(pcb: Path) -> Path:
-    out = pcb.parent / 'render' / f'{pcb.stem}_wydruk_1do1.pdf'
+def print_1to1(pcb: Path) -> Path:
+    out = pcb.parent / 'render' / f'{pcb.stem}_print_1to1.pdf'
     out.parent.mkdir(exist_ok=True)
     run('pcb', 'export', 'pdf', '--layers', 'Edge.Cuts,F.Fab,B.Fab,F.Courtyard,B.Courtyard', '--mode-single',
         '--include-border-title', '-o', str(out), str(pcb))
@@ -45,10 +45,10 @@ def wydruk_1do1(pcb: Path) -> Path:
 
 
 def assembly_pdf(pcb: Path, dest: Path):
-    """Rysunek montażowy dla fabryki: warstwa Fab (obrysy, oznaczenia, pin 1 / katoda), zarysy pól, obrys płytki;
-    skala 1:1, plik wektorowy (powiększać na ekranie).
-    Potrzebny, bo na małej płytce SMD większość oznaczeń nie mieści się na nadruku. Spód w odbiciu lustrzanym
-    (widok od strony spodu). Pola nieobsadzone (DNP) są przekreślone."""
+    """Assembly drawing for the factory: Fab layer (outlines, references, pin 1 / cathode), pad outlines, board outline;
+    scale 1:1, a vector file (zoom in on screen).
+    Needed because on a small SMD board most references do not fit on the silkscreen. The bottom is mirrored
+    (viewed from the bottom side). Unpopulated pads (DNP) are crossed out."""
     out = []
     for side, layers, mirror in (('top', 'F.Fab,Edge.Cuts', []), ('bottom', 'B.Fab,Edge.Cuts', ['--mirror'])):
         f = dest / f'{pcb.stem}_assembly_{side}.pdf'
@@ -61,14 +61,14 @@ def assembly_pdf(pcb: Path, dest: Path):
 def render(pcb: Path, prefix: str):
     d = pcb.parent / 'render'
     d.mkdir(exist_ok=True)
-    for side, name in (('top', 'gora'), ('bottom', 'spod')):
+    for side in ('top', 'bottom'):
         run('pcb', 'render', '--side', side, '--width', '1600', '--height', '1400', '--quality', 'basic',
-            '-o', str(d / f'{prefix}_{name}.png'), str(pcb))
+            '-o', str(d / f'{prefix}_{side}.png'), str(pcb))
 
 
 def centroid(fp, bb):
-    """(x, y) w mm od lewego dolnego rogu płytki. SMD: punkt bazowy footprintu (= środek w bibliotekach KiCad);
-    przewlekane (złącza): środek prostokąta obejmującego pola, bo punkt bazowy to zwykle pin 1."""
+    """(x, y) in mm from the bottom left corner of the board. SMD: the footprint anchor (= centre in the KiCad libraries);
+    through-hole (connectors): centre of the rectangle around the pads, because the anchor is usually pin 1."""
     import pcbnew
     p = fp.GetPosition()
     pads = [q for q in fp.Pads() if q.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]

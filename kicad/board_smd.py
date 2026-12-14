@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Wariant D: płytka SMD 4 warstwy w rozmiarze oryginału (mc004r/smd_4layer/). Uruchom: python3 board_smd.py
-(wariant C, 2 warstwy 75 x 65 mm, usunięty 2026-11-23; parametry [W H warstwy] zostały do eksperymentów)
+"""Variant D: 4-layer SMD board at the size of the original (mc004r/smd_4layer/). Run: python3 board_smd.py
+(variant C, 2 layers 75 x 65 mm, removed 2026-11-23; the [W H layers] arguments remain for experiments)
 
-Widok od strony elementów; dolna krawędź = krawędź z gniazdami. Gniazda RJ/DC i kątowe złącza JST-PH od spodu,
-na krawędziach jak w oryginale (obudowy złączy wystają poza płytkę). Elementy SMD po obu stronach.
+Viewed from the component side; bottom edge = the edge with the jacks. RJ/DC jacks and right-angle JST-PH connectors on the bottom,
+at the edges as on the original (connector bodies stick out past the board). SMD parts on both sides.
 """
 import os, sys
 from pathlib import Path
@@ -13,16 +13,16 @@ import pcbgen
 import orig
 
 BW, BH = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (orig.W, orig.H)
-LAYERS = int(sys.argv[3]) if len(sys.argv) > 3 else 4              # 4 warstwy miedzi (2 nie mieszczą się)
+LAYERS = int(sys.argv[3]) if len(sys.argv) > 3 else 4              # 4 copper layers (2 do not fit)
 VARIANT = 'smd' if LAYERS == 2 else 'smd_4layer'
 PROJECT = 'mc004r_smd' if LAYERS == 2 else 'mc004r_smd4'
 PARTS = N.PARTS if LAYERS == 2 else N.PARTS4
 X0, HOLES, ORIG_L, ORIG_T = orig.frame(BW, BH)
-EDGE_IN = 2.0                                     # rząd pinów złącza kątowego od krawędzi płytki
+EDGE_IN = 2.0                                     # pin row of a right-angle connector from the board edge
 
 
 def opening_rot_bottom(fpid, direction):
-    """Obrót złącza kątowego po stronie spodniej, przy którym otwór na wtyk patrzy w podanym kierunku."""
+    """Rotation of a right-angle connector on the bottom side at which the plug opening faces the given direction."""
     want = {'up': (0, -1), 'down': (0, 1), 'left': (-1, 0), 'right': (1, 0)}[direction]
     best = None
     for rot in (0, 90, 180, 270):
@@ -43,7 +43,7 @@ LEDS = [('D18', 'IN'), ('D10', '5V'), ('D11', 'COM'), ('D12', 'RC4'), ('D21', 'M
         ('D23', 'PIC'), ('D24', 'ENC'), ('D25', 'M>'), ('D26', 'M<'), ('D27', 'E1'), ('D28', 'E2'),
         ('D29', 'E3'), ('D30', 'E4')]
 LABELS = dict(LEDS)
-LABELS.update({p['ref']: p['value'] for p in PARTS if p['ref'].startswith('TP')})     # TP: nazwa sygnału
+LABELS.update({p['ref']: p['value'] for p in PARTS if p['ref'].startswith('TP')})     # TP: signal name
 LABELS.update({'J13': '5V', 'J14': 'MOT', 'J15': 'OUT', 'J16': 'ENC', 'J17': 'PIC', 'J9': 'ALT/AZ', 'J6': 'ICSP',
                'J7': 'UART', 'JP1': 'JP1', 'JP2': 'JP2', 'JP3': 'JP3'})
 
@@ -72,25 +72,25 @@ CFG = dict(
     edge_keepout=0.4,
     rules={'track': 0.25, 'clearance': 0.2, 'via': 0.6, 'via_drill': 0.3, 'min_track': 0.15, 'min_clearance': 0.15,
            'power_clearance': 0.2, 'power_via': 0.8, 'power_via_drill': 0.4},
-    # tor 12 V / silnik: 0,8 mm i przelotki 1,0/0,5 (do 2 A; warstwy wewnętrzne zamawiać 1 oz); masa osobno.
-    # Przy szerszych ścieżkach autorouter nie kończy kilku połączeń (D12V, GND).
+    # 12 V / motor path: 0.8 mm and 1.0/0.5 vias (up to 2 A; order 1 oz inner layers); ground separately.
+    # With wider tracks the autorouter does not finish a few connections (D12V, GND).
     netclasses={'Power': (float(os.environ.get('PWRW', '0.8')), [n for n in pcbgen.NETCLASSES['Power'][1] if n != 'GND'], (1.0, 0.5)),
                 'Ground': (0.6, ['GND']),
                 'Supply5V': (0.4, pcbgen.NETCLASSES['Supply5V'][1])},
-    thermal_pads=[('U1', '2', 0.9)],          # pod radiatorem U1: tylko wylewka GND i przelotki
-    # PTC z dala od grzejącego się stabilizatora U1 (ciepło obniża prąd zadziałania)
+    thermal_pads=[('U1', '2', 0.9)],          # under the U1 tab: only GND pour and vias
+    # PTCs away from the warm regulator U1 (heat lowers the trip current)
     min_dist={r: ('U1', float(os.environ.get('PTCD', '6.0'))) for r in ('F1', 'F3')},
 )
 
-# Bez podziału na sekcje (od 2026-11-26): element trafia jak najbliżej pinów, z którymi się łączy; najpierw na wierzch
-# (w promieniu REACH), dopiero potem na spód. Krótsze połączenia, mniej elementów od spodu (łatwiejszy montaż).
-# Diody LED, punkty testowe i zworki lutowane w miarę możliwości na wierzchu (widoczne i dostępne przy uruchamianiu).
+# No sections (since 2026-11-26): a part goes as close as possible to the pins it connects to; top side first
+# (within REACH), only then the bottom. Shorter connections, fewer parts on the bottom (easier assembly).
+# LEDs, test points and solder jumpers on the top where possible (visible and reachable during bring-up).
 if LAYERS == 4:
     CFG['reach'] = float(os.environ.get('REACH', '9'))
     CFG['top_first'] = {r for r, _ in LEDS} | {p['ref'] for p in PARTS if p['ref'].startswith(('TP', 'JP'))} | \
                        {'J13', 'J14', 'J15', 'J16', 'J17'}
-    # UART i zworka ALT/AZ od spodu (strona gniazd: pokrywa 16 mm od płytki). ICSP J6 na wierzchu: od spodu się nie
-    # mieści (autorouter nie kończy); wolna wysokość po stronie układów scalonych NIE jest zmierzona (J6 ma ok. 6 mm)
+    # UART and the ALT/AZ jumper on the bottom (jack side: the cover is 16 mm from the board). ICSP J6 on the top: it does not
+    # fit on the bottom (the autorouter does not finish); the free height on the IC side is NOT measured (J6 is about 6 mm)
     CFG['bottom_only'] = set(os.environ.get('BOTTOM', 'J7,J9').split(','))
     CFG['top_first'] |= set(os.environ.get('TOPFIRST', 'J6').split(','))
     CFG['fixed'] = {'U5': (32.0, 17.5, 90, 'F'), 'U6': (11.0, 21.0, 90, 'F'),
@@ -104,5 +104,5 @@ if LAYERS == 4:
 
 if __name__ == '__main__':
     un = pcbgen.build(CFG)
-    print(f'{BW} x {BH} mm, {LAYERS} warstwy, zapisano {CFG["out"]}')
-    print('nierozmieszczone:', len(un), un)
+    print(f'{BW} x {BH} mm, {LAYERS} layers, saved {CFG["out"]}')
+    print('unplaced:', len(un), un)

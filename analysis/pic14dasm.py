@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Prosty deasembler PIC16 (midrange, 14-bit) dla PIC16F886, ze sledzeniem banku (RP0/RP1).
+"""A simple PIC16 disassembler (midrange, 14-bit) for the PIC16F886, with bank tracking (RP0/RP1).
 
-Uzycie: pic14dasm.py plik.hex > wynik.asm
-Sledzenie banku jest liniowe (nie zna skokow), wiec nazwy SFR po etykietach skoku
-moga byc w zlym banku - sa oznaczone jako '?' gdy bank jest niepewny.
+Usage: pic14dasm.py file.hex > output.asm
+Bank tracking is linear (it does not follow jumps), so SFR names after jump labels
+may be in the wrong bank - they are marked with '?' when the bank is uncertain.
 """
 import sys
 
-# Rejestry specjalne PIC16F886 (DS41291, Tabela 2-1 .. 2-4: mapa pamieci danych)
+# PIC16F886 special function registers (DS41291, Tables 2-1 .. 2-4: data memory map)
 SFR = {
     0x00: 'INDF', 0x01: 'TMR0', 0x02: 'PCL', 0x03: 'STATUS', 0x04: 'FSR', 0x05: 'PORTA',
     0x06: 'PORTB', 0x07: 'PORTC', 0x09: 'PORTE', 0x0A: 'PCLATH', 0x0B: 'INTCON', 0x0C: 'PIR1',
@@ -25,12 +25,12 @@ SFR = {
     0x185: 'SRCON', 0x187: 'BAUDCTL', 0x188: 'ANSEL', 0x189: 'ANSELH', 0x18C: 'EECON1',
     0x18D: 'EECON2',
 }
-# Rejestry widoczne we wszystkich bankach
+# Registers visible in all banks
 COMMON = {0x00, 0x02, 0x03, 0x04, 0x0A, 0x0B}
 
 
 def load_words(fn):
-    """Wszystkie słowa z HEX-a (adres słowa -> wartość), także konfiguracja i EEPROM."""
+    """All words from the HEX file (word address -> value), including the configuration and EEPROM."""
     mem, base = {}, 0
     for line in open(fn):
         line = line.strip()
@@ -47,7 +47,7 @@ def load_words(fn):
 
 
 def load_hex(fn):
-    """Tylko pamięć programu."""
+    """Program memory only."""
     return {a: word for a, word in load_words(fn).items() if a < 0x2000}
 
 
@@ -102,12 +102,12 @@ def run(words):
         w = words[a]
         txt, info = disasm(w, bank)
         out.append((a, w, txt, info, bank))
-        # sledzenie RP0 (bit 5) / RP1 (bit 6) rejestru STATUS
+        # tracking RP0 (bit 5) / RP1 (bit 6) of the STATUS register
         if info and info[0] in ('BSF', 'BCF') and info[1] == 0x03 and info[2] in (5, 6) and bank is not None:
             bit = 1 if info[2] == 5 else 2
             bank = (bank | bit) if info[0] == 'BSF' else (bank & ~bit)
         elif info and info[0] in ('goto',) or txt in ('RETURN', 'RETFIE') or txt.startswith('RETLW'):
-            bank = 0  # po skoku bezwarunkowym zakladamy bank 0 (heurystyka)
+            bank = 0  # after an unconditional jump assume bank 0 (heuristic)
     return out
 
 

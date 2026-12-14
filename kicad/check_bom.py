@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Kontrola listy czesci w mc004r/orders/pcbway/smd_4layer: kazdy element plytki dokladnie raz, BOM = CPL,
-oznaczenia -> wartosci w projekcie, wartosci zakodowane w numerach katalogowych R/C."""
+"""Checks the parts list in mc004r/orders/pcbway/smd_4layer: every board part exactly once, BOM = CPL,
+references -> values in the design, values encoded in the R/C part numbers."""
 import csv, re, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
 import netlist_smd as S
-import czesci as J
+import part_numbers as J
 Z = str(__import__('pathlib').Path(__file__).parent / 'mc004r' / 'orders' / 'pcbway' / 'smd_4layer')
 
 
@@ -38,12 +38,12 @@ for r in rows:
     seen += refs
     if int(r['Qty']) != len(refs): bad.append(f'{r["Designator"]}: Qty {r["Qty"]} != {len(refs)}')
     listed = [x.strip() for x in r['Value'].split(' / ')]
-    for ref in refs:                                # 1) oznaczenie -> wartość w projekcie (opis EN)
+    for ref in refs:                                # 1) reference -> value in the design (English description)
         pv = J.en(vals.get(ref, '?'))
         if pv not in listed:
-            bad.append(f'{ref}: w BOM "{r["Value"]}", w projekcie "{vals.get(ref)}" -> "{pv}"')
+            bad.append(f'{ref}: in the BOM "{r["Value"]}", in the design "{vals.get(ref)}" -> "{pv}"')
     val = vals[refs[0]]
-    kind, mv = mpn_value(r['Mfr Part Number'])      # 2) numer katalogowy -> wartość
+    kind, mv = mpn_value(r['Mfr Part Number'])      # 2) part number -> value
     if kind == 'R':
         nchk += 1
         if abs(mv - ohms(val)) > 0.01: bad.append(f'{r["Designator"]}: {val} != MPN {mv} ohm')
@@ -52,10 +52,10 @@ for r in rows:
         if abs(mv - farads(val)) / farads(val) > 0.01: bad.append(f'{r["Designator"]}: {val} != MPN {mv:.3g} F')
 cpl = [r['Designator'] for r in csv.DictReader(open(f'{Z}/mc004r_smd4_CPL.csv'))]
 dup = sorted({x for x in seen if seen.count(x) > 1})
-if dup: bad.append(f'powtorzone w BOM: {dup}')
-if set(seen) != expected: bad.append(f'BOM != projekt: brak {sorted(expected - set(seen))}, nadmiar {sorted(set(seen) - expected)}')
+if dup: bad.append(f'duplicated in the BOM: {dup}')
+if set(seen) != expected: bad.append(f'BOM != design: missing {sorted(expected - set(seen))}, extra {sorted(set(seen) - expected)}')
 if sorted(cpl) != sorted(seen): bad.append(f'BOM != CPL: {sorted(set(seen) ^ set(cpl))}')
-print(f'BOM: {len(rows)} wierszy, {len(seen)} elementow (projekt: {len(expected)}), CPL: {len(cpl)}; '
-      f'wartosci z numeru katalogowego sprawdzone w {nchk} wierszach; bledy: {len(bad)}')
+print(f'BOM: {len(rows)} rows, {len(seen)} parts (design: {len(expected)}), CPL: {len(cpl)}; '
+      f'values checked against the part number in {nchk} rows; errors: {len(bad)}')
 for b in bad: print('   ', b)
 sys.exit(1 if bad else 0)

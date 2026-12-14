@@ -1,164 +1,151 @@
-# MC004-R: projekt KiCad 9 (płytka SMD, 4 warstwy)
+# MC004-R: KiCad 9 design (SMD board, 4 layers)
 
-Płytka osi do Sky-Watcher Flextube 300P SynScan, zamiennik MC004 Rev F z zabezpieczeniami i ułatwieniami
-do uruchamiania. Ten sam układ logiczny i firmware (`MC004d.hex`) co oryginał, rozmiar oryginału 63,8 × 53,3 mm.
-Dwie identyczne płytki (oś ALT i AZ) różnią się tylko położeniem zworki J9.
+Polska wersja: [README.pl.md](README.pl.md)
 
-Stan (2026-12-13, rewizja C: poprawione enkodery): 188 elementów, ERC 0, netlista zgodna 436/436, tor enkoderów
-zgodny z oryginałem, DRC 0 naruszeń / 0 niepołączonych
-(zostaje 10 „net_conflict” = nóżki celowo niepodłączone). Gniazda RJ12/RJ45/DC są **pionowe** jak w oryginale
-(dobrane ze zdjęć, nie z pomiaru: przed zamówieniem przymiarka, patrz „Otwarte sprawy”).
+An axis board for the Sky-Watcher Flextube 300P SynScan: a replacement for the MC004 Rev F with protection and
+bring-up aids. It has the same circuit logic and firmware (`MC004d.hex`) as the original and the original's size,
+63.8 × 53.3 mm. The two identical boards (ALT and AZ axis) differ only in the position of jumper J9.
 
-## Wymagania
+Status (2026-12-13, revision C: encoders fixed): 188 parts, ERC 0, netlist 436/436, encoder path matches the original,
+DRC 0 violations / 0 unconnected (10 "net_conflict" remain: pins deliberately left unconnected). The RJ12/RJ45/DC
+jacks are **vertical** as on the original (chosen from photos, not by measurement: test-fit before ordering, see
+"Open issues").
 
-- KiCad **9.0** z `kicad-cli` w PATH i modułem Python `pcbnew` (Mint/Ubuntu: `ppa:kicad/kicad-9.0-releases`;
-  wersja 7 z repozytorium i flatpak 10 się nie nadają; KiCad 10 podniósłby format plików).
-- Biblioteki footprintów i symboli **w wersji 9** (`sudo apt install kicad-footprints kicad-symbols`; na tym
-  komputerze systemowe zostały w wersji 7, więc skrypty biorą je z `~/opt/kicad9-libs`, patrz `kicadlibs.py`).
-- Freerouting 2.5.0 w `~/opt/freerouting-app/freerouting-2.5.0-linux-x64/bin/freerouting` (ścieżka w `route.py`), Java.
+## Requirements
 
-## Pliki
+- KiCad **9.0** with `kicad-cli` in PATH and the `pcbnew` Python module (Mint/Ubuntu: `ppa:kicad/kicad-9.0-releases`;
+  version 7 from the distribution repository and flatpak 10 will not do; KiCad 10 would upgrade the file format).
+- Footprint and symbol libraries **version 9** (`sudo apt install kicad-footprints kicad-symbols`; if the system ones
+  are still version 7, the scripts take them from `~/opt/kicad9-libs`, see `kicadlibs.py`).
+- Freerouting 2.5.0 in `~/opt/freerouting-app/freerouting-2.5.0-linux-x64/bin/freerouting` (path in `route.py`), Java.
 
-```
-kicad/
-  buduj.py         CAŁY PROCES jednym poleceniem (patrz niżej)
-  netlist.py       źródło prawdy: elementy i POŁĄCZENIA (opisy „NOWE/ZMIANA” przy każdym elemencie)
-  netlist_smd.py   zamiana obudów i wartości na SMD -> PARTS4 (to jest produkowana płytka)
-  czesci.py        tabela części: wartość -> numer LCSC i część producenta (BOM)
-  orig.py          zmierzone wymiary oryginału (otwory, gniazda, złącza); pomiary: ../analysis/POMIARY_oryginalu.md
-  gen_sch.py       generator schematu            verify.py      ERC + zgodność netlisty z definicją + footprinty + tor enkoderów
-  board_smd.py     rozmieszczenie elementów      pcbgen.py      silnik rozmieszczania (biblioteka)
-  route.py         prep (DSN) / auto (Freerouting) / finish (import ścieżek, wylewki i przelotki GND, DRC)
-  fix_silk.py      porządkowanie opisów na płytce
-  mapa.py          MAPA_TESTOWA.md: punkty testowe, LED, zworki, złącza z położeniem + kolejność uruchamiania
-  zamowienia.py    paczka zamówienia (używa export_fab.py i export_montaz.py)     check_bom.py   kontrola BOM/CPL
-  sexpr.py         czytanie/pisanie plików KiCad (biblioteka)      kicadlibs.py   położenie bibliotek KiCad 9
-  lib/             własny symbol L293DD (SO-20), MC004R.pretty (footprinty gniazd pionowych RJ12 i DC), modele 3D gniazd
-  mc004r/smd_4layer/        projekt KiCad (schemat, płytka, raporty, MAPA_TESTOWA.md, render/)
-  mc004r/orders/pcbway/smd_4layer/   pliki do PCBWay (opis: orders/CO_GDZIE_WGRAC.md)
-  mc004r/jedna_plytka_archiwum_2026-11-26.zip   wycofany wariant przewlekany + stare skrypty (nie używać)
-```
+## Building
 
-**Nie edytuj ręcznie** `.kicad_sch` / `.kicad_pcb`: są generowane i regeneracja nadpisze zmiany.
-
-## Budowanie
+The design is generated from Python: `netlist.py` holds the parts and connections, `netlist_smd.py` turns them into
+the SMD board, `part_numbers.py` maps values to order numbers and `orig.py` holds the measured dimensions of the
+original. Do not edit the `.kicad_sch` or `.kicad_pcb` files by hand: the next build overwrites them.
 
 ```
-python3 buduj.py            # schemat, rozmieszczenie, import istniejących ścieżek (.ses), wykończenie, kontrole, zamówienie
-python3 buduj.py trasuj     # to samo ze świeżym trasowaniem (po każdej zmianie połączeń/obudów/rozmieszczenia; 5-10 min)
-python3 buduj.py kontrola   # tylko kontrole
+python3 build.py          # schematic, placement, import of the existing tracks (.ses), finishing, checks, order
+python3 build.py route    # the same with fresh routing (after any change of connections/footprints/placement; 5-10 min)
+python3 build.py check    # checks only
 ```
 
-Trasowanie nie jest powtarzalne co do ścieżki (Freerouting); czasem kończy z 1-2 niepołączonymi, wtedy uruchomić
-ponownie (`route.py auto` robi to sam, do 4 prób). Przy ścieżkach 12 V szerszych niż 0,8 mm autorouter zwykle nie kończy
-pracy (zmienne `PWRW` i `REACH` w `board_smd.py`).
+Routing is not repeatable track for track (Freerouting); sometimes it ends with 1-2 unconnected, then run it again
+(`route.py auto` does that itself, up to 4 attempts). With 12 V tracks wider than 0.8 mm the autorouter usually does
+not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
 
-## Płytka
+## Board
 
-- 4 warstwy, wylewka GND na wszystkich, elementy po obu stronach; **bez podziału na sekcje**: element leży jak
-  najbliżej pinów, z którymi się łączy, najpierw na wierzchu. Układy scalone, LED, punkty testowe, zworki i ICSP
-  w miarę możliwości na wierzchu; gniazda RJ/DC (pionowe) i złącza JST-PH (kątowe) od spodu jak w oryginale.
-- Gniazda: J5 RJ45 On-Shore **PJ012-8P8CX**, J4 RJ12 On-Shore **PJ012-6P6CX** (oba 16,4 mm wysokości, pola takie same
-  jak w gniazdach poziomych), J2 DC 5,5/2,0 Same Sky (CUI) **PJ-006A** (13,2 mm). Układ pól gniazda DC zgadza się
-  z nieobsadzonym footprintem „PWR” na oryginalnej płytce AZ (zdjęcie IMG_9618, dokładność ok. 0,5 mm); gniazda RJ
-  wyglądają na zdjęciach jak ten typ (wejście od góry, nóżki po stronie wnętrza płytki, zatrzask przy krawędzi).
-- Ścieżki: sygnały 0,25 mm (zwężenia przy polach min. 0,2), 5 V 0,4, masa 0,6, **12 V / silnik 0,8 mm**;
-  przelotki 0,6/0,3, 5 V i masa 0,8/0,4, 12 V 1,0/0,5 (kilka przelotek toru 12 V/silnika zostaje 0,6/0,3 lub 0,8/0,4
-  z braku miejsca; obciążalność przelotki 0,6/0,3 to ok. 1,8 A przy +10 °C, więc wystarcza).
-  Odstępy 0,2 mm (kontrola DRC z marginesem 0,17). **Zamawiać z miedzią 1 oz także na warstwach wewnętrznych.**
-- Chłodzenie: pole radiatora U1 i nóżki GND U6 połączone z wylewką bez mostków termicznych; pod radiatorem U1
-  na pozostałych warstwach tylko wylewka GND i ok. 15 przelotek; przy U6 ok. 15 przelotek GND; PTC F1/F3 min. 6 mm
-  od U1. Razem ok. 70 przelotek GND łączących wylewki (liczby zmieniają się nieco przy każdym trasowaniu).
-- Wokół otworów montażowych (promień 3,8 mm) nie ma miedzi; elementy min. 3,6 mm od środka otworu.
-- Wymiary jak oryginał (`orig.py`): otwory 55,9 × 45,6 mm, środki gniazd DC 15,0 / RJ45 31,95 / RJ12 47,15 mm od lewej
-  krawędzi, MOTOR na górnej krawędzi, PWR_SW po lewej, MOTOR-IR i AXIS-IR po prawej (widok od strony układów).
-- Opisy: na nadruku mieści się tylko część oznaczeń (ok. 80 ukrytych). Komplet jest na rysunkach montażowych
-  (`*_assembly_top/bottom.pdf`) i w `MAPA_TESTOWA.md`.
+- 4 layers, GND pour on all of them, parts on both sides; **no split into sections**: a part sits as close as possible
+  to the pins it connects to, on the top first. ICs, LEDs, test points, jumpers and ICSP on the top where possible;
+  the RJ/DC jacks (vertical) and the JST-PH connectors (right-angle) on the bottom as on the original.
+- Jacks: J5 RJ45 On-Shore **PJ012-8P8CX**, J4 RJ12 On-Shore **PJ012-6P6CX** (both 16.4 mm high, the same pads as the
+  horizontal jacks), J2 DC 5.5/2.0 Same Sky (CUI) **PJ-006A** (13.2 mm). The pad layout of the DC jack matches the
+  unpopulated "PWR" footprint on the original AZ board (photo IMG_9618, accuracy about 0.5 mm); the RJ jacks look like
+  this type on the photos (opening at the top, pins towards the inside of the board, latch at the edge).
+- Tracks: signals 0.25 mm (necked to min. 0.2 at pads), 5 V 0.4, ground 0.6, **12 V / motor 0.8 mm**; vias 0.6/0.3,
+  5 V and ground 0.8/0.4, 12 V 1.0/0.5 (a few vias on the 12 V/motor path stay 0.6/0.3 or 0.8/0.4 for lack of space;
+  a 0.6/0.3 via carries about 1.8 A at +10 °C, which is enough). Clearances 0.2 mm (DRC checks with a 0.17 margin).
+  **Order with 1 oz copper on the inner layers too.**
+- Cooling: the U1 tab pad and the U6 GND pins join the pour without thermal reliefs; under the U1 tab the other layers
+  carry only GND pour and about 15 vias; about 15 GND vias at U6; PTCs F1/F3 at least 6 mm from U1. About 70 GND vias
+  in total join the pours (the numbers change a little with each routing).
+- No copper around the mounting holes (radius 3.8 mm); parts at least 3.6 mm from the hole centre.
+- Dimensions as on the original (`orig.py`): holes 55.9 × 45.6 mm, centres of the DC / RJ45 / RJ12 jacks 15.0 / 31.95 /
+  47.15 mm from the left edge, MOTOR on the top edge, PWR_SW on the left, MOTOR-IR and AXIS-IR on the right (viewed
+  from the IC side).
+- Labels: only some references fit on the silkscreen (about 80 are hidden). All of them are on the assembly drawings
+  (`*_assembly_top/bottom.pdf`) and in `BRINGUP_MAP.md`.
 
-## Zmiany względem oryginału
+## Changes from the original
 
-- **Nadawanie:** TX PIC-a → Q2 → bramka 74HC14 → Q1 (2N7002) ściąga linię przez R77 100 Ω (zamiast diody D3 wprost
-  z nóżki TX). W spoczynku, w resecie, bez PIC-a i bez zasilania PIC-a linia jest wolna.
-- **Odbiór:** RX i DROP przez 100 kΩ (zamiast bezpośrednio).
-- **Enkodery** jak na oryginalnej płytce, a nie jak na schemacie z forum (ma zamienione linie): MOTOR-IR 3 → RB4,
-  MOTOR-IR 4 → RB3, AXIS-IR 3 → RB2, AXIS-IR 4 → RB5. Dowody: `../analysis/RAPORT_firmware_vs_schemat.md`, „Enkodery”.
-- **Wzmacniacze enkoderów** ×11 jak na oryginale: 10k z wyjścia na wejście (−), 1k (R31, R34, R37, R40) z wejścia (−)
-  do masy. Schemat z forum ma ten 1k z wyjścia do masy, czyli wzmocnienie 1: czujnik musiałby dawać ok. 2,8 mA
-  zamiast 0,25 mA. Poprawione 2026-12-13; `verify.py` sprawdza wzmocnienie wszystkich czterech kanałów.
-- **Puste pola (DNP)** jak w oryginale: C18 (wyjścia L293), C28 i C31 (linie TxRxD i DROP) oraz R5, R6, R7, R11
-  (obejścia wzmacniaczy, potrzebne tylko bez U7); lista w `czesci.py`.
-- **LM324 → LM2902** (−40…125 °C), stabilizator L78M05ABDT (−40 °C), C1 ceramiczny 10 µF/50 V.
-- **ALT/AZ:** J9 zamiast R4: listwa 3-pin (od spodu) z wyjmowaną zworką; piny 1-2 = RA3 niski = oś 2 = ALT,
-  piny 2-3 (pin 3 wolny, parking) albo brak zworki = oś 1 = AZ
-  (firmware 0x022 i 0x082F).
-- **P4 (JP1–JP3):** zworki lutowane, fabrycznie rozwarte, opisane jak na oryginale: JP1 = RA0, JP2 = RA1, JP3 = RA2.
-  Firmware (0x1185) wybiera nimi model montażu: przełożenia, impulsy na obrót i kierunek silnika (rozwarte 0x98,
-  JP1 0x99, JP2 0x9A, JP3 0x9B). Na obu oryginalnych płytkach tego teleskopu zworki są rozwarte. Jeśli oś kręci się
-  w złą stronę albo goto chybia, warto spróbować JP2 na obu płytkach (tak było w innym Flextube 300P z forum).
-- **ICSP J6** w kolejności PICkit (1 MCLR … 6 wolny); oryginalne ICD2 ma numerację odwrotną. **UART J7**, 16 punktów
-  testowych, 14 diod LED, zworki zasilania.
-- Nieużywane wejścia RB0, RB1 i linie PGC/PGD ściągnięte do masy przez 100 kΩ (w oryginale „wiszą”).
+- **Transmitting:** PIC TX → Q2 → 74HC14 gate → Q1 (2N7002) pulls the line down through R77 100 Ω (instead of diode
+  D3 straight from the TX pin). At rest, in reset, without a PIC and with the PIC unpowered the line is free.
+- **Receiving:** RX and DROP through 100 kΩ (instead of directly).
+- **Encoders** as on the original board, not as on the forum schematic (which has the lines swapped): MOTOR-IR 3 → RB4,
+  MOTOR-IR 4 → RB3, AXIS-IR 3 → RB2, AXIS-IR 4 → RB5. Evidence: `../analysis/FIRMWARE_VS_SCHEMATIC.md`, "Encoders".
+- **Encoder amplifiers** ×11 as on the original: 10k from the output to the (−) input, 1k (R31, R34, R37, R40) from
+  the (−) input to ground. The forum schematic has that 1k from the output to ground, i.e. a gain of 1: the sensor would
+  have to give about 2.8 mA instead of 0.25 mA. Fixed 2026-12-13; `verify.py` checks the gain of all four channels.
+- **Empty pads (DNP)** as on the original: C18 (L293 outputs), C28 and C31 (TxRxD and DROP lines) and R5, R6, R7, R11
+  (amplifier bypasses, needed only without U7); the list is in `part_numbers.py`.
+- **LM324 → LM2902** (−40…125 °C), L78M05ABDT regulator (−40 °C), C1 ceramic 10 µF/50 V.
+- **ALT/AZ:** J9 instead of R4: a 3-pin header (on the bottom) with a removable jumper; pins 1-2 = RA3 low = axis 2 =
+  ALT, pins 2-3 (pin 3 unused, parking) or no jumper = axis 1 = AZ (firmware 0x022 and 0x082F).
+- **P4 (JP1–JP3):** solder jumpers, open from the factory, labelled as on the original: JP1 = RA0, JP2 = RA1,
+  JP3 = RA2. The firmware (0x1185) uses them to select the mount model: gear ratios, ticks per revolution and motor
+  direction (open 0x98, JP1 0x99, JP2 0x9A, JP3 0x9B). On both original boards of this telescope the jumpers are open.
+  If an axis turns the wrong way or goto misses, try JP2 on both boards (that was the case on another Flextube 300P
+  from the forum).
+- **ICSP J6** in PICkit order (1 MCLR … 6 free); the original ICD2 has the reverse numbering. **UART J7**, 16 test
+  points, 14 LEDs, power jumpers.
+- The unused inputs RB0, RB1 and the PGC/PGD lines are pulled to ground through 100 kΩ (on the original they float).
 
-### Zabezpieczenia
+### Protection
 
-| Zagrożenie | Zabezpieczenie |
+| Hazard | Protection |
 |---|---|
-| Zwarcie, zasilanie z gniazda samochodowego | F10 bezpiecznik 5 A + F1 PTC 2 A (PTC działa pierwszy; płynie przez niego prąd całego teleskopu) |
-| Odwrotna polaryzacja zasilania | D1 SS34 na wejściu; LED „IN” nie świeci |
-| Przepięcia na 12 V | D4 TVS 18 V na szynie D12V (za wyłącznikiem J3 — chroni także płytkę AZ zasilaną przez RJ45 i wyzwala F3 przy odwrotnej polaryzacji na RJ45). Zasilacz 19 V **nie** wyzwala ochrony; przy 24 V dioda się poświęca (zwarcie) i wyzwala F1/F10 lub F3 |
-| Zwarcie w stabilizatorze (12 V na 5 V) | D16 TVS 6 V: ochrona częściowa (do zadziałania F1 napięcie może dojść do 8–10 V), dioda do wymiany |
-| 5 V wyżej niż wejście stabilizatora | D17 |
-| 12–15 V na linii danych lub DROP (źle wpięty kabel) | D5/D6 TVS 18 V (nie przewodzą przy napięciu akumulatora), R50/R51 100 kΩ do PIC-a, Q1 60 V + R77, F2/F3 na wyjściach 12 V |
-| Zły / niewgrany firmware, PIC w resecie | 10 kΩ ściągające EN, IN1, IN2 (silnik stoi); R52 trzyma nadawanie w spoczynku |
-| Zły firmware ustawia wejścia jako wyjścia | rezystory szeregowe: 1 kΩ RA0–RA3, 47 kΩ RB2–RB5, 100 kΩ RX/RA4, 220 Ω RC0–RC2 i TX |
-| Zwarcie przewodów silnika / zablokowany silnik | F8 PTC 0,75 A + zabezpieczenie termiczne L293 |
-| Zwarcie w kablu czujnika, wtyk w złym złączu | F9 PTC na zasilaniu czujników |
-| Zwarcie / awaria układu scalonego | PTC na zasilaniu każdego układu: F4 PIC, F5 LM2902, F6 74HC14 (0,2 A), F7 L293 (0,5 A) |
-| Programowanie PICkitem | D15 blokuje powrót 12 V z MCLR; programować tylko przy zasilaniu 12 V (J6 pin 2 = główne 5 V, bez `-w`) |
-| Dwie płytki ustawione na tę samą oś | nadawanie typu „otwarty dren”: konflikt nic nie psuje |
+| Short circuit, power from a car socket | F10 5 A fuse + F1 PTC 2 A (the PTC acts first; the current of the whole telescope flows through it) |
+| Reverse supply polarity | D1 SS34 at the input; the "IN" LED stays off |
+| Overvoltage on 12 V | D4 TVS 18 V on the D12V rail (after switch J3, so it also protects the AZ board powered through RJ45 and trips F3 on reverse polarity at RJ45). A 19 V supply does **not** trigger the protection; at 24 V the diode sacrifices itself (short) and trips F1/F10 or F3 |
+| Shorted regulator (12 V on 5 V) | D16 TVS 6 V: partial protection (until F1 trips the voltage can reach 8–10 V), the diode then needs replacing |
+| 5 V higher than the regulator input | D17 |
+| 12–15 V on the data or DROP line (badly plugged cable) | D5/D6 TVS 18 V (do not conduct at battery voltage), R50/R51 100 kΩ to the PIC, Q1 60 V + R77, F2/F3 on the 12 V outputs |
+| Wrong or missing firmware, PIC in reset | 10 kΩ pull-downs on EN, IN1, IN2 (motor stopped); R52 keeps transmitting at rest |
+| Wrong firmware turns inputs into outputs | series resistors: 1 kΩ RA0–RA3, 47 kΩ RB2–RB5, 100 kΩ RX/RA4, 220 Ω RC0–RC2 and TX |
+| Shorted motor wires / stalled motor | F8 PTC 0.75 A + the L293 thermal protection |
+| Short in a sensor cable, plug in the wrong connector | F9 PTC on the sensor supply |
+| Short or failure of an IC | a PTC on each IC's supply: F4 PIC, F5 LM2902, F6 74HC14 (0.2 A), F7 L293 (0.5 A) |
+| Programming with a PICkit | D15 stops 12 V from MCLR getting back; program only with 12 V applied (J6 pin 2 = the main 5 V, no `-w`) |
+| Two boards set to the same axis | open-drain style transmitting: the conflict damages nothing |
 
-### Zworki zasilania (lutowane, zwarte fabrycznie; przeciąć = rozłączyć, kropla cyny = połączyć)
+### Power jumpers (solder jumpers, closed from the factory; cut = disconnect, a drop of solder = connect)
 
-J13 5 V z U1 → reszta; J14 12 V → silnik; J15 12 V → pilot i druga płytka; J16 5 V → czujniki i LM2902
-(74HC14 zostaje zasilony, bo idzie przez niego nadawanie); J17 5 V → PIC. Po przecięciu J17 (lub zadziałaniu F4)
-PIC jest naprawdę bez zasilania i **nie obciąża linii danych**: podciągnięcia PIC-a są na jego zasilaniu, wejścia
-mają 47–100 kΩ, R76 rozładowuje zasilanie, Q2 odcina nóżkę TX.
+J13 5 V from U1 → the rest; J14 12 V → motor; J15 12 V → hand controller and the other board; J16 5 V → sensors and
+LM2902 (the 74HC14 stays powered, because transmitting goes through it); J17 5 V → PIC. With J17 cut (or F4 tripped)
+the PIC is really unpowered and **does not load the data line**: the PIC pull-ups are on its supply, the inputs have
+47–100 kΩ, R76 discharges the supply, Q2 cuts off the TX pin.
 
-### Diody LED
+### LEDs
 
-IN (12 V z gniazda DC tej płytki, przed wyłącznikiem; na płytce zasilanej przez RJ45 nie świeci), 5V, COM, RC4,
-MOT, OUT, PIC, ENC (zgaszona = przecięta zworka albo zadziałał bezpiecznik), M> / M< (kierunek silnika),
-E1–E4 (enkodery). Położenie i opis: `mc004r/smd_4layer/MAPA_TESTOWA.md`.
+IN (12 V from this board's DC jack, before the switch; off on a board powered through RJ45), 5V, COM, RC4, MOT, OUT,
+PIC, ENC (off = cut jumper or tripped fuse), M> / M< (motor direction), E1–E4 (encoders). Position and description:
+`mc004r/smd_4layer/BRINGUP_MAP.md`.
 
-### Praca na mrozie
+### Working in frost
 
-Części −40 °C z wyjątkiem: kwarc SMD (−20 °C), złącza JST-PH (−25 °C), **U6 HGSEMI L293DDM (−20…85 °C; oryginalny
-ST L293DD ma 0…70 °C)**. Po montażu warto dać lakier ochronny (rosa i szron).
+Parts rated to −40 °C except: the SMD crystal (−20 °C), the JST-PH connectors (−25 °C), **U6 HGSEMI L293DDM
+(−20…85 °C; the original ST L293DD is 0…70 °C)**. A conformal coating after assembly is worth it (dew and frost).
 
-## Zamówienie (PCBWay, pełny montaż)
+## Order (PCBWay, full assembly)
 
-`mc004r/orders/pcbway/smd_4layer/`: Gerber, BOM (części producenta + LCSC jako preferowany dostawca), CPL
-(przewlekane: środek pól), rysunki montażowe PDF (wierzch i spód, wszystkie oznaczenia i biegunowość),
-`ASSEMBLY_NOTES.txt`, `ZAMOWIENIE.md`, `MC004d.hex`, `preview/`. Punkt zerowy: lewy dolny róg płytki.
-PCBWay montuje **wszystko**, także gniazda J2, J4, J5 i listwę UART J7 (te cztery pozycje bez numeru LCSC, kupowane
-wg numeru producenta; zamienników gniazd nie akceptować bez sprawdzenia wysokości i rozstawu nóżek).
-`ZAMOWIENIE.md` ma listę „Zanim zamówisz”.
-J6/J7: listwy SMD Amphenol 95293-401A06LF / -401A04LF (footprint `…SMD_Pin1Right`, zgodny z rysunkiem producenta).
-Paczki JLCPCB wycofane 2026-11-26.
+`mc004r/orders/pcbway/smd_4layer/`: Gerbers, BOM (manufacturer parts + LCSC as the preferred supplier), CPL
+(through-hole parts: centre of the pads), PDF assembly drawings (top and bottom, all references and polarity),
+`ASSEMBLY_NOTES.txt`, `ORDER.md`, `MC004d.hex`, `preview/`. Origin: the bottom left corner of the board. What to upload
+where: `mc004r/orders/UPLOAD_GUIDE.md`.
+PCBWay fits **everything**, including the jacks J2, J4, J5 and the UART header J7 (these four lines have no LCSC
+number and are bought by manufacturer part number; do not accept substitute jacks without checking the height and the
+pin spacing). `ORDER.md` has a "Before you order" checklist.
+J6/J7: Amphenol 95293-401A06LF / -401A04LF SMD headers (footprint `…SMD_Pin1Right`, matching the manufacturer
+drawing). The JLCPCB packages and the through-hole variant were retired on 2026-11-26 (archive
+`mc004r/single_board_archive_2026-11-26.zip`, do not use).
 
-## Otwarte sprawy
+## Open issues
 
-1. **Wysokość gniazd pionowych względem pokrywy:** układ pól i numeracja nóżek J2 (DC), J4 (RJ12), J5 (RJ45) oraz
-   złączy J10 (MOTOR: pin 1 = L13/OUT2 czarny, pin 3 = L12/OUT1 czerwony), J11 i J12 potwierdzone ze zdjęć obu stron
-   oryginalnych płytek (`Teleskop/IMG_1088..1094.JPG`, `photos/Photos-1-001/IMG_9612..9618.JPG`). Przed zamówieniem
-   przyłożyć wydruk 1:1 do oryginału i zmierzyć suwmiarką wysokość gniazda DC (13,2 mm w PJ-006A, bolec 2,0 mm
-   pod wtyk 5,5/2,1 mm) oraz rozstaw otworów montażowych. Gniazda RJ zmierzone: 17,0 mm w oryginale, 16,4 mm w PJ012.
-2. Wartości C25, C26, C29, C30 (filtry enkoderów, przyjęto 1 nF), C3, C12 (pola C18, C19, C20 przy złączu MOTOR
-   oraz C28 i C31 przy liniach pilota są w oryginale fabrycznie nieobsadzone).
-3. Pobór prądu przy ruchu obu osi: od niego zależą F1 (2 A), F3 (1,5 A), F8 (0,75 A); przyjęte bez pomiaru.
-4. Nowe fragmenty układu (nadawanie Q2 + 74HC14 + Q1, odbiór przez 100 kΩ) nie były jeszcze testowane na fizycznej płytce.
+1. **Height of the vertical jacks against the cover:** the pad layout and pin numbering of J2 (DC), J4 (RJ12),
+   J5 (RJ45) and of connectors J10 (MOTOR: pin 1 = L13/OUT2 black, pin 3 = L12/OUT1 red), J11 and J12 are confirmed
+   from photos of both sides of the original boards (`Teleskop/IMG_1088..1094.JPG`,
+   `photos/Photos-1-001/IMG_9612..9618.JPG`). Before ordering, lay the 1:1 print on the original and measure with a
+   caliper the height of the DC jack (13.2 mm on the PJ-006A, 2.0 mm pin for a 5.5/2.1 mm plug) and the mounting hole
+   spacing. RJ jacks measured: 17.0 mm on the original, 16.4 mm on the PJ012.
+2. Values of C25, C26, C29, C30 (encoder filters, 1 nF assumed), C3, C12 (on the original the pads C18, C19, C20 at
+   the MOTOR connector and C28 and C31 at the hand controller lines are left empty from the factory).
+3. Current draw with both axes moving: F1 (2 A), F3 (1.5 A) and F8 (0.75 A) depend on it; chosen without a
+   measurement.
+4. The new parts of the circuit (transmitting through Q2 + 74HC14 + Q1, receiving through 100 kΩ) have not been tested
+   on a physical board yet.
+5. **Confirm the encoder path on the original with a meter** (list of pairs: `ORDER.md`, "Before you order"): it is
+   read from photos and the firmware, but a few segments are hidden under the chips.
 
-5. **Tor enkoderów na oryginale potwierdzić miernikiem** (lista par: `ZAMOWIENIE.md`, „Zanim zamówisz”): odczytany ze
-   zdjęć i firmware, ale kilka odcinków jest schowanych pod układami.
-
-Historia recenzji i poprawek: `../analysis/RECENZJA_2026-11-26.md`.
+Review and fix history: `../analysis/REVIEW_2026-11-26.md`.

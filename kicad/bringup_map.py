@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Bring-up map of the board: test points, LEDs, jumpers and connectors with their positions (for testing and fault finding).
+
+python3 bringup_map.py -> mc004r/smd_4layer/BRINGUP_MAP.md. Coordinates in mm from the bottom left corner, looking at the top
+(the IC side); parts on the bottom use the same coordinates (a view "through the board").
+"""
+from pathlib import Path
+import pcbnew
+import netlist_smd as S
+
+PCB = Path(__file__).parent / 'mc004r' / 'smd_4layer' / 'mc004r_smd4.kicad_pcb'
+ENCODER_SIGNALS = {'RB2': 'axis encoder A (AXIS-IR 3)', 'RB3': 'motor encoder B (MOTOR-IR 4)',
+                   'RB4': 'motor encoder A (MOTOR-IR 3)', 'RB5': 'axis encoder B (AXIS-IR 4)'}
+EXPECT = {   # test point (name) -> what to expect
+    '12V': '12 V after the switch and L1 (D12V)', '5V': '4.9-5.1 V', 'GND': 'ground', 'TxRxD': 'data line: about 5 V at rest',
+    'RX': 'PIC pin 18: same as TxRxD (through 100 kΩ)', 'TX': 'PIC pin 17: 5 V at rest, pulses while replying',
+    'MCLR': 'about 4.7 V (0 V = PIC held in reset)', 'EN': 'RC0: 5 V when the motor is enabled', 'PWM-A': 'RC2: PWM 19.5 kHz (direction A)',
+    'PWM-B': 'RC1: PWM 19.5 kHz (direction B)', 'VMOT': '12 V at the L293 (after J14, F8, L2)',
+    **{f'ENC-{pin}': f'{signal}: 0/5 V square wave while turning' for pin, signal in ENCODER_SIGNALS.items()},
+}
+LED = {'D18': 'IN: 12 V from this board\'s DC jack (before the switch); stays off on a board powered through RJ45',
+       'D10': '5V: regulator output', 'D11': 'COM: blinks when the data line is pulled low (talking to the hand controller)',
+       'D12': 'RC4: signal from the PIC (the firmware toggles it)', 'D21': 'MOT: motor 12 V (after J14, F8)',
+       'D22': 'OUT: 12 V to the hand controller and the other board (after J15)', 'D23': 'PIC: PIC 5 V (after J17, F4)',
+       'D24': 'ENC: 5 V for the encoders and LM2902 (after J16)', 'D25': 'M>: motor turning one way', 'D26': 'M<: motor turning the other way',
+       **{led: f'E{i}: {pin}, {signal}' for i, (led, (pin, signal)) in
+          enumerate(zip(('D27', 'D28', 'D29', 'D30'), ENCODER_SIGNALS.items()), 1)}}
+JUMP = {'J9': 'ALT/AZ, 3-pin header with a removable jumper: pins 1-2 = axis 2 (ALT); pins 2-3 or none = axis 1 (AZ)', 'J13': '5 V from U1 to the rest of the board',
+        'J14': '12 V to the motor', 'J15': '12 V to the hand controller and the other board', 'J16': '5 V for the encoders and LM2902 (74HC14 stays powered)',
+        'J17': 'PIC 5 V (once cut, the PIC does not load the data line)', 'JP1': 'P4 JP1 (RA0): open', 'JP2': 'P4 JP2 (RA1): open',
+        'JP3': 'P4 JP3 (RA2): open'}
+CONN = {'J2': 'DC 12 V (centre +)', 'J3': 'ON/OFF switch', 'J4': 'RJ12 hand controller (HC)', 'J5': 'RJ45 to the other board',
+        'J6': 'ICSP PICkit: 1 MCLR, 2 VDD (board 5 V), 3 GND, 4 PGD, 5 PGC, 6 unused',
+        'J7': 'UART 5 V: 1 GND, 2 TxRxD (to the adapter RX), 3 adapter TX (through D9), 4 DROP',
+        'J10': 'MOTOR: 1 L13/OUT2 (black), 3 L12/OUT1 (red)', 'J11': 'MOTOR-IR: 1 +5 V, 2 GND, 3 A, 4 B', 'J12': 'AXIS-IR: 1 +5 V, 2 GND, 3 A, 4 B'}
+
+
+def main():
+    b = pcbnew.LoadBoard(str(PCB))
+    bb = b.GetBoardEdgesBoundingBox()
+    val = {p['ref']: p['value'] for p in S.PARTS4}
+    net = {p['ref']: next(iter(p['pins'].values()), '') for p in S.PARTS4}
+
+    def row(ref, text):
+        f = b.FindFootprintByReference(ref)
+        pads = list(f.Pads())
+        x = sum(p.GetPosition().x for p in pads) / len(pads); y = sum(p.GetPosition().y for p in pads) / len(pads)
+        return (f'| {ref} | {"bottom" if f.IsFlipped() else "top"} | {pcbnew.ToMM(x - bb.GetLeft()):.1f} | '
+                f'{pcbnew.ToMM(bb.GetBottom() - y):.1f} | {text} |')
+
+    key = lambda r: (r.rstrip('0123456789'), int(''.join(c for c in r if c.isdigit()) or 0))
+    out = ['# MC004-R SMD: bring-up map', '',
+           'Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the bottom left corner, looking at the top',
+           '(the IC side, the jack edge at the bottom). Drawings: `../orders/pcbway/smd_4layer/*_assembly_*.pdf`.',
+           '', '## Test points', '', '| Point | Side | X | Y | Signal: what to expect |', '|---|---|---|---|---|']
+    for r in sorted((r for r in val if r.startswith('TP')), key=key):
+        out.append(row(r, f'**{val[r]}** (net `{net[r]}`): {EXPECT.get(val[r], "")}'))
+    for title, table in (('LEDs', LED), ('Jumpers (J9 removable; the others are solder jumpers: closed at the factory except JP1-JP3, cut = open)', JUMP),
+                         ('Connectors', CONN)):
+        out += ['', f'## {title}', '', '| Part | Side | X | Y | Description |', '|---|---|---|---|---|']
+        out += [row(r, t) for r, t in sorted(table.items(), key=lambda kv: key(kv[0]))]
+    out += ['', '## Bring-up order for a new board', '',
+            '1. No cables: ohmmeter 12 V–GND and 5 V–GND (no short).',
+            '2. 12 V supply limited to about 0.3 A into the DC jack, J3 (switch) closed: LEDs IN, 5V, PIC, ENC, MOT, OUT light up;',
+            '   TP 5V = 4.9-5.1 V; current draw without motor and hand controller about 20-50 mA.',
+            '3. Program the PIC through J6 with the board on 12 V (no `-w`): `pkcmd -p16F886 -f"MC004d.hex" -mpec`.',
+            '4. 5 V USB-UART adapter on J7 (9600 8N1): `:e1` + Enter (AZ board, jumper J9 removed) or `:e2` (ALT) -> reply `=...`;',
+            '   the COM LED blinks while sending in either direction.',
+            '5. Encoders: turning the axis by hand -> E1 and E4 blink (axis); turning the motor -> E2 and E3 blink. Motor: after a move command M> or M< lights.',
+            '6. When something does not work: cut a section jumper (J14 motor, J15 12 V output, J16 encoders, J17 PIC) and check the rest;',
+            '   a drop of solder restores the jumper.', '']
+    PCB.with_name('BRINGUP_MAP.md').write_text('\n'.join(out))
+    print('saved', PCB.with_name('BRINGUP_MAP.md'))
+
+
+if __name__ == '__main__':
+    main()
