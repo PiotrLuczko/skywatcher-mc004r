@@ -1,0 +1,33 @@
+ASSEMBLY NOTES - MC004-R telescope motor controller (SMD, 4 layers, 63.8 x 53.3 mm)
+=====================================================================================
+Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shunt on J9 (item 4).
+
+1. Turnkey assembly, all parts in the BOM sourced by PCBWay. PREFERRED SUPPLIER: LCSC - part numbers and links are
+   in the BOM columns Supplier / Supplier Part Number / Supplier Link (all parts checked there). Equivalent parts
+   from Digi-Key / Mouser with the same Manufacturer Part Number are acceptable.
+   Equivalent parts with the same value, package, voltage and temperature range are acceptable for
+   resistors, capacitors, LEDs and ferrite beads. Please ask before substituting ICs, U1, diodes, fuses, connectors.
+2. Components on BOTH sides (see Layer column in CPL): SMD on both sides + 7 through-hole connectors, ALL on the
+   BOTTOM side: JST J3, J10, J11, J12 (right-angle) and jacks J2, J4, J5.
+3. Jacks J2 (DC, PJ-006A), J4 (RJ12, PJ012-6P6CX), J5 (RJ45, PJ012-8P8CX) are VERTICAL / TOP-ENTRY types: the plug
+   goes in perpendicular to the board. They sit flat on the BOTTOM side, opening facing away from the board.
+   The board must fit an existing enclosure, so jack HEIGHT and footprint are critical:
+   DO NOT SUBSTITUTE these three jacks without customer approval (send datasheet of the proposed part).
+   The suffix X in PJ012-...X = any gold plating option. J7 = SMD header on the Bottom side.
+4. J9 (ALT/AZ) = 3-pin SMD header on the Bottom side (see assembly drawing for pin 1).
+   If standard 2.54 mm jumper shunts (e.g. LCSC C132447) are available: Board 1 shunt on pins 1-2 (label "ALT"),
+   Board 2 shunt on pins 2-3 (label "AZ"). If shunts are not stocked, leave J9 open (customer will fit the shunt).
+   Solder jumpers J13-J17 are copper-bridged on the PCB (nothing to place). JP1-JP3 stay OPEN.
+5. ASSEMBLY DRAWINGS: mc004r_smd4_assembly_top.pdf and mc004r_smd4_assembly_bottom.pdf (bottom is drawn as seen
+   from the bottom side) show every reference designator, pin 1 and cathode marks. The board is small, so MANY
+   DESIGNATORS ARE NOT PRINTED ON THE SILKSCREEN - please use the drawings and the CPL.
+   Polarised parts - check against the drawings: U1, U5, U6, U7, U8, Q1, Q2, all diodes (D1, D4, D9, D15-D17;
+   D5, D6 are bidirectional), all LEDs (D10-D12, D18, D21-D30), C9 (electrolytic).
+   CPL rotation = KiCad footprint orientation (bottom-side parts: angle as seen from the top, through the board).
+6. U5 (PIC16F886-I/SO): fit BLANK (unprogrammed). No programming service needed - customer programs it via J6.
+7. PCB: 4 layers, 1 oz copper on ALL layers (inner layers 1 oz, they carry the 12 V supply), ENIG, tented vias.
+   Thermal vias inside U1 thermal pad (0.3 mm drill) are intentional: standard solder mask tenting on the bottom
+   side is fine (NO resin plugging / VIPPO needed).
+8. No conformal coating. Lead-free solder OK.
+9. DNP (do not populate): C18, C28, C31, R5, R6, R7, R11. These pads stay EMPTY on purpose: the parts are not in the BOM or CPL and are
+   crossed out on the assembly drawings.

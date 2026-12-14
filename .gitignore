@@ -1,0 +1,5 @@
+# Original Sky-Watcher firmware: never commit it
+*.hex
+forum-stargazerslounge-351363/
+node_modules/
+__pycache__/
