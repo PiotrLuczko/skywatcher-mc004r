@@ -5,7 +5,7 @@ board file, and the hand controller sends commands bit by bit on the shared data
 mechanical model.
 
 - `npm test` runs the tests (Node 24). The firmware is not in this repository: the main [README](../README.md) says
-  where the tests expect it.
+  where the tests expect it. Without it the tests that run it are skipped, as on GitHub Actions.
 - `npm run circuit` reads the circuit again. Run it after every change to the board; a test checks that they match.
 
 ## Assumptions (nothing on this list has been measured)

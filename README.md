@@ -18,7 +18,8 @@ errors in that schematic) and the design review. Most documents also have a Poli
 
 The board runs Sky-Watcher's original firmware, which is not mine to publish. Read it from your own
 board with a PICkit programmer (`pkcmd -p16F886 -gpec -f MC004d.hex`). The simulator tests load it from
-`forum-stargazerslounge-351363/attachments/MC004d.hex` in the repository root.
+`forum-stargazerslounge-351363/attachments/MC004d.hex` in the repository root and skip the tests that run it
+when it is missing.
 
 Sky-Watcher, SynScan and Flextube are trademarks of their owner. This is an independent hobby repair project, not
 affiliated with or endorsed by Sky-Watcher. Building and flashing the board is at your own risk.
