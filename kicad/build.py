@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""The whole process from the definition to the order files (4-layer SMD board, mc004r/smd_4layer/).
+"""The whole process from the definition to the order files, for each board in variants.py.
+
+  python3 build.py [smd4|all] [route|check]   the board(s) to build (default: smd4, the 4-layer SMD board)
 
   python3 build.py            everything except routing: schematic, placement, tracks imported from the existing
                               .ses file, GND pours and vias, silkscreen, checks, order package
@@ -14,11 +16,11 @@ bringup_map -> orders -> check_bom.
 import os, subprocess, sys
 from pathlib import Path
 import kicadlibs            # sets KICAD9_FOOTPRINT_DIR / KICAD9_SYMBOL_DIR for kicad-cli too
+from variants import parse_build_args
 
 os.environ.setdefault('PYTHONHASHSEED', '2')     # deterministic set order for placement and the DSN export
 
 HERE = Path(__file__).parent
-PCB = HERE / 'mc004r' / 'smd_4layer' / 'mc004r_smd4.kicad_pcb'
 
 
 def run(*cmd, quiet=('swig/python', 'Debug:')):
@@ -31,10 +33,10 @@ def run(*cmd, quiet=('swig/python', 'Debug:')):
         raise SystemExit(f'FAILED at step: {cmd[1] if len(cmd) > 1 else cmd[0]}')
 
 
-def check():
-    run(sys.executable, 'verify.py')
-    rpt = PCB.with_name('drc.rpt')
-    run('kicad-cli', 'pcb', 'drc', '--severity-all', '--schematic-parity', '-o', rpt, PCB)
+def check(variant):
+    run(sys.executable, 'verify.py', variant.key)
+    rpt = variant.pcb.with_name('drc.rpt')
+    run('kicad-cli', 'pcb', 'drc', '--severity-all', '--schematic-parity', '-o', rpt, variant.pcb)
     kinds = {}
     for line in rpt.read_text().splitlines():
         if line.startswith('['):
@@ -45,24 +47,31 @@ def check():
         raise SystemExit(f'DRC: to fix {other} (report: {rpt})')
 
 
-def main(mode):
-    if mode == 'check':
-        check(); run(sys.executable, 'check_bom.py'); return
-    run(sys.executable, 'gen_sch.py')
-    run(sys.executable, 'board_smd.py')
-    run(sys.executable, 'route.py', 'prep', PCB)
-    if mode == 'route':
-        run(sys.executable, 'route.py', 'auto', PCB, '80')
-    elif not PCB.with_suffix('.ses').exists():
-        raise SystemExit('no .ses file: run "python3 build.py route"')
-    run(sys.executable, 'route.py', 'finish', PCB)
-    run(sys.executable, 'fix_silk.py', PCB, '--min', '0.8')
-    check()
-    run(sys.executable, 'bringup_map.py')
-    run(sys.executable, 'orders.py')
-    run(sys.executable, 'check_bom.py')
+def main(argv):
+    variants, mode = parse_build_args(argv)
+    for variant in variants:
+        build(variant, mode)
     print('DONE')
 
 
+def build(variant, mode):
+    pcb = variant.pcb
+    if mode == 'check':
+        check(variant); run(sys.executable, 'check_bom.py', variant.key); return
+    run(sys.executable, 'gen_sch.py', variant.key)
+    run(sys.executable, variant.board_script)
+    run(sys.executable, 'route.py', 'prep', pcb)
+    if mode == 'route':
+        run(sys.executable, 'route.py', 'auto', pcb, '80')
+    elif not pcb.with_suffix('.ses').exists():
+        raise SystemExit(f'no .ses file: run "python3 build.py {variant.key} route"')
+    run(sys.executable, 'route.py', 'finish', pcb)
+    run(sys.executable, 'fix_silk.py', pcb, '--min', '0.8')
+    check(variant)
+    run(sys.executable, 'bringup_map.py', variant.key)
+    run(sys.executable, 'orders.py', variant.key)
+    run(sys.executable, 'check_bom.py', variant.key)
+
+
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else '')
+    main(sys.argv[1:])

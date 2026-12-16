@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Bring-up map of the board: test points, LEDs, jumpers and connectors with their positions (for testing and fault finding).
 
-python3 bringup_map.py -> mc004r/smd_4layer/BRINGUP_MAP.md. Coordinates in mm from the bottom left corner, looking at the top
+python3 bringup_map.py [smd4] -> <board folder>/BRINGUP_MAP.md. Coordinates in mm from the bottom left corner, looking at the top
 (the IC side); parts on the bottom use the same coordinates (a view "through the board").
 """
+import sys
 from pathlib import Path
 import pcbnew
-import netlist_smd as S
+from variants import selected_variants
 
-PCB = Path(__file__).parent / 'mc004r' / 'smd_4layer' / 'mc004r_smd4.kicad_pcb'
 ENCODER_SIGNALS = {'RB2': 'axis encoder A (AXIS-IR 3)', 'RB3': 'motor encoder B (MOTOR-IR 4)',
                    'RB4': 'motor encoder A (MOTOR-IR 3)', 'RB5': 'axis encoder B (AXIS-IR 4)'}
 EXPECT = {   # test point (name) -> what to expect
@@ -35,11 +35,17 @@ CONN = {'J2': 'DC 12 V (centre +)', 'J3': 'ON/OFF switch', 'J4': 'RJ12 hand cont
         'J10': 'MOTOR: 1 L13/OUT2 (black), 3 L12/OUT1 (red)', 'J11': 'MOTOR-IR: 1 +5 V, 2 GND, 3 A, 4 B', 'J12': 'AXIS-IR: 1 +5 V, 2 GND, 3 A, 4 B'}
 
 
-def main():
-    b = pcbnew.LoadBoard(str(PCB))
+def main(argv):
+    for variant in selected_variants(argv):
+        print('saved', write(variant))
+
+
+def write(variant):
+    b = pcbnew.LoadBoard(str(variant.pcb))
     bb = b.GetBoardEdgesBoundingBox()
-    val = {p['ref']: p['value'] for p in S.PARTS4}
-    net = {p['ref']: next(iter(p['pins'].values()), '') for p in S.PARTS4}
+    parts = variant.parts()
+    val = {p['ref']: p['value'] for p in parts}
+    net = {p['ref']: next(iter(p['pins'].values()), '') for p in parts}
 
     def row(ref, text):
         f = b.FindFootprintByReference(ref)
@@ -49,9 +55,9 @@ def main():
                 f'{pcbnew.ToMM(bb.GetBottom() - y):.1f} | {text} |')
 
     key = lambda r: (r.rstrip('0123456789'), int(''.join(c for c in r if c.isdigit()) or 0))
-    out = ['# MC004-R SMD: bring-up map', '',
+    out = [f'# {variant.title}: bring-up map', '',
            'Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the bottom left corner, looking at the top',
-           '(the IC side, the jack edge at the bottom). Drawings: `../orders/pcbway/smd_4layer/*_assembly_*.pdf`.',
+           f'(the IC side, the jack edge at the bottom). Drawings: `../orders/pcbway/{variant.folder}/*_assembly_*.pdf`.',
            '', '## Test points', '', '| Point | Side | X | Y | Signal: what to expect |', '|---|---|---|---|---|']
     for r in sorted((r for r in val if r.startswith('TP')), key=key):
         out.append(row(r, f'**{val[r]}** (net `{net[r]}`): {EXPECT.get(val[r], "")}'))
@@ -69,9 +75,10 @@ def main():
             '5. Encoders: turning the axis by hand -> E1 and E4 blink (axis); turning the motor -> E2 and E3 blink. Motor: after a move command M> or M< lights.',
             '6. When something does not work: cut a section jumper (J14 motor, J15 12 V output, J16 encoders, J17 PIC) and check the rest;',
             '   a drop of solder restores the jumper.', '']
-    PCB.with_name('BRINGUP_MAP.md').write_text('\n'.join(out))
-    print('saved', PCB.with_name('BRINGUP_MAP.md'))
+    path = variant.pcb.with_name('BRINGUP_MAP.md')
+    path.write_text('\n'.join(out))
+    return path
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

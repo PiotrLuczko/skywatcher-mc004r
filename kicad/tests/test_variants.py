@@ -1,0 +1,36 @@
+import unittest
+from pathlib import Path
+
+import netlist_smd
+from variants import VARIANTS, parse_build_args
+
+KICAD = Path(__file__).resolve().parent.parent
+
+
+class BuildArgumentsTest(unittest.TestCase):
+    def test_no_arguments_build_the_smd_board(self):
+        self.assertEqual(parse_build_args([]), ([VARIANTS['smd4']], ''))
+
+    def test_old_route_call_still_routes_the_smd_board(self):
+        self.assertEqual(parse_build_args(['route']), ([VARIANTS['smd4']], 'route'))
+
+    def test_all_selects_every_board(self):
+        self.assertEqual(parse_build_args(['all', 'check']), (list(VARIANTS.values()), 'check'))
+
+    def test_unknown_word_is_refused(self):
+        with self.assertRaises(SystemExit):
+            parse_build_args(['rout'])
+
+
+class SmdVariantTest(unittest.TestCase):
+    def test_smd_files_stay_where_they_were(self):
+        smd = VARIANTS['smd4']
+        self.assertEqual(smd.pcb, KICAD / 'mc004r' / 'smd_4layer' / 'mc004r_smd4.kicad_pcb')
+        self.assertEqual(smd.order_directory, KICAD / 'mc004r' / 'orders' / 'pcbway' / 'smd_4layer')
+
+    def test_smd_parts_are_the_4_layer_list(self):
+        self.assertIs(VARIANTS['smd4'].parts(), netlist_smd.PARTS4)
+
+
+if __name__ == '__main__':
+    unittest.main()

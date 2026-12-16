@@ -7,7 +7,7 @@ const repositoryRoot = new URL('../../../', import.meta.url);
 
 export const repositoryPath = (relativePath) => fileURLToPath(new URL(relativePath, repositoryRoot));
 
-export const circuitFile = JSON.parse(readFileSync(new URL('../../circuit/mc004r.json', import.meta.url), 'utf8'));
+export const circuitFile = JSON.parse(readFileSync(new URL('../../circuit/smd4.json', import.meta.url), 'utf8'));
 
 /** Sky-Watcher's firmware is not in the repository (see the main README), so only a local copy can be read. */
 const firmwarePath = repositoryPath('forum-stargazerslounge-351363/attachments/MC004d.hex');

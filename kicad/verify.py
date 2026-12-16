@@ -3,10 +3,10 @@
 and the encoder path from the connector to the PIC pin plus the gain of its amplifiers (against the original and the firmware,
 independently of the definition).
 
-Usage: python3 verify.py [<project_dir> <name> [definition_module[:list_attribute]]]
-Default: mc004r/smd_4layer mc004r_smd4 netlist_smd:PARTS4
+Usage: python3 verify.py [smd4]   (a board key from variants.py; default smd4)
 """
-import importlib, os, re, subprocess, sys
+import os, re, subprocess, sys
+from pathlib import Path
 from collections import Counter
 from sexpr import parse, find, first
 from kicadlibs import FPDIR
@@ -122,8 +122,6 @@ def run(d, name, parts):
 
 
 if __name__ == '__main__':
-    d = sys.argv[1] if len(sys.argv) > 1 else 'mc004r/smd_4layer'
-    name = sys.argv[2] if len(sys.argv) > 2 else 'mc004r_smd4'
-    mod, _, attr = (sys.argv[3] if len(sys.argv) > 3 else 'netlist_smd:PARTS4').partition(':')
-    parts = getattr(importlib.import_module(mod), attr or 'PARTS')
-    sys.exit(0 if run(d, name, parts) else 1)
+    from variants import DEFAULT_KEY, variant
+    board = variant(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_KEY)
+    sys.exit(0 if run(board.directory.relative_to(Path(__file__).resolve().parent), board.project, board.parts()) else 1)

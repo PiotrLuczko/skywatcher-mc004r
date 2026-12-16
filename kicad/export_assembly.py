@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""PCBWay order package with full (turnkey) assembly: 4-layer SMD board, parts on both sides.
+"""PCBWay order package with full (turnkey) assembly, for each board in variants.py.
 
-Run by orders.py -> mc004r/orders/pcbway/smd_4layer/:
+Run by orders.py -> mc004r/orders/pcbway/<board folder>/:
 <name>_gerber.zip, <name>_BOM.csv (manufacturer parts + LCSC numbers from part_numbers.py), <name>_CPL.csv,
 <name>_assembly_top.pdf / _bottom.pdf (assembly drawing), ASSEMBLY_NOTES.txt (for the factory, in English),
 ORDER.md (instructions), MC004d.hex, preview/ (renders, do not upload). The customer programs the PIC (PICkit, J6).
@@ -16,8 +16,6 @@ import part_numbers as J
 import orig
 
 HERE = Path(__file__).parent
-ROOT = HERE / 'mc004r'
-OUT = ROOT / 'orders' / 'pcbway'
 HEX = HERE.parent / 'forum-stargazerslounge-351363' / 'attachments' / 'MC004d.hex'
 
 
@@ -159,9 +157,14 @@ Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 """
 
 
-def build_smd4():
-    pcb = ROOT / 'smd_4layer' / 'mc004r_smd4.kicad_pcb'
-    dest = OUT / 'smd_4layer'
+NOTES = {'smd4': NOTES_SMD}
+ORDER_GUIDES = {'smd4': ORDER_GUIDE}
+
+
+def build(variant):
+    pcb = variant.pcb
+    dest = variant.order_directory
+    shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     b = pcbnew.LoadBoard(str(pcb))
     bb = b.GetBoardEdgesBoundingBox()
@@ -180,13 +183,13 @@ def build_smd4():
         x, y = export_fab.centroid(f, bb)
         cpl.append([ref, f'{x:.3f}mm', f'{y:.3f}mm', 'Bottom' if f.IsFlipped() else 'Top',
                     f'{f.GetOrientationDegrees():.1f}'])
-    with open(dest / 'mc004r_smd4_BOM.csv', 'w', newline='') as fh:
+    with open(dest / f'{variant.project}_BOM.csv', 'w', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['Item', 'Qty', 'Designator', 'Manufacturer', 'Mfr Part Number', 'Description', 'Value',
                     'Footprint', 'Type', 'Supplier', 'Supplier Part Number', 'Supplier Link'])
         for i, ((val, mfr, mpn, desc, fp, lc, typ), refs) in enumerate(merge_rows(rows, 4, (1, 2, 3, 4, 5, 6)), 1):
             w.writerow([i, len(refs), ','.join(refs), mfr, mpn, desc, en_vals(val), fp, typ] + supplier(lc))
-    with open(dest / 'mc004r_smd4_CPL.csv', 'w', newline='') as fh:
+    with open(dest / f'{variant.project}_CPL.csv', 'w', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         w.writerows(sorted(cpl))
@@ -197,16 +200,18 @@ def build_smd4():
         shutil.copy(png, dest / 'preview')
     shutil.copy(HEX, dest)
     dnp = ', '.join(sorted(J.DNP, key=refkey))
-    (dest / 'ASSEMBLY_NOTES.txt').write_text(NOTES_SMD.format(size=orig.SIZE_TEXT, tht=n_tht, dnp=dnp))
+    (dest / 'ASSEMBLY_NOTES.txt').write_text(NOTES[variant.key].format(size=orig.SIZE_TEXT, tht=n_tht, dnp=dnp))
     uniq = len(merge_rows(rows, 4, (1, 2, 3, 4, 5, 6)))
-    (dest / 'ORDER.md').write_text(ORDER_GUIDE.format(size=orig.SIZE_TEXT, uniq=uniq, smd=n_smd, tht=n_tht, dnp=dnp))
-    print(f'smd_4layer: {n_smd} SMD + {n_tht} THT parts, {uniq} BOM lines; unpopulated: {dnp}')
+    (dest / 'ORDER.md').write_text(ORDER_GUIDES[variant.key].format(size=orig.SIZE_TEXT, uniq=uniq, smd=n_smd, tht=n_tht, dnp=dnp))
+    print(f'{variant.folder}: {n_smd} SMD + {n_tht} THT parts, {uniq} BOM lines; unpopulated: {dnp}')
 
 
-def main():
-    shutil.rmtree(OUT, ignore_errors=True)
-    build_smd4()
+def main(argv):
+    from variants import selected_variants
+    for variant in selected_variants(argv):
+        build(variant)
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(sys.argv[1:])

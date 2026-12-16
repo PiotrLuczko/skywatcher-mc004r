@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the KiCad schematic (mc004r/smd_4layer/mc004r_smd4.kicad_sch) from netlist_smd.PARTS4: python3 gen_sch.py
+"""Generates the KiCad schematic of a board from its parts list: python3 gen_sch.py [smd4] (see variants.py)
 
 Every pin gets a net label (local label) exactly at its connection point; pins without a net
 get a no-connect marker. Symbols are taken from the KiCad libraries installed on the system
@@ -233,4 +233,8 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
 
 
 if __name__ == '__main__':
-    build()
+    import sys
+    import netlist
+    from variants import DEFAULT_KEY, variant
+    board = variant(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_KEY)
+    build(parts=board.parts(), pwr_flags=netlist.PWR_FLAGS, out=board.directory, project=board.project, title=board.title)

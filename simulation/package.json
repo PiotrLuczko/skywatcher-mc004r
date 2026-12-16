@@ -5,6 +5,6 @@
   "description": "MC004-R board emulation: the real PIC16F886 firmware on the circuit read from the PCB design",
   "scripts": {
     "test": "node --test \"test/**/*.test.js\"",
-    "circuit": "python3 export_circuit.py"
+    "circuit": "python3 export_circuit.py smd4"
   }
 }

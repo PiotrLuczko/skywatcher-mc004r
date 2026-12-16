@@ -2,17 +2,18 @@
 """Writes the parts and connections of the MC004-R board from the KiCad file to JSON, from which the emulator builds the circuit.
 
 It reads the board itself (.kicad_pcb), not the definition in kicad/netlist.py: the emulator is meant to check what goes to the factory.
-Usage: python3 export_circuit.py   (or: npm run circuit)
+Usage: python3 export_circuit.py <board>   (a key from kicad/variants.py, e.g. smd4; or: npm run circuit)
 """
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import pcbnew
 
 HERE = Path(__file__).resolve().parent
-BOARD_PATH = HERE.parent / 'kicad/mc004r/smd_4layer/mc004r_smd4.kicad_pcb'
-CIRCUIT_PATH = HERE / 'circuit/mc004r.json'
+sys.path.insert(0, str(HERE.parent / 'kicad'))
+from variants import variant  # noqa: E402  (the kicad folder is not a package)
 
 
 def part_record(footprint):
@@ -25,16 +26,18 @@ def part_record(footprint):
     }
 
 
-def main():
-    parts = [part_record(footprint) for footprint in pcbnew.LoadBoard(str(BOARD_PATH)).GetFootprints()]
+def main(board_key):
+    board_path = variant(board_key).pcb
+    circuit_path = HERE / 'circuit' / f'{board_key}.json'
+    parts = [part_record(footprint) for footprint in pcbnew.LoadBoard(str(board_path)).GetFootprints()]
     circuit = {
-        'boardFile': str(BOARD_PATH.relative_to(HERE.parent)),
-        'boardSha256': hashlib.sha256(BOARD_PATH.read_bytes()).hexdigest(),
+        'boardFile': str(board_path.relative_to(HERE.parent)),
+        'boardSha256': hashlib.sha256(board_path.read_bytes()).hexdigest(),
         'parts': sorted(parts, key=lambda part: part['ref']),
     }
-    CIRCUIT_PATH.write_text(json.dumps(circuit, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{CIRCUIT_PATH.relative_to(HERE)}: {len(parts)} parts')
+    circuit_path.write_text(json.dumps(circuit, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'{circuit_path.relative_to(HERE)}: {len(parts)} parts')
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1])

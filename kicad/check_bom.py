@@ -1,11 +1,71 @@
 #!/usr/bin/env python3
-"""Checks the parts list in mc004r/orders/pcbway/smd_4layer: every board part exactly once, BOM = CPL,
-references -> values in the design, values encoded in the R/C part numbers."""
+"""Checks the parts list of each board's PCBWay package: every board part exactly once, BOM = CPL,
+references -> values in the design, values encoded in the R/C part numbers.
+
+python3 check_bom.py [smd4|all]   (default: every board in variants.py)
+"""
 import csv, re, sys
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
-import netlist_smd as S
+from dataclasses import dataclass, field
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
 import part_numbers as J
-Z = str(__import__('pathlib').Path(__file__).parent / 'mc004r' / 'orders' / 'pcbway' / 'smd_4layer')
+from variants import selected_variants
+
+
+@dataclass
+class BomReport:
+    rows: int = 0
+    parts: int = 0
+    design: int = 0
+    placements: int = 0
+    checked_values: int = 0
+    errors: list = field(default_factory=list)
+
+
+def main(argv):
+    has_errors = False
+    for variant in selected_variants(argv):
+        r = report(variant)
+        print(f'{variant.key} BOM: {r.rows} rows, {r.parts} parts (design: {r.design}), CPL: {r.placements}; '
+              f'values checked against the part number in {r.checked_values} rows; errors: {len(r.errors)}')
+        for error in r.errors:
+            print('   ', error)
+        has_errors |= bool(r.errors)
+    sys.exit(1 if has_errors else 0)
+
+
+def report(variant):
+    parts = variant.parts()
+    vals = {p['ref']: p['value'] for p in parts}
+    expected = {p['ref'] for p in parts if not any(k in p['fp'] for k in J.NO_PART) and p['ref'] not in J.DNP}
+    result = BomReport(design=len(expected))
+    seen = []
+    rows = list(csv.DictReader(open(variant.order_directory / f'{variant.project}_BOM.csv')))
+    result.rows = len(rows)
+    for r in rows:
+        refs = r['Designator'].split(',')
+        seen += refs
+        if int(r['Qty']) != len(refs): result.errors.append(f'{r["Designator"]}: Qty {r["Qty"]} != {len(refs)}')
+        listed = [x.strip() for x in r['Value'].split(' / ')]
+        for ref in refs:                                # 1) reference -> value in the design (English description)
+            pv = J.en(vals.get(ref, '?'))
+            if pv not in listed:
+                result.errors.append(f'{ref}: in the BOM "{r["Value"]}", in the design "{vals.get(ref)}" -> "{pv}"')
+        val = vals[refs[0]]
+        kind, mv = mpn_value(r['Mfr Part Number'])      # 2) part number -> value
+        if kind == 'R':
+            result.checked_values += 1
+            if abs(mv - ohms(val)) > 0.01: result.errors.append(f'{r["Designator"]}: {val} != MPN {mv} ohm')
+        elif kind == 'C':
+            result.checked_values += 1
+            if abs(mv - farads(val)) / farads(val) > 0.01: result.errors.append(f'{r["Designator"]}: {val} != MPN {mv:.3g} F')
+    cpl = [r['Designator'] for r in csv.DictReader(open(variant.order_directory / f'{variant.project}_CPL.csv'))]
+    result.parts, result.placements = len(seen), len(cpl)
+    dup = sorted({x for x in seen if seen.count(x) > 1})
+    if dup: result.errors.append(f'duplicated in the BOM: {dup}')
+    if set(seen) != expected: result.errors.append(f'BOM != design: missing {sorted(expected - set(seen))}, extra {sorted(set(seen) - expected)}')
+    if sorted(cpl) != sorted(seen): result.errors.append(f'BOM != CPL: {sorted(set(seen) ^ set(cpl))}')
+    return result
 
 
 def ohms(v):           # '4k7' -> 4700, '220R' -> 220, '10k' -> 10000
@@ -13,12 +73,17 @@ def ohms(v):           # '4k7' -> 4700, '220R' -> 220, '10k' -> 10000
     if not m: return None
     a, u, b = m.groups(); mult = {'R': 1, '': 1, 'k': 1e3, 'M': 1e6}[u]
     return float(f'{a}.{b or 0}') * mult
+
+
 def farads(v):         # '100n' '22p' '10u/50V' '100n/50V' '1n' '10u/50V X7R'
     m = re.match(r'(\d+)([pnu])', v)
     return float(m.group(1)) * {'p': 1e-12, 'n': 1e-9, 'u': 1e-6}[m.group(2)] if m else None
+
+
 def code_val(code, digits):   # EIA: '1002' -> 100*10^2 ; '104' -> 10*10^4
     sig, exp = code[:digits], int(code[digits])
     return int(sig) * 10 ** exp
+
 
 def mpn_value(mpn):
     m = re.search(r'0805W8F(\d{4})', mpn)
@@ -29,33 +94,6 @@ def mpn_value(mpn):
         return 'C', code_val(c, 2) * 1e-12
     return None, None
 
-vals = {p['ref']: p['value'] for p in S.PARTS4}
-expected = {p['ref'] for p in S.PARTS4 if not any(k in p['fp'] for k in J.NO_PART) and p['ref'] not in J.DNP}
-bad = []; nchk = 0; seen = []
-rows = list(csv.DictReader(open(f'{Z}/mc004r_smd4_BOM.csv')))
-for r in rows:
-    refs = r['Designator'].split(',')
-    seen += refs
-    if int(r['Qty']) != len(refs): bad.append(f'{r["Designator"]}: Qty {r["Qty"]} != {len(refs)}')
-    listed = [x.strip() for x in r['Value'].split(' / ')]
-    for ref in refs:                                # 1) reference -> value in the design (English description)
-        pv = J.en(vals.get(ref, '?'))
-        if pv not in listed:
-            bad.append(f'{ref}: in the BOM "{r["Value"]}", in the design "{vals.get(ref)}" -> "{pv}"')
-    val = vals[refs[0]]
-    kind, mv = mpn_value(r['Mfr Part Number'])      # 2) part number -> value
-    if kind == 'R':
-        nchk += 1
-        if abs(mv - ohms(val)) > 0.01: bad.append(f'{r["Designator"]}: {val} != MPN {mv} ohm')
-    elif kind == 'C':
-        nchk += 1
-        if abs(mv - farads(val)) / farads(val) > 0.01: bad.append(f'{r["Designator"]}: {val} != MPN {mv:.3g} F')
-cpl = [r['Designator'] for r in csv.DictReader(open(f'{Z}/mc004r_smd4_CPL.csv'))]
-dup = sorted({x for x in seen if seen.count(x) > 1})
-if dup: bad.append(f'duplicated in the BOM: {dup}')
-if set(seen) != expected: bad.append(f'BOM != design: missing {sorted(expected - set(seen))}, extra {sorted(set(seen) - expected)}')
-if sorted(cpl) != sorted(seen): bad.append(f'BOM != CPL: {sorted(set(seen) ^ set(cpl))}')
-print(f'BOM: {len(rows)} rows, {len(seen)} parts (design: {len(expected)}), CPL: {len(cpl)}; '
-      f'values checked against the part number in {nchk} rows; errors: {len(bad)}')
-for b in bad: print('   ', b)
-sys.exit(1 if bad else 0)
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

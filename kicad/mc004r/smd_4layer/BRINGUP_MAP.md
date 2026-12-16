@@ -1,4 +1,4 @@
-# MC004-R SMD: bring-up map
+# MC004-R SMD 4-layer: bring-up map
 
 Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the bottom left corner, looking at the top
 (the IC side, the jack edge at the bottom). Drawings: `../orders/pcbway/smd_4layer/*_assembly_*.pdf`.
