@@ -23,6 +23,17 @@ mechanical model.
 - Through-hole ferrite beads (ZE ZER6H): 0.03 Ω each; their datasheet gives no DC resistance.
 - The 5 A blade fuse (ATO) of the through-hole board: 0.01 Ω, like the 5 A SMD fuse.
 
+## Results from 2026-12-16: the fallbacks, on both boards
+
+The tests in `test/telescope.test.js` with the original firmware; the SMD and the THT board give the same results.
+
+| Trial | Result |
+|---|---|
+| JP5 switched to D3 (bridge 1-2 cut, 2-3 soldered) | both axes answer the hand controller |
+| JP6 soldered (RX straight from the line) | both axes answer the hand controller |
+| JP4: axis encoder lines RB2 and RB5 swapped | the reported position counts backwards |
+| JP4: motor encoder lines RB3 and RB4 swapped | the reported position does not change: the firmware counts it from the axis encoder |
+
 ## Results from 2026-12-13
 
 Gain ×1 is the design before the 2026-12-13 fix, ×11 is the original and the design after the fix. Unless stated

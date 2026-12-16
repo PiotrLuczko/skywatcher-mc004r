@@ -4,7 +4,7 @@
 Viewed from the component side; bottom edge = the edge with the jacks, as on the original. The mounting holes, the
 vertical RJ/DC jacks (on the bottom) and the vertical JST-PH cable connectors (on the top) sit where they are on the
 original (orig.py), so the board can be screwed into the original's holes if the cover has room for it.
-(Formerly board_single.py, the "jedna_plytka" variant, archived on 2026-11-26 and rebuilt on 2026-12-16.)
+(Formerly board_single.py: retired on 2026-11-26, rebuilt on 2026-12-16; the old files are in the git history.)
 """
 import netlist_tht
 import orig

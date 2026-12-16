@@ -1,7 +1,7 @@
 """MC004-R: the full list of parts and connections (single source of truth for the schematic and the PCB).
 
 This file holds the CONNECTIONS and part descriptions; the footprints here are through-hole: the THT board
-(netlist_tht.py -> PARTS_THT, mc004r/tht_2layer/, the former single-board "jedna_plytka" variant). The SMD board is made
+(netlist_tht.py -> PARTS_THT, mc004r/tht_2layer/). The SMD board is made
 from this list by netlist_smd.py (footprints and values swapped for SMD -> PARTS4).
 
 PIC16F886 connections read from the ozarchie schematic (Schematic_MC004V1_2025-09-29.pdf) and checked against

@@ -1,15 +1,28 @@
-# MC004-R: KiCad 9 design (SMD board, 4 layers)
+# MC004-R: KiCad 9 design (two boards: SMD 4 layers, THT 2 layers)
 
 Polska wersja: [README.pl.md](README.pl.md)
 
 An axis board for the Sky-Watcher Flextube 300P SynScan: a replacement for the MC004 Rev F with protection and
-bring-up aids. It has the same circuit logic and firmware (`MC004d.hex`) as the original and the original's size,
-63.8 × 53.3 mm. The two identical boards (ALT and AZ axis) differ only in the position of jumper J9.
+bring-up aids. It has the same circuit logic and firmware (`MC004d.hex`) as the original. One definition
+(`netlist.py`) gives two boards; build either or both:
 
-Status (2026-12-13, revision C: encoders fixed): 188 parts, ERC 0, netlist 436/436, encoder path matches the original,
-DRC 0 violations / 0 unconnected (10 "net_conflict" remain: pins deliberately left unconnected). The RJ12/RJ45/DC
-jacks are **vertical** as on the original (chosen from photos, not by measurement: test-fit before ordering, see
-"Open issues").
+- **SMD, 4 layers** (`mc004r/smd_4layer/`): the original's size, 63.8 × 53.3 mm, a drop-in replacement.
+- **THT, 2 layers** (`mc004r/tht_2layer/`): through-hole parts, 150 × 166 mm in labelled sections, the chips in
+  sockets: easy to repair with a soldering iron, but it needs its own enclosure.
+
+The two identical boards of a telescope (ALT and AZ axis) differ only in the position of jumper J9.
+
+Status (2026-12-16, revision D: fallback jumpers on both boards):
+
+| Board | Parts | ERC | Netlist | DRC |
+|---|---|---|---|---|
+| SMD | 194 | 0 | 455/455 | 0 violations, 0 unconnected |
+| THT | 192 | 0 | 451/451 | 0 violations, 0 unconnected |
+
+On both the encoder path and its gain match the original, the fallbacks are in their factory state, and the original
+firmware runs on the emulated boards (`../simulation`). DRC lists 9 "net_conflict" on each: pins deliberately left
+unconnected. The RJ12/RJ45/DC jacks are **vertical** as on the original (chosen from photos, not by measurement:
+test-fit before ordering, see "Open issues").
 
 ## Requirements
 
@@ -22,20 +35,25 @@ jacks are **vertical** as on the original (chosen from photos, not by measuremen
 ## Building
 
 The design is generated from Python: `netlist.py` holds the parts and connections, `netlist_smd.py` turns them into
-the SMD board, `part_numbers.py` maps values to order numbers and `orig.py` holds the measured dimensions of the
-original. Do not edit the `.kicad_sch` or `.kicad_pcb` files by hand: the next build overwrites them.
+the SMD board and `netlist_tht.py` into the THT board, `variants.py` says where each board's files go,
+`part_numbers.py` maps values to order numbers (`LCSC` for SMD, `LCSC_THT` for THT) and `orig.py` holds the measured
+dimensions of the original. The placement is in `board_smd.py` and `board_tht.py`. Do not edit the `.kicad_sch` or
+`.kicad_pcb` files by hand: the next build overwrites them.
 
 ```
-python3 build.py          # schematic, placement, import of the existing tracks (.ses), finishing, checks, order
-python3 build.py route    # the same with fresh routing (after any change of connections/footprints/placement; 5-10 min)
-python3 build.py check    # checks only
+python3 build.py [smd4|tht|all]          # schematic, placement, import of the existing tracks (.ses), finishing, checks, order
+python3 build.py [smd4|tht|all] route    # the same with fresh routing (after any change of connections/footprints/placement; 5-10 min a board)
+python3 build.py [smd4|tht|all] check    # checks only
+python3 -B -m unittest discover -s tests # the definition of both boards
 ```
+
+Without a board key the build takes the SMD board.
 
 Routing is not repeatable track for track (Freerouting); sometimes it ends with 1-2 unconnected, then run it again
 (`route.py auto` does that itself, up to 4 attempts). With 12 V tracks wider than 0.8 mm the autorouter usually does
 not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
 
-## Board
+## SMD board
 
 - 4 layers, GND pour on all of them, parts on both sides; **no split into sections**: a part sits as close as possible
   to the pins it connects to, on the top first. ICs, LEDs, test points, jumpers and ICSP on the top where possible;
@@ -58,6 +76,22 @@ not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
 - Labels: only some references fit on the silkscreen (about 80 are hidden). All of them are on the assembly drawings
   (`*_assembly_top/bottom.pdf`) and in `BRINGUP_MAP.md`.
 
+## THT board
+
+- 2 layers, GND pour on both, 150 × 166 mm. The parts sit on the top in labelled sections: DIAGNOSTICS (the row of
+  LEDs with their names), MICROCONTROLLER, POWER, MOTOR, COMMS, ENCODERS. The jacks J2, J4, J5 are the same vertical
+  ones as on the SMD board, on the bottom; the JST-PH connectors stand on the top.
+- Only through-hole parts: DIP chips in sockets (PCBWay inserts them, the PIC blank), axial resistors, standing
+  3 A ferrite beads, Bourns MF-R polymer fuses (footprints sized to the bodies), a 5 A ATO blade fuse F10 in a holder,
+  the L7805 lying flat, C1 a radial X7R ceramic.
+- The power jumpers J13–J17 are copper-bridged pads with 2.54 mm holes: cut the bridge to disconnect, the holes take
+  a wire or a header with a shunt. P4 (JP1–JP3 on the SMD board) is J8, a 2×3 header without shunts.
+- Tracks: signals 0.3–0.4 mm, 5 V 0.6 mm, 12 V / motor 1.0 mm. The pads of one part may be 0.2 mm apart (the solder
+  jumpers' own gap): a custom DRC rule in `mc004r_tht.kicad_dru`.
+- The silkscreen has every reference except TP13, and the jumper labels except "JMP 12V OUT" at J15 (no room); all of
+  them are on the assembly drawings and in `BRINGUP_MAP.md`. The 1:1 print
+  (`mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf`) is on A3.
+
 ## Changes from the original
 
 - **Transmitting:** PIC TX → Q2 → 74HC14 gate → Q1 (2N7002) pulls the line down through R77 100 Ω (instead of diode
@@ -70,10 +104,11 @@ not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
   have to give about 2.8 mA instead of 0.25 mA. Fixed 2026-12-13; `verify.py` checks the gain of all four channels.
 - **Empty pads (DNP)** as on the original: C18 (L293 outputs), C28 and C31 (TxRxD and DROP lines) and R5, R6, R7, R11
   (amplifier bypasses, needed only without U7); the list is in `part_numbers.py`.
-- **LM324 → LM2902** (−40…125 °C), L78M05ABDT regulator (−40 °C), C1 ceramic 10 µF/50 V.
-- **ALT/AZ:** J9 instead of R4: a 3-pin header (on the bottom) with a removable jumper; pins 1-2 = RA3 low = axis 2 =
+- **LM324 → LM2902** (−40…125 °C), regulator L78M05ABDT on SMD and L7805ABV on THT (both −40 °C), C1 ceramic
+  10 µF/50 V X7R.
+- **ALT/AZ:** J9 instead of R4: a 3-pin header (on the bottom of the SMD board) with a removable jumper; pins 1-2 = RA3 low = axis 2 =
   ALT, pins 2-3 (pin 3 unused, parking) or no jumper = axis 1 = AZ (firmware 0x022 and 0x082F).
-- **P4 (JP1–JP3):** solder jumpers, open from the factory, labelled as on the original: JP1 = RA0, JP2 = RA1,
+- **P4 (JP1–JP3):** solder jumpers on SMD, a 2×3 header J8 on THT; open from the factory, labelled as on the original: JP1 = RA0, JP2 = RA1,
   JP3 = RA2. The firmware (0x1185) uses them to select the mount model: gear ratios, ticks per revolution and motor
   direction (open 0x98, JP1 0x99, JP2 0x9A, JP3 0x9B). On both original boards of this telescope the jumpers are open.
   If an axis turns the wrong way or goto misses, try JP2 on both boards (that was the case on another Flextube 300P
@@ -81,55 +116,75 @@ not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
 - **ICSP J6** in PICkit order (1 MCLR … 6 free); the original ICD2 has the reverse numbering. **UART J7**, 16 test
   points, 14 LEDs, power jumpers.
 - The unused inputs RB0, RB1 and the PGC/PGD lines are pulled to ground through 100 kΩ (on the original they float).
+- **Fallbacks** JP4, JP5 + D3, JP6, R89 + TP17: see "Fallbacks" below.
 
 ### Protection
 
+Values of the SMD board; where the THT board differs, its value is in brackets.
+
 | Hazard | Protection |
 |---|---|
-| Short circuit, power from a car socket | F10 5 A fuse + F1 PTC 2 A (the PTC acts first; the current of the whole telescope flows through it) |
-| Reverse supply polarity | D1 SS34 at the input; the "IN" LED stays off |
-| Overvoltage on 12 V | D4 TVS 18 V on the D12V rail (after switch J3, so it also protects the AZ board powered through RJ45 and trips F3 on reverse polarity at RJ45). A 19 V supply does **not** trigger the protection; at 24 V the diode sacrifices itself (short) and trips F1/F10 or F3 |
-| Shorted regulator (12 V on 5 V) | D16 TVS 6 V: partial protection (until F1 trips the voltage can reach 8–10 V), the diode then needs replacing |
+| Short circuit, power from a car socket | F10 5 A fuse (THT: ATO blade fuse) + F1 PTC 2 A (THT: 1.85 A) (the PTC acts first; the current of the whole telescope flows through it) |
+| Reverse supply polarity | D1 SS34 (THT: 1N5822) at the input; the "IN" LED stays off |
+| Overvoltage on 12 V | D4 TVS 18 V (SMBJ18A; THT: P6KE18A) on the D12V rail (after switch J3, so it also protects the AZ board powered through RJ45 and trips F3 on reverse polarity at RJ45). A 19 V supply does **not** trigger the protection; at 24 V the diode sacrifices itself (short) and trips F1/F10 or F3 |
+| Shorted regulator (12 V on 5 V) | D16 TVS 6 V (THT: 6.8 V): partial protection (until F1 trips the voltage can reach 8–10 V), the diode then needs replacing |
 | 5 V higher than the regulator input | D17 |
-| 12–15 V on the data or DROP line (badly plugged cable) | D5/D6 TVS 18 V (do not conduct at battery voltage), R50/R51 100 kΩ to the PIC, Q1 60 V + R77, F2/F3 on the 12 V outputs |
+| 12–15 V on the data or DROP line (badly plugged cable) | D5/D6 TVS 18 V (THT: 22 V) (do not conduct at battery voltage), R50/R51 100 kΩ to the PIC, Q1 60 V + R77, F2/F3 on the 12 V outputs |
 | Wrong or missing firmware, PIC in reset | 10 kΩ pull-downs on EN, IN1, IN2 (motor stopped); R52 keeps transmitting at rest |
 | Wrong firmware turns inputs into outputs | series resistors: 1 kΩ RA0–RA3, 47 kΩ RB2–RB5, 100 kΩ RX/RA4, 220 Ω RC0–RC2 and TX |
 | Shorted motor wires / stalled motor | F8 PTC 0.75 A + the L293 thermal protection |
 | Short in a sensor cable, plug in the wrong connector | F9 PTC on the sensor supply |
-| Short or failure of an IC | a PTC on each IC's supply: F4 PIC, F5 LM2902, F6 74HC14 (0.2 A), F7 L293 (0.5 A) |
+| Short or failure of an IC | a PTC on each IC's supply: F4 PIC, F5 LM2902, F6 74HC14 (0.2 A; THT: 0.1 A), F7 L293 (0.5 A; THT: 0.2 A) |
 | Programming with a PICkit | D15 stops 12 V from MCLR getting back; program only with 12 V applied (J6 pin 2 = the main 5 V, no `-w`) |
 | Two boards set to the same axis | open-drain style transmitting: the conflict damages nothing |
 
 ### Power jumpers (solder jumpers, closed from the factory; cut = disconnect, a drop of solder = connect)
 
+On the THT board the pads have 2.54 mm holes, for a wire or a header with a shunt.
+
 J13 5 V from U1 → the rest; J14 12 V → motor; J15 12 V → hand controller and the other board; J16 5 V → sensors and
 LM2902 (the 74HC14 stays powered, because transmitting goes through it); J17 5 V → PIC. With J17 cut (or F4 tripped)
-the PIC is really unpowered and **does not load the data line**: the PIC pull-ups are on its supply, the inputs have
-47–100 kΩ, R76 discharges the supply, Q2 cuts off the TX pin.
+the PIC is really unpowered and **does not load the data line** (with JP5 as from the factory): the PIC pull-ups are on
+its supply, the inputs have 47–100 kΩ, R76 discharges the supply, Q2 cuts off the TX pin.
+
+### Fallbacks
+
+Places where a guess in the design can be corrected on the board, without ordering a new one. Each is set at the
+factory to what the design takes as right (`fallbacks.py`; `verify.py` checks the factory state, `fix_silk.py` that
+the labels are on the silkscreen). Both boards have them; where they are: `BRINGUP_MAP.md` of the board.
+
+| Fallback | The doubt | Factory state | If it turns out wrong |
+|---|---|---|---|
+| JP4 (ENC SEL), 4 pairs | the encoder lines to RB2–RB5 are read from photos and the firmware; a few segments hide under the chips | 4 copper bridges: each 74HC14 output to the PIC pin marked next to it (RB2..RB5) | cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. In the emulator the firmware counts the position from the axis encoder (RB2, RB5): swapped RB2/RB5 count backwards, swapped RB3/RB4 change nothing |
+| JP5 (TX SEL) + D3 | transmitting through Q1 is new and untested on hardware | middle pad (data line) bridged to the Q1 side; D3 fitted but unused | cut that bridge and solder the middle pad to the other outer pad: transmitting through D3, as on the original. Then an unpowered PIC (J17 cut, F4 tripped) loads the data line through D3 again, as on the original |
+| JP6 (RX BYP) | receiving through R50 100 kΩ is new | open: RX through R50 | solder it: RX straight from the line, as on the original |
+| R89 + TP17 (RA5) | the firmware drives RA5, the forum schematic leaves it unconnected | RA5 through R89 1 kΩ to the pad TP17 only | if RA5 turns out to be connected on the original, wire TP17 there |
 
 ### LEDs
 
 IN (12 V from this board's DC jack, before the switch; off on a board powered through RJ45), 5V, COM, RC4, MOT, OUT,
 PIC, ENC (off = cut jumper or tripped fuse), M> / M< (motor direction), E1–E4 (encoders). Position and description:
-`mc004r/smd_4layer/BRINGUP_MAP.md`.
+`mc004r/<board folder>/BRINGUP_MAP.md`.
 
 ### Working in frost
 
 Parts rated to −40 °C except: the SMD crystal (−20 °C), the JST-PH connectors (−25 °C), **U6 HGSEMI L293DDM
-(−20…85 °C; the original ST L293DD is 0…70 °C)**. A conformal coating after assembly is worth it (dew and frost).
+(−20…85 °C; the original ST L293DD is 0…70 °C)**. On the THT board: **U6 ST L293D (0…70 °C, in a socket: easy to
+swap)** and the ferrite beads (−25…85 °C). A conformal coating after assembly is worth it (dew and frost).
 
 ## Order (PCBWay, full assembly)
 
-`mc004r/orders/pcbway/smd_4layer/`: Gerbers, BOM (manufacturer parts + LCSC as the preferred supplier), CPL
+`mc004r/orders/pcbway/smd_4layer/` (SMD) and `mc004r/orders/pcbway/tht_2layer/` (THT), each with: Gerbers, BOM (manufacturer parts + LCSC as the preferred supplier), CPL
 (through-hole parts: centre of the pads), PDF assembly drawings (top and bottom, all references and polarity),
 `ASSEMBLY_NOTES.txt`, `ORDER.md`, `MC004d.hex`, `preview/`. Origin: the bottom left corner of the board. What to upload
 where: `mc004r/orders/UPLOAD_GUIDE.md`.
 PCBWay fits **everything**, including the jacks J2, J4, J5 and the UART header J7 (these four lines have no LCSC
 number and are bought by manufacturer part number; do not accept substitute jacks without checking the height and the
 pin spacing). `ORDER.md` has a "Before you order" checklist.
-J6/J7: Amphenol 95293-401A06LF / -401A04LF SMD headers (footprint `…SMD_Pin1Right`, matching the manufacturer
-drawing). The JLCPCB packages and the through-hole variant were retired on 2026-11-26 (archive
-`mc004r/single_board_archive_2026-11-26.zip`, do not use).
+J6/J7 on SMD: Amphenol 95293-401A06LF / -401A04LF SMD headers (footprint `…SMD_Pin1Right`, matching the
+manufacturer drawing). THT: PCBWay solders the IC sockets and inserts the chips; the parts whose numbers could not be
+confirmed (`NOT_CHECKED_THT` in `part_numbers.py`) are listed in its `ORDER.md`. The JLCPCB packages were retired on
+2026-11-26.
 
 ## Open issues
 
@@ -141,11 +196,13 @@ drawing). The JLCPCB packages and the through-hole variant were retired on 2026-
    spacing. RJ jacks measured: 17.0 mm on the original, 16.4 mm on the PJ012.
 2. Values of C25, C26, C29, C30 (encoder filters, 1 nF assumed), C3, C12 (on the original the pads C18, C19, C20 at
    the MOTOR connector and C28 and C31 at the hand controller lines are left empty from the factory).
-3. Current draw with both axes moving: F1 (2 A), F3 (1.5 A) and F8 (0.75 A) depend on it; chosen without a
-   measurement.
+3. Current draw with both axes moving: F1 (2 A; THT 1.85 A), F3 (1.5 A; THT 1.6 A) and F8 (0.75 A) depend on it;
+   chosen without a measurement.
 4. The new parts of the circuit (transmitting through Q2 + 74HC14 + Q1, receiving through 100 kΩ) have not been tested
-   on a physical board yet.
+   on a physical board yet; JP5 and JP6 switch them back to the original paths.
 5. **Confirm the encoder path on the original with a meter** (list of pairs: `ORDER.md`, "Before you order"): it is
-   read from photos and the firmware, but a few segments are hidden under the chips.
+   read from photos and the firmware, but a few segments are hidden under the chips; JP4 lets the lines be rewired.
+6. THT board: the part numbers in `NOT_CHECKED_THT` (22 pF, MF-R020, MF-R185, the ATO fuse, the ferrite beads, the
+   pin headers) were not confirmed on LCSC; check them in PCBWay's quote.
 
 Review and fix history: `../analysis/REVIEW_2026-11-26.md`.
