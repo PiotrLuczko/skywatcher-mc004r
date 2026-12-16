@@ -12,15 +12,16 @@ COLUMN_PITCH = 2.54            # goldpin grid, also on the SMD version: room for
 BRIDGE_WIDTH = 0.3             # narrow enough to cut with a knife
 BRIDGE_OVERLAP = 0.15          # how far the strip reaches into each pad
 SILK_LINE, COURTYARD_LINE, COURTYARD_MARGIN = 0.12, 0.05, 0.25
+LABEL_HEIGHT = 0.8             # the board's min_text_height
 # pad shape per kind: pair pitch (between the two pads of a pair), pad size, drill (None = SMD)
 KINDS = {
     'THT': dict(pair_pitch=2.54, pad_width=1.7, pad_height=1.7, drill=1.0),
     'SMD': dict(pair_pitch=1.6, pad_width=1.2, pad_height=1.0, drill=None),
 }
 FOOTPRINTS = [
-    # (name, pairs, kind, labels under the even pads)
+    # (name, pairs, kind, labels under the even pads: the PIC pin each pair feeds, for rewiring)
     ('SolderJumper_2x04_P2.54mm_Bridged_THT', 4, 'THT', ('RB2', 'RB3', 'RB4', 'RB5')),
-    ('SolderJumper_2x04_P2.54mm_Bridged_SMD', 4, 'SMD', ()),
+    ('SolderJumper_2x04_P2.54mm_Bridged_SMD', 4, 'SMD', ('RB2', 'RB3', 'RB4', 'RB5')),
 ]
 
 
@@ -63,7 +64,7 @@ def footprint_text(name, pairs, kind, labels=()):
     lines.append(outline('F.CrtYd', -half_width - COURTYARD_MARGIN, -half_height - COURTYARD_MARGIN,
                          half_width + COURTYARD_MARGIN, bottom + COURTYARD_MARGIN, COURTYARD_LINE))
     lines.append(user_text('${REFERENCE}', 0, 0, 'F.Fab', 0.6))
-    lines += [user_text(label, x, label_y, 'F.SilkS', 0.7) for x, label in zip(columns, labels)]
+    lines += [user_text(label, x, label_y, 'F.SilkS', LABEL_HEIGHT) for x, label in zip(columns, labels)]
     for pair, x in enumerate(columns):
         lines.append(pad(str(2 * pair + 1), x, odd_y, shape))
         lines.append(pad(str(2 * pair + 2), x, even_y, shape))

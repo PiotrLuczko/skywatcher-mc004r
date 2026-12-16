@@ -41,3 +41,12 @@ def factory_state_errors(parts, unfitted=part_numbers.DNP):
             errors.append(f'{ref}: pins {found["pins"]}, at the factory {pins}')
     errors += [f'{ref}: marked DNP, must be fitted' for ref in MUST_BE_FITTED if ref in unfitted]
     return errors
+
+
+# silkscreen labels next to the fallbacks; fix_silk never hides them (the bring-up map gives each label with its position)
+LABELS = {'JP4': 'ENC SEL', 'JP5': 'TX SEL', 'JP6': 'RX BYP', 'TP17': 'RA5'}
+
+
+def hidden_labels(silk_texts):
+    """The fallback labels missing from the silkscreen, given the texts on it."""
+    return [f'{ref} label "{label}"' for ref, label in LABELS.items() if label not in silk_texts]

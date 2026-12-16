@@ -1,14 +1,14 @@
 (export (version "E")
   (design
     (source "kicad/mc004r/smd_4layer/mc004r_smd4.kicad_sch")
-    (date "2026-12-16T01:16:47+0100")
+    (date "2026-12-16T01:50:22+0100")
     (tool "Eeschema 9.0.9-9.0.9~ubuntu24.04.1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
         (title "MC004-R SMD 4-layer")
         (company "Sky-Watcher Dobsonian – repair")
-        (rev "C")
-        (date "2026-12-13")
+        (rev "D")
+        (date "2026-12-16")
         (source "mc004r_smd4.kicad_sch")
         (comment (number "1") (value ""))
         (comment (number "2") (value ""))

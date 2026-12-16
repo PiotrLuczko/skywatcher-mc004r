@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/smd_4layer/mc004r_smd4.kicad_pcb",
- "boardSha256": "7d0185091f0d8ca355bd7e9fd06eb4baa1e9f41367c4e7aebd872cf3790e40e6",
+ "boardSha256": "dede31f793849d07f9f9b678c052abdd7d4c2e14e70b17aa954a04dbe6fe1f4a",
  "parts": [
   {
    "ref": "C1",
@@ -372,6 +372,15 @@
    }
   },
   {
+   "ref": "D3",
+   "value": "1N4148W",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_SRC",
+    "2": "TX_D3"
+   }
+  },
+  {
    "ref": "D30",
    "value": "yellow 0805",
    "isFitted": true,
@@ -738,6 +747,64 @@
    "pins": {
     "1": "RA2_JP3",
     "2": "GND"
+   }
+  },
+  {
+   "ref": "JP4",
+   "value": "ENC SEL",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB2",
+    "2": "ENC_SEL_RB2",
+    "3": "ENC_RB3",
+    "4": "ENC_SEL_RB3",
+    "5": "ENC_RB4",
+    "6": "ENC_SEL_RB4",
+    "7": "ENC_RB5",
+    "8": "ENC_SEL_RB5"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6"
+    ],
+    [
+     "7",
+     "8"
+    ]
+   ]
+  },
+  {
+   "ref": "JP5",
+   "value": "TX SEL",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_Q1",
+    "2": "TXRX_BUS",
+    "3": "TX_D3"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "JP6",
+   "value": "RX BYPASS",
+   "isFitted": true,
+   "pins": {
+    "1": "TXRX_BUS",
+    "2": "RX_PIC"
    }
   },
   {
@@ -1278,7 +1345,7 @@
    "value": "47k",
    "isFitted": true,
    "pins": {
-    "1": "ENC_RB2",
+    "1": "ENC_SEL_RB2",
     "2": "RB2_PIN"
    }
   },
@@ -1287,7 +1354,7 @@
    "value": "47k",
    "isFitted": true,
    "pins": {
-    "1": "ENC_RB3",
+    "1": "ENC_SEL_RB3",
     "2": "RB3_PIN"
    }
   },
@@ -1296,7 +1363,7 @@
    "value": "47k",
    "isFitted": true,
    "pins": {
-    "1": "ENC_RB4",
+    "1": "ENC_SEL_RB4",
     "2": "RB4_PIN"
    }
   },
@@ -1305,7 +1372,7 @@
    "value": "47k",
    "isFitted": true,
    "pins": {
-    "1": "ENC_RB5",
+    "1": "ENC_SEL_RB5",
     "2": "RB5_PIN"
    }
   },
@@ -1395,7 +1462,7 @@
    "value": "100R",
    "isFitted": true,
    "pins": {
-    "1": "TXRX_BUS",
+    "1": "TX_Q1",
     "2": "Q1_D"
    }
   },
@@ -1487,6 +1554,15 @@
    "pins": {
     "1": "ENC_RB5",
     "2": "LED_E4_A"
+   }
+  },
+  {
+   "ref": "R89",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "RA5_PIN",
+    "2": "RA5_PAD"
    }
   },
   {
@@ -1599,6 +1675,14 @@
    }
   },
   {
+   "ref": "TP17",
+   "value": "RA5",
+   "isFitted": true,
+   "pins": {
+    "1": "RA5_PAD"
+   }
+  },
+  {
    "ref": "TP2",
    "value": "5V",
    "isFitted": true,
@@ -1683,6 +1767,7 @@
     "4": "RA2_PIN",
     "5": "RA3_PIN",
     "6": "DROP_PIC",
+    "7": "RA5_PIN",
     "8": "GND",
     "9": "OSC1",
     "10": "OSC2",

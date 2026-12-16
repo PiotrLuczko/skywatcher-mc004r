@@ -73,11 +73,12 @@ Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shu
 4. J9 (ALT/AZ) = 3-pin SMD header on the Bottom side (see assembly drawing for pin 1).
    If standard 2.54 mm jumper shunts (e.g. LCSC C132447) are available: Board 1 shunt on pins 1-2 (label "ALT"),
    Board 2 shunt on pins 2-3 (label "AZ"). If shunts are not stocked, leave J9 open (customer will fit the shunt).
-   Solder jumpers J13-J17 are copper-bridged on the PCB (nothing to place). JP1-JP3 stay OPEN.
+   Solder jumpers J13-J17, JP4 (4 bridges) and JP5 are copper-bridged on the PCB (nothing to place, do not cut).
+   JP1-JP3 and JP6 stay OPEN (no solder). D3 IS FITTED (it is in the BOM) even though JP5 does not use it at the factory.
 5. ASSEMBLY DRAWINGS: mc004r_smd4_assembly_top.pdf and mc004r_smd4_assembly_bottom.pdf (bottom is drawn as seen
    from the bottom side) show every reference designator, pin 1 and cathode marks. The board is small, so MANY
    DESIGNATORS ARE NOT PRINTED ON THE SILKSCREEN - please use the drawings and the CPL.
-   Polarised parts - check against the drawings: U1, U5, U6, U7, U8, Q1, Q2, all diodes (D1, D4, D9, D15-D17;
+   Polarised parts - check against the drawings: U1, U5, U6, U7, U8, Q1, Q2, all diodes (D1, D3, D4, D9, D15-D17;
    D5, D6 are bidirectional), all LEDs (D10-D12, D18, D21-D30), C9 (electrolytic).
    CPL rotation = KiCad footprint orientation (bottom-side parts: angle as seen from the top, through the board).
 6. U5 (PIC16F886-I/SO): fit BLANK (unprogrammed). No programming service needed - customer programs it via J6.

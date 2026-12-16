@@ -219,7 +219,7 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
 
     sch = ['kicad_sch', ['version', 20250114], ['generator', Str('eeschema')], ['generator_version', Str('9.0')],
            ['uuid', Str(ROOT_UUID)], ['paper', Str('A0')],
-           ['title_block', ['title', Str(title)], ['date', Str('2026-12-13')], ['rev', Str('C')],
+           ['title_block', ['title', Str(title)], ['date', Str('2026-12-16')], ['rev', Str('D')],
             ['company', Str('Sky-Watcher Dobsonian – repair')]],
            ['lib_symbols'] + list(lib_embed.values())] + items + \
           [['sheet_instances', ['path', Str('/'), ['page', Str('1')]]], ['embedded_fonts', 'no']]

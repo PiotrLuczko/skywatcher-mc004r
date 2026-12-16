@@ -16,6 +16,7 @@ EXPECT = {   # test point (name) -> what to expect
     'RX': 'PIC pin 18: same as TxRxD (through 100 kΩ)', 'TX': 'PIC pin 17: 5 V at rest, pulses while replying',
     'MCLR': 'about 4.7 V (0 V = PIC held in reset)', 'EN': 'RC0: 5 V when the motor is enabled', 'PWM-A': 'RC2: PWM 19.5 kHz (direction A)',
     'PWM-B': 'RC1: PWM 19.5 kHz (direction B)', 'VMOT': '12 V at the L293 (after J14, F8, L2)',
+    'RA5': 'PIC pin 7 through R89 1 kΩ; not connected anywhere else (see Fallbacks)',
     **{f'ENC-{pin}': f'{signal}: 0/5 V square wave while turning' for pin, signal in ENCODER_SIGNALS.items()},
 }
 LED = {'D18': 'IN: 12 V from this board\'s DC jack (before the switch); stays off on a board powered through RJ45',
@@ -29,6 +30,19 @@ JUMP = {'J9': 'ALT/AZ, 3-pin header with a removable jumper: pins 1-2 = axis 2 (
         'J14': '12 V to the motor', 'J15': '12 V to the hand controller and the other board', 'J16': '5 V for the encoders and LM2902 (74HC14 stays powered)',
         'J17': 'PIC 5 V (once cut, the PIC does not load the data line)', 'JP1': 'P4 JP1 (RA0): open', 'JP2': 'P4 JP2 (RA1): open',
         'JP3': 'P4 JP3 (RA2): open'}
+# what each fallback is set to at the factory and how to switch it (fallbacks.py)
+FALLBACK = {
+    'JP4': 'ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), '
+           'the other pad of the pair to the 74HC14 output (and its E LED). If the firmware counts a line wrongly: cut the bridges '
+           'of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position '
+           'is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing',
+    'JP5': 'TX SEL, transmit path. Factory: middle pad (data line) bridged to the Q1 side = transmit through Q1. If the hand '
+           'controller gets no answer: cut that bridge and solder the middle pad to the other outer pad = through D3, as on the original',
+    'JP6': 'RX BYP, receive path. Factory: open = RX through R50 100 kΩ. If replies are garbled: solder it = RX straight from the '
+           'line, as on the original',
+    'D3': 'the original transmit diode; fitted, in use only when JP5 is switched to it',
+    'TP17': 'RA5: pad for a wire, through R89 1 kΩ, if RA5 turns out to be connected on the original',
+}
 CONN = {'J2': 'DC 12 V (centre +)', 'J3': 'ON/OFF switch', 'J4': 'RJ12 hand controller (HC)', 'J5': 'RJ45 to the other board',
         'J6': 'ICSP PICkit: 1 MCLR, 2 VDD (board 5 V), 3 GND, 4 PGD, 5 PGC, 6 unused',
         'J7': 'UART 5 V: 1 GND, 2 TxRxD (to the adapter RX), 3 adapter TX (through D9), 4 DROP',
@@ -62,6 +76,7 @@ def write(variant):
     for r in sorted((r for r in val if r.startswith('TP')), key=key):
         out.append(row(r, f'**{val[r]}** (net `{net[r]}`): {EXPECT.get(val[r], "")}'))
     for title, table in (('LEDs', LED), ('Jumpers (J9 removable; the others are solder jumpers: closed at the factory except JP1-JP3, cut = open)', JUMP),
+                         ('Fallbacks: to correct a doubtful connection without a new board', FALLBACK),
                          ('Connectors', CONN)):
         out += ['', f'## {title}', '', '| Part | Side | X | Y | Description |', '|---|---|---|---|---|']
         out += [row(r, t) for r, t in sorted(table.items(), key=lambda kv: key(kv[0]))]
@@ -74,7 +89,8 @@ def write(variant):
             '   the COM LED blinks while sending in either direction.',
             '5. Encoders: turning the axis by hand -> E1 and E4 blink (axis); turning the motor -> E2 and E3 blink. Motor: after a move command M> or M< lights.',
             '6. When something does not work: cut a section jumper (J14 motor, J15 12 V output, J16 encoders, J17 PIC) and check the rest;',
-            '   a drop of solder restores the jumper.', '']
+            '   a drop of solder restores the jumper.',
+            '7. Hand controller gets no answer, garbled replies or encoders counting the wrong way: see Fallbacks above.', '']
     path = variant.pcb.with_name('BRINGUP_MAP.md')
     path.write_text('\n'.join(out))
     return path

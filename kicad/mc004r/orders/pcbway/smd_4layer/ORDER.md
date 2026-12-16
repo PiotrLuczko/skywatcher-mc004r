@@ -22,7 +22,7 @@ and the UART header J7. On arrival only programming the PIC and checking jumper 
 | Assembly side(s) | **Both sides** |
 | Quantity | **2** |
 | Number of Unique Parts | **48** |
-| Number of SMD Parts | **146** |
+| Number of SMD Parts | **148** |
 | Number of BGA/QFP Parts | **0** |
 | Number of Through-Hole Parts | **7** |
 

@@ -6,8 +6,8 @@
 	(paper "A0")
 	(title_block
 		(title "MC004-R SMD 4-layer")
-		(date "2026-12-13")
-		(rev "C")
+		(date "2026-12-16")
+		(rev "D")
 		(company "Sky-Watcher Dobsonian – repair")
 	)
 	(lib_symbols

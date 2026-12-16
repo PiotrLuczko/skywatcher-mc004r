@@ -11,6 +11,7 @@ import pcbnew
 import netlist_smd as N
 import pcbgen
 import orig
+import fallbacks
 
 BW, BH = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (orig.W, orig.H)
 LAYERS = int(sys.argv[3]) if len(sys.argv) > 3 else 4              # 4 copper layers (2 do not fit)
@@ -46,6 +47,8 @@ LABELS = dict(LEDS)
 LABELS.update({p['ref']: p['value'] for p in PARTS if p['ref'].startswith('TP')})     # TP: signal name
 LABELS.update({'J13': '5V', 'J14': 'MOT', 'J15': 'OUT', 'J16': 'ENC', 'J17': 'PIC', 'J9': 'ALT/AZ', 'J6': 'ICSP',
                'J7': 'UART', 'JP1': 'JP1', 'JP2': 'JP2', 'JP3': 'JP3'})
+LABELS.update(fallbacks.LABELS)
+REVISION_TEXT = 'MC004-R rev D'
 
 CFG = dict(
     project=PROJECT, out=Path(__file__).parent / 'mc004r' / VARIANT / f'{PROJECT}.kicad_pcb', parts=PARTS, layers=LAYERS,
@@ -99,7 +102,7 @@ if LAYERS == 4:
     CFG['fixed']['U1'] = (float(ux), float(uy), int(ur), us)
     dx, dy, dr, ds = os.environ.get('D4POS', '10.5,39.0,0,B').split(',')
     CFG['fixed']['D4'] = (float(dx), float(dy), int(dr), ds)
-    CFG['texts'] = []
+    CFG['texts'] = [(REVISION_TEXT, 37.0, 42.4, 1.0, 'F')]       # free strip under the JST pin rows (rev D placement)
 
 
 if __name__ == '__main__':

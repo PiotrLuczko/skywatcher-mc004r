@@ -7,7 +7,8 @@
                               .ses file, GND pours and vias, silkscreen, checks, order package
   python3 build.py route      as above, but with fresh routing by Freerouting (about 5-10 min; needed after
                               every change of connections, footprints or placement)
-  python3 build.py check      checks only (ERC, netlist match, DRC with schematic parity, BOM)
+  python3 build.py check      checks only (ERC, netlist match, fallback labels on the silkscreen, DRC with schematic
+                              parity, BOM)
 
 Each step is a separate process (pcbnew in Python does not survive several board operations in one process).
 Order: gen_sch -> verify -> board_smd -> route prep -> [route auto] -> route finish -> fix_silk -> DRC ->
@@ -35,6 +36,7 @@ def run(*cmd, quiet=('swig/python', 'Debug:')):
 
 def check(variant):
     run(sys.executable, 'verify.py', variant.key)
+    run(sys.executable, 'fix_silk.py', variant.pcb, '--check')
     rpt = variant.pcb.with_name('drc.rpt')
     run('kicad-cli', 'pcb', 'drc', '--severity-all', '--schematic-parity', '-o', rpt, variant.pcb)
     kinds = {}

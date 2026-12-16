@@ -2,16 +2,20 @@
 """Tidies up the silkscreen on a finished, routed board; it does not touch the tracks.
 
   python3 fix_silk.py <file.kicad_pcb> [--min 0.8]
+  python3 fix_silk.py <file.kicad_pcb> --check     only checks that the fallback labels are on the silkscreen
 
 - moves the parts of part outlines that stick out past the board (e.g. connectors over the edge) to the Fab layer,
 - keeps every reference (R12, U5...) and board text (ICSP, 5V...) where it is if it does not collide; otherwise looks for
   free space next to the part / nearby, shrinking the font down to --min mm; when that fails it hides it
-  (the reference stays on the Fab assembly layer and in the position file).
+  (the reference stays on the Fab assembly layer and in the position file),
+- except the fallback labels (fallbacks.LABELS): they are placed first, may turn by 90 degrees and move further away, and are
+  never hidden; when one does not fit, the board is not saved and the script fails.
 """
 import gc, os, sys
 from collections import defaultdict
 from pathlib import Path
 import pcbnew
+from fallbacks import LABELS as FALLBACK_LABELS, hidden_labels
 
 MM = pcbnew.FromMM
 TO = pcbnew.ToMM
@@ -19,6 +23,9 @@ PAD_GAP = 0.15     # gap between text and pads (solder mask)
 SILK_GAP = 0.15    # gap between texts
 EDGE_GAP = 0.3     # from the board edge
 CELL = 2.0
+SILK_LAYERS = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+LABEL_RADII = (0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)     # mm from the original position, for board texts
+FALLBACK_LABEL_RADII = LABEL_RADII + (5.0, 6.0)
 
 
 class Grid:
@@ -101,6 +108,9 @@ def main(pcb, min_size):
                     continue
                 for r in seg_rects(it, SILK_GAP):
                     grids[silk[it.GetLayer()]].add(r, fp.GetReference())
+            elif it.GetLayer() in silk and isinstance(it, pcbnew.PCB_TEXT) and it.IsVisible():
+                # texts that belong to the footprint (e.g. the RB2..RB5 pair labels of JP4) stay where they are
+                grids[silk[it.GetLayer()]].add(rect(it.GetBoundingBox(), SILK_GAP), fp.GetReference())
     for pad in b.GetPads():
         r = rect(pad.GetBoundingBox(), PAD_GAP)
         for side, layer in (('F', pcbnew.F_Mask), ('B', pcbnew.B_Mask)):
@@ -173,8 +183,8 @@ def main(pcb, min_size):
     for d in b.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in silk and d.m_Uuid.AsString() not in prekept:
             items.append(('txt', d, None))
-    # large texts (section titles) first, then the bigger parts
-    items.sort(key=lambda it: (it[0] != 'txt', -TO(it[1].GetTextHeight()),
+    # the fallback labels first (they must fit), then large texts (section titles), then the bigger parts
+    items.sort(key=lambda it: (not is_fallback_label(it[0], it[1]), it[0] != 'txt', -TO(it[1].GetTextHeight()),
                                -(it[2].GetArea() if it[2] else 0)))
 
     def bbox_of(t):
@@ -185,10 +195,12 @@ def main(pcb, min_size):
         return inside(r) and not grids[side].hit(r)
 
     moved = shrunk = hidden = 0
+    unplaceable = []
     kept = len(prekept)
     for kind, t, fp in items:
         side = silk[t.GetLayer()]
         owner = fp.GetReference() if fp else None
+        is_fallback = is_fallback_label(kind, t)
         if ok(t, side, owner):
             grids[side].add(rect(t.GetBoundingBox(), SILK_GAP), 'text'); kept += 1
             continue
@@ -204,7 +216,7 @@ def main(pcb, min_size):
             sizes.append(max(min_size / h, sizes[-1] - 0.15))
         for k in sizes:
             t.SetTextHeight(int(h0 * k)); t.SetTextWidth(int(w0 * k)); t.SetTextThickness(max(int(th0 * k), MM(0.15)))
-            for ang in ((0, 90) if kind == 'ref' else (orig_ang,)):
+            for ang in ((0, 90) if kind == 'ref' or is_fallback else (orig_ang,)):
                 t.SetTextAngleDegrees(ang)
                 tw, th = (lambda r: (r[2] - r[0], r[3] - r[1]))(bbox_of(t))
                 cands = []
@@ -222,7 +234,7 @@ def main(pcb, min_size):
                     for dx in [0] + [s * k * 0.5 for k in range(1, 81) for s in (1, -1)]:
                         cands.append((x + dx, y))
                 else:
-                    for rr in (0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0):
+                    for rr in (FALLBACK_LABEL_RADII if is_fallback else LABEL_RADII):
                         for dx, dy in ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1)):
                             if rr or (dx, dy) == (0, 0):
                                 cands.append((x + dx * rr, y + dy * rr))
@@ -244,11 +256,15 @@ def main(pcb, min_size):
             grids[side].add(rect(t.GetBoundingBox(), SILK_GAP), 'text')
             moved += 1
             shrunk += t.GetTextHeight() < h0
+        elif is_fallback:
+            unplaceable.append(t.GetText())
         else:
             t.SetPosition(orig_pos); t.SetTextAngleDegrees(orig_ang)
             t.SetTextHeight(h0); t.SetTextWidth(w0); t.SetTextThickness(th0)
             t.SetVisible(False) if kind == 'ref' else t.SetLayer(pcbnew.Cmts_User)
             hidden += 1
+    if unplaceable:
+        raise SystemExit(f'{pcb.name}: no room on the silkscreen for the fallback labels {unplaceable}; board not saved')
     pcbnew.SaveBoard(str(pcb), b)
     pro = pcb.with_suffix('.kicad_pro')                 # connector outlines trimmed on purpose -> no library warnings
     if pro.exists():
@@ -257,9 +273,30 @@ def main(pcb, min_size):
           f'hidden {hidden}, outline parts off the board -> Fab {removed}, section lines broken {cut}')
 
 
+def is_fallback_label(kind, text):
+    return kind == 'txt' and text.GetText() in FALLBACK_LABELS.values()
+
+
+def missing_fallback_labels(pcb):
+    """The fallback labels that are not on the silkscreen of the finished board."""
+    board = pcbnew.LoadBoard(str(pcb))
+    return hidden_labels({d.GetText() for d in board.GetDrawings()
+                         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in SILK_LAYERS})
+
+
+def check(pcb):
+    missing = missing_fallback_labels(pcb)
+    print(f'{pcb.name}: fallback labels on the silkscreen: {", ".join(missing) + " MISSING" if missing else "all"}')
+    return not missing
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
-    mn = float(args[args.index('--min') + 1]) if '--min' in args else 0.8
-    main(Path(args[0]).resolve(), mn)
+    board_path = Path(args[0]).resolve()
+    if '--check' in args:
+        is_fine = check(board_path)
+    else:
+        main(board_path, float(args[args.index('--min') + 1]) if '--min' in args else 0.8)
+        is_fine = True
     sys.stdout.flush()
-    os._exit(0)
+    os._exit(0 if is_fine else 1)

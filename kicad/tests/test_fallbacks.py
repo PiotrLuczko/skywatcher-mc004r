@@ -1,7 +1,7 @@
 import unittest
 
 import part_numbers
-from fallbacks import factory_state_errors
+from fallbacks import LABELS, factory_state_errors, hidden_labels
 from tests.helpers import BOARD_PART_LISTS, part, with_changed_part
 
 ENCODER_PINS = ('RB2', 'RB3', 'RB4', 'RB5')
@@ -66,6 +66,22 @@ class FallbacksOfABoard:
     def test_new_jumpers_are_bare_copper(self):
         for ref in ('JP4', 'JP5', 'JP6'):
             self.assertTrue(any(kind in part(self.parts, ref)['fp'] for kind in part_numbers.NO_PART), ref)
+
+
+class FallbackMarksTest(unittest.TestCase):
+    def test_each_fallback_has_its_own_label(self):
+        self.assertEqual(set(LABELS), {'JP4', 'JP5', 'JP6', 'TP17'})
+        self.assertEqual(len(set(LABELS.values())), len(LABELS))
+
+    def test_fallback_labels_differ_from_the_test_point_names(self):
+        test_point_names = {p['value'] for p in BOARD_PART_LISTS['tht'] if p['ref'].startswith('TP') and p['ref'] != 'TP17'}
+        self.assertFalse(set(LABELS.values()) & test_point_names)
+
+    def test_all_labels_on_the_silkscreen_are_fine(self):
+        self.assertEqual(hidden_labels(silk_texts=set(LABELS.values()) | {'5V'}), [])
+
+    def test_a_hidden_label_is_reported(self):
+        self.assertEqual(hidden_labels(silk_texts=set(LABELS.values()) - {LABELS['JP6']}), [f'JP6 label "{LABELS["JP6"]}"'])
 
 
 class ThroughHoleBoardFallbacksTest(FallbacksOfABoard, unittest.TestCase):
