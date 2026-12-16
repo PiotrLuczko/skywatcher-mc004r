@@ -18,7 +18,7 @@ FACTORY_STATE = {
     'JP4': ('MC004R:SolderJumper_4x2_Bridged', ENCODER_SELECTOR_PINS),
     'JP5': ('Jumper:SolderJumper_3_Bridged12', {'1': 'TX_Q1', '2': 'TXRX_BUS', '3': 'TX_D3'}),
     'JP6': ('Jumper:SolderJumper_2_Open', {'1': 'TXRX_BUS', '2': 'RX_PIC'}),
-    'D3': ('Device:D', {'1': 'TX_SRC', '2': 'TX_D3'}),
+    'D3': ('Device:D', {'1': 'TX_PIC', '2': 'TX_D3'}),
     'R89': ('Device:R', {'1': 'RA5_PIN', '2': 'RA5_PAD'}),
     'TP17': ('Connector:TestPoint', {'1': 'RA5_PAD'}),
 }

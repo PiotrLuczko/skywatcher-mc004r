@@ -58,7 +58,7 @@ def build(variant):
     dest.mkdir(parents=True)
     b = pcbnew.LoadBoard(str(pcb))
     bb = b.GetBoardEdgesBoundingBox()
-    part_numbers = variant.part_numbers()
+    part_numbers, accessories = variant.part_numbers(), variant.accessories()
     rows, cpl, n_smd, n_tht = defaultdict(list), [], 0, 0
     for f in b.GetFootprints():
         ref, val, fpid = f.GetReference(), f.GetValue(), f.GetFPIDAsString()
@@ -71,6 +71,10 @@ def build(variant):
         tht = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in f.Pads())
         n_tht += tht; n_smd += not tht
         rows[(val, mfr, mpn, J.ascii_only(desc), fpid.split(':')[1], lc, 'THT' if tht else 'SMD')].append(ref)
+        for name, accessory_lc, accessory_desc in accessories.get(val, []):
+            accessory_mfr, accessory_mpn = mfr_split(accessory_desc)
+            rows[(name, accessory_mfr, accessory_mpn, J.ascii_only(accessory_desc), J.ACCESSORY_FOOTPRINT, accessory_lc,
+                  'THT')].append(ref)
         x, y = export_fab.centroid(f, bb)
         cpl.append([ref, f'{x:.3f}mm', f'{y:.3f}mm', 'Bottom' if f.IsFlipped() else 'Top',
                     f'{f.GetOrientationDegrees():.1f}'])

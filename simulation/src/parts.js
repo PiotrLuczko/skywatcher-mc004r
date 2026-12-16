@@ -18,7 +18,7 @@ const DIODE_MODELS = {
   SS34: SCHOTTKY_3A_40V,
   '1N5822': SCHOTTKY_3A_40V,
   SMBJ18A: unidirectionalTransil(21),
-  P6KE18A: unidirectionalTransil(18),
+  P6KE22A: unidirectionalTransil(22),
   SMAJ18CA: bidirectionalTransil(21),
   P4KE22CA: bidirectionalTransil(22),
   'SMAJ6.0A': unidirectionalTransil(7),

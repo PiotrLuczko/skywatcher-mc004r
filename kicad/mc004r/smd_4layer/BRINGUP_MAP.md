@@ -12,16 +12,16 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | TP3 | top | 14.1 | 24.4 | **GND** (net `GND`): ground |
 | TP4 | top | 40.1 | 47.9 | **GND** (net `GND`): ground |
 | TP5 | top | 55.6 | 15.3 | **TxRxD** (net `TXRX_BUS`): data line: about 5 V at rest |
-| TP6 | top | 57.1 | 38.9 | **RX** (net `RX_PIC`): PIC pin 18: same as TxRxD (through 100 kΩ) |
+| TP6 | top | 57.1 | 33.4 | **RX** (net `RX_PIC`): PIC pin 18: same as TxRxD (through 100 kΩ) |
 | TP7 | top | 40.1 | 50.4 | **TX** (net `TX_PIC`): PIC pin 17: 5 V at rest, pulses while replying |
 | TP8 | top | 21.1 | 40.9 | **MCLR** (net `MCLR`): about 4.7 V (0 V = PIC held in reset) |
 | TP9 | top | 26.1 | 28.4 | **EN** (net `MOT_EN`): RC0: 5 V when the motor is enabled |
 | TP10 | top | 26.1 | 25.9 | **PWM-A** (net `PWM_A`): RC2: PWM 19.5 kHz (direction A) |
 | TP11 | top | 23.6 | 28.4 | **PWM-B** (net `PWM_B`): RC1: PWM 19.5 kHz (direction B) |
 | TP12 | top | 60.1 | 31.4 | **ENC-RB2** (net `ENC_RB2`): axis encoder A (AXIS-IR 3): 0/5 V square wave while turning |
-| TP13 | top | 61.6 | 18.4 | **ENC-RB3** (net `ENC_RB3`): motor encoder B (MOTOR-IR 4): 0/5 V square wave while turning |
-| TP14 | top | 57.1 | 41.4 | **ENC-RB4** (net `ENC_RB4`): motor encoder A (MOTOR-IR 3): 0/5 V square wave while turning |
-| TP15 | top | 57.1 | 43.9 | **ENC-RB5** (net `ENC_RB5`): axis encoder B (AXIS-IR 4): 0/5 V square wave while turning |
+| TP13 | top | 57.1 | 35.9 | **ENC-RB3** (net `ENC_RB3`): motor encoder B (MOTOR-IR 4): 0/5 V square wave while turning |
+| TP14 | top | 57.1 | 38.4 | **ENC-RB4** (net `ENC_RB4`): motor encoder A (MOTOR-IR 3): 0/5 V square wave while turning |
+| TP15 | top | 57.1 | 40.9 | **ENC-RB5** (net `ENC_RB5`): axis encoder B (AXIS-IR 4): 0/5 V square wave while turning |
 | TP16 | top | 16.6 | 24.9 | **VMOT** (net `VMOT`): 12 V at the L293 (after J14, F8, L2) |
 | TP17 | top | 17.1 | 13.3 | **RA5** (net `RA5_PAD`): PIC pin 7 through R89 1 kΩ; not connected anywhere else (see Fallbacks) |
 
@@ -35,14 +35,14 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | D18 | top | 20.6 | 13.3 | IN: 12 V from this board's DC jack (before the switch); stays off on a board powered through RJ45 |
 | D21 | top | 13.6 | 45.4 | MOT: motor 12 V (after J14, F8) |
 | D22 | bottom | 31.6 | 21.9 | OUT: 12 V to the hand controller and the other board (after J15) |
-| D23 | top | 11.1 | 50.9 | PIC: PIC 5 V (after J17, F4) |
-| D24 | top | 23.1 | 6.8 | ENC: 5 V for the encoders and LM2902 (after J16) |
-| D25 | bottom | 3.5 | 32.9 | M>: motor turning one way |
-| D26 | bottom | 6.0 | 39.4 | M<: motor turning the other way |
-| D27 | bottom | 56.5 | 21.4 | E1: RB2, axis encoder A (AXIS-IR 3) |
-| D28 | bottom | 56.5 | 15.8 | E2: RB3, motor encoder B (MOTOR-IR 4) |
-| D29 | bottom | 60.0 | 12.8 | E3: RB4, motor encoder A (MOTOR-IR 3) |
-| D30 | bottom | 22.1 | 5.8 | E4: RB5, axis encoder B (AXIS-IR 4) |
+| D23 | top | 17.6 | 47.4 | PIC: PIC 5 V (after J17, F4) |
+| D24 | top | 11.1 | 50.9 | ENC: 5 V for the encoders and LM2902 (after J16) |
+| D25 | top | 22.1 | 6.8 | M>: motor turning one way |
+| D26 | bottom | 18.1 | 20.4 | M<: motor turning the other way |
+| D27 | bottom | 56.0 | 12.8 | E1: RB2, axis encoder A (AXIS-IR 3) |
+| D28 | bottom | 22.1 | 5.8 | E2: RB3, motor encoder B (MOTOR-IR 4) |
+| D29 | bottom | 22.1 | 12.8 | E3: RB4, motor encoder A (MOTOR-IR 3) |
+| D30 | bottom | 21.6 | 19.4 | E4: RB5, axis encoder B (AXIS-IR 4) |
 
 ## Jumpers (headers with a removable shunt: J9, on THT also J8; solder jumpers: closed at the factory except JP1-JP3, cut = open)
 
@@ -50,20 +50,20 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 |---|---|---|---|---|
 | J9 | bottom | 23.6 | 41.9 | ALT/AZ, 3-pin header with a removable jumper: pins 1-2 = axis 2 (ALT); pins 2-3 or none = axis 1 (AZ) |
 | J13 | top | 2.5 | 28.9 | 5 V from U1 to the rest of the board |
-| J14 | bottom | 2.5 | 39.4 | 12 V to the motor |
-| J15 | bottom | 2.5 | 24.9 | 12 V to the hand controller and the other board |
-| J16 | bottom | 10.6 | 48.4 | 5 V for the encoders and LM2902 (74HC14 stays powered) |
+| J14 | bottom | 2.5 | 43.9 | 12 V to the motor |
+| J15 | bottom | 2.5 | 28.4 | 12 V to the hand controller and the other board |
+| J16 | bottom | 59.5 | 17.4 | 5 V for the encoders and LM2902 (74HC14 stays powered) |
 | J17 | bottom | 27.6 | 23.9 | PIC 5 V (once cut, the PIC does not load the data line) |
 | JP1 | bottom | 17.1 | 44.9 | P4 JP1 (RA0): open |
-| JP2 | bottom | 24.1 | 23.4 | P4 JP2 (RA1): open |
-| JP3 | bottom | 13.6 | 45.4 | P4 JP3 (RA2): open |
+| JP2 | bottom | 13.6 | 45.4 | P4 JP2 (RA1): open |
+| JP3 | bottom | 10.6 | 45.4 | P4 JP3 (RA2): open |
 
 ## Fallbacks: to correct a doubtful connection without a new board
 
 | Part | Side | X | Y | Description |
 |---|---|---|---|---|
-| D3 | top | 57.0 | 34.9 | the original transmit diode; fitted, in use only when JP5 is switched to it |
-| JP4 | bottom | 47.7 | 38.9 | ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), the other pad of the pair to the 74HC14 output (and its E LED). If the firmware counts a line wrongly: cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing |
+| D3 | bottom | 45.5 | 35.9 | the original transmit diode; fitted, in use only when JP5 is switched to it |
+| JP4 | bottom | 51.7 | 38.9 | ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), the other pad of the pair to the 74HC14 output (and its E LED). If the firmware counts a line wrongly: cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing |
 | JP5 | top | 56.0 | 22.4 | TX SEL, transmit path. Factory: middle pad (data line) bridged to the Q1 side = transmit through Q1. If the hand controller gets no answer: cut that bridge and solder the middle pad to the other outer pad = through D3, as on the original |
 | JP6 | top | 57.0 | 29.9 | RX BYP, receive path. Factory: open = RX through R50 100 kΩ. If replies are garbled: solder it = RX straight from the line, as on the original |
 | TP17 | top | 17.1 | 13.3 | RA5: pad for a wire, through R89 1 kΩ, if RA5 turns out to be connected on the original |

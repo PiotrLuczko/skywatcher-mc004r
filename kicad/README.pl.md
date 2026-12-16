@@ -125,7 +125,7 @@ Wartości płytki SMD; tam, gdzie płytka THT się różni, jej wartość jest w
 |---|---|
 | Zwarcie, zasilanie z gniazda samochodowego | F10 bezpiecznik 5 A (THT: samochodowy ATO) + F1 PTC 2 A (THT: 1,85 A) (PTC działa pierwszy; płynie przez niego prąd całego teleskopu) |
 | Odwrotna polaryzacja zasilania | D1 SS34 (THT: 1N5822) na wejściu; LED „IN” nie świeci |
-| Przepięcia na 12 V | D4 TVS 18 V (SMBJ18A; THT: P6KE18A) na szynie D12V (za wyłącznikiem J3 — chroni także płytkę AZ zasilaną przez RJ45 i wyzwala F3 przy odwrotnej polaryzacji na RJ45). Zasilacz 19 V **nie** wyzwala ochrony; przy 24 V dioda się poświęca (zwarcie) i wyzwala F1/F10 lub F3 |
+| Przepięcia na 12 V | D4 TVS o napięciu pracy 18 V (SMBJ18A; THT: P6KE22A) na szynie D12V (za wyłącznikiem J3 — chroni także płytkę AZ zasilaną przez RJ45 i wyzwala F3 przy odwrotnej polaryzacji na RJ45). Zasilacz 19 V **nie** wyzwala ochrony; przy 24 V dioda się poświęca (zwarcie) i wyzwala F1/F10 lub F3 |
 | Zwarcie w stabilizatorze (12 V na 5 V) | D16 TVS 6 V (THT: 6,8 V): ochrona częściowa (do zadziałania F1 napięcie może dojść do 8–10 V), dioda do wymiany |
 | 5 V wyżej niż wejście stabilizatora | D17 |
 | 12–15 V na linii danych lub DROP (źle wpięty kabel) | D5/D6 TVS 18 V (THT: 22 V) (nie przewodzą przy napięciu akumulatora), R50/R51 100 kΩ do PIC-a, Q1 60 V + R77, F2/F3 na wyjściach 12 V |
@@ -155,7 +155,7 @@ nadruku). Mają je obie płytki; gdzie leżą: `BRINGUP_MAP.md` danej płytki.
 | Zabezpieczenie | Wątpliwość | Stan fabryczny | Jeśli okaże się złe |
 |---|---|---|---|
 | JP4 (ENC SEL), 4 pary | linie enkoderów do RB2–RB5 odczytane ze zdjęć i firmware; kilka odcinków chowa się pod układami | 4 mostki miedziane: każde wyjście 74HC14 do nóżki PIC-a opisanej obok (RB2..RB5) | przeciąć mostki danych par i połączyć drutem każde pole 74HC14 z właściwym polem RB. W emulatorze firmware liczy pozycję z enkodera osi (RB2, RB5): zamienione RB2/RB5 liczą wstecz, zamienione RB3/RB4 nic nie zmieniają |
-| JP5 (TX SEL) + D3 | nadawanie przez Q1 jest nowe i niesprawdzone na sprzęcie | środkowe pole (linia danych) zwarte ze stroną Q1; D3 zamontowana, ale nieużywana | przeciąć ten mostek i zalutować środkowe pole z drugim skrajnym: nadawanie przez D3, jak w oryginale. Wtedy niezasilony PIC (przecięta J17, zadziałał F4) znowu obciąża linię danych przez D3, jak w oryginale |
+| JP5 (TX SEL) + D3 | nadawanie przez Q1 jest nowe i niesprawdzone na sprzęcie | środkowe pole (linia danych) zwarte ze stroną Q1; D3 zamontowana, ale nieużywana | przeciąć ten mostek i zalutować środkowe pole z drugim skrajnym: nadawanie przez D3 wprost z nóżki TX, jak w oryginale (stan niski ok. 0,7 V). Wtedy, jak w oryginale, niezasilony PIC (przecięta J17, zadziałał F4) obciąża linię danych przez D3, a 12 V na linii dochodzi do nóżki TX |
 | JP6 (RX BYP) | odbiór przez R50 100 kΩ jest nowy | rozwarta: RX przez R50 | zalutować: RX wprost z linii, jak w oryginale |
 | R89 + TP17 (RA5) | firmware steruje RA5, schemat z forum zostawia ją niepodłączoną | RA5 przez R89 1 kΩ tylko do pola TP17 | jeśli RA5 okaże się podłączona w oryginale, poprowadzić drut z TP17 |
 

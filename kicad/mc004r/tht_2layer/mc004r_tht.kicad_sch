@@ -8091,7 +8091,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Littelfuse 178.6165.0002 ATO fuse holder + fuse Littelfuse 0287005.PXCN (ATO blade 5A)"
+		(property "MPN" "Littelfuse 178.6165.0002 ATO fuse holder"
 			(at 208.28 35.56 0)
 			(effects
 				(font
@@ -8458,7 +8458,7 @@
 				)
 			)
 		)
-		(property "Value" "P6KE18A"
+		(property "Value" "P6KE22A"
 			(at 50.8 66.04 0)
 			(effects
 				(font
@@ -8484,7 +8484,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NEW: 18 V TVS (conducts from about 20 V) on the main D12V rail (after the switch J3), so it also protects the other board (AZ), powered only through RJ45 (and trips F3 when 12 V is applied to RJ45 the wrong way round). A 19 V supply does NOT trigger the protection; at 24 V the diode fails short and trips F1/F10 (or F3)"
+		(property "Description" "NEW: TVS with an 18.8 V stand-off (conducts from about 21 V, like the SMBJ18A of the SMD board) on the main D12V rail (after the switch J3), so it also protects the other board (AZ), powered only through RJ45 (and trips F3 when 12 V is applied to RJ45 the wrong way round). A 19 V supply does NOT trigger the protection; at 24 V the diode fails short and trips F1/F10 (or F3)"
 			(at 50.8 63.5 0)
 			(effects
 				(font
@@ -8493,7 +8493,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1975053"
+		(property "LCSC" "C1974964"
 			(at 50.8 63.5 0)
 			(effects
 				(font
@@ -8502,7 +8502,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Vishay P6KE18A-E3/54 DO-15"
+		(property "MPN" "Littelfuse P6KE22A DO-15"
 			(at 50.8 63.5 0)
 			(effects
 				(font
@@ -15007,7 +15007,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "FALLBACK: the original transmit diode (K to the TX pin, behind R69; A to the line), used only with JP5 on 2-3"
+		(property "Description" "FALLBACK: the original transmit diode (K straight to the TX pin, A to the line), used only with JP5 on 2-3. Not behind R69: its drop would lift the low level of the line to about 1 V instead of the original 0.7 V"
 			(at 114.3 574.04 0)
 			(effects
 				(font
@@ -15058,7 +15058,7 @@
 			)
 		)
 	)
-	(global_label "TX_SRC"
+	(global_label "TX_PIC"
 		(shape passive)
 		(at 110.49 574.04 180)
 		(fields_autoplaced yes)
@@ -18145,7 +18145,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Microchip PIC16F886-I/SP (blank) in DIP-28 socket XFCN IC254V-12-28-0743 (LCSC C2874014)"
+		(property "MPN" "Microchip PIC16F886-I/SP (blank)"
 			(at 449.58 320.04 0)
 			(effects
 				(font
@@ -19804,7 +19804,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "KEMET C315C220J5G5TA 22pF 50V C0G radial P5.08"
+		(property "MPN" "KEMET C322C220J2G5TA 22pF 200V C0G radial P5.08"
 			(at 594.36 375.92 0)
 			(effects
 				(font
@@ -19941,7 +19941,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "KEMET C315C220J5G5TA 22pF 50V C0G radial P5.08"
+		(property "MPN" "KEMET C322C220J2G5TA 22pF 200V C0G radial P5.08"
 			(at 647.7 375.92 0)
 			(effects
 				(font
@@ -21407,7 +21407,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "BOOMELE 2.54-1*3P 1x3 pin header straight + 2.54mm jumper shunt e.g. LCSC C132447"
+		(property "MPN" "BOOMELE 2.54-1*3P 1x3 pin header straight"
 			(at 584.2 441.96 0)
 			(effects
 				(font
@@ -23124,7 +23124,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ST L293D in DIP-16 socket XFCN IC254V-12-16-0743 (LCSC C2874010)"
+		(property "MPN" "ST L293D"
 			(at 800.1 55.88 0)
 			(effects
 				(font
@@ -28955,7 +28955,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C)"
 			(at 1010.92 345.44 0)
 			(effects
 				(font
@@ -29116,7 +29116,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C)"
 			(at 795.02 381.0 0)
 			(effects
 				(font
@@ -29277,7 +29277,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C)"
 			(at 863.6 381.0 0)
 			(effects
 				(font
@@ -29438,7 +29438,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C)"
 			(at 932.18 381.0 0)
 			(effects
 				(font
@@ -29599,7 +29599,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI LM2902KN (LM2902 pinout, -40..125C)"
 			(at 998.22 386.08 0)
 			(effects
 				(font
@@ -31654,7 +31654,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 848.36 485.14 0)
 			(effects
 				(font
@@ -31791,7 +31791,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 916.94 485.14 0)
 			(effects
 				(font
@@ -31928,7 +31928,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 988.06 485.14 0)
 			(effects
 				(font
@@ -32065,7 +32065,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 1056.64 485.14 0)
 			(effects
 				(font
@@ -32202,7 +32202,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 795.02 520.7 0)
 			(effects
 				(font
@@ -32339,7 +32339,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 863.6 520.7 0)
 			(effects
 				(font
@@ -32476,7 +32476,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)"
+		(property "MPN" "TI SN74HC14N"
 			(at 924.56 533.4 0)
 			(effects
 				(font

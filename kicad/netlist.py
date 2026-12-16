@@ -97,8 +97,8 @@ PTC('F1', 'MF-R185 (1,85 A)', 'PWR_FUSED', '12V_F',
     'both motors, the hand controller), hence about 2 A; confirm the value by measuring the draw with both axes moving', g)
 D('D1', '1N5822', FP_DO201, '12V_P', '12V_F',
   'CHANGED: at the input; blocks reverse polarity at any current (3 A, 40 V)', g, 'Device:D_Schottky')
-D('D4', 'P6KE18A', FP_DO15, 'D12V', 'GND',
-  'NEW: 18 V TVS (conducts from about 20 V) on the main D12V rail (after the switch J3), so it also protects '
+D('D4', 'P6KE22A', FP_DO15, 'D12V', 'GND',
+  'NEW: TVS with an 18.8 V stand-off (conducts from about 21 V, like the SMBJ18A of the SMD board) on the main D12V rail (after the switch J3), so it also protects '
   'the other board (AZ), powered only through RJ45 (and trips F3 when 12 V is applied to RJ45 the wrong way round). '
   'A 19 V supply does NOT trigger the protection; at 24 V the diode fails short and trips F1/F10 (or F3)', g,
   'Device:D_TVS')
@@ -181,8 +181,9 @@ P('JP5', 'Jumper:SolderJumper_3_Bridged12', 'TX SEL', 'Jumper:SolderJumper-3_P1.
   {'1': 'TX_Q1', '2': 'TXRX_BUS', '3': 'TX_D3'},
   'FALLBACK: transmit path. Bridged 1-2 at the factory = through Q1; if the hand controller does not answer, cut 1-2 and '
   'solder 2-3 = the original path through diode D3 (the TX pin pulls the line down)', g)
-D('D3', '1N4148', FP_DO35, 'TX_SRC', 'TX_D3',
-  'FALLBACK: the original transmit diode (K to the TX pin, behind R69; A to the line), used only with JP5 on 2-3', g)
+D('D3', '1N4148', FP_DO35, 'TX_PIC', 'TX_D3',
+  'FALLBACK: the original transmit diode (K straight to the TX pin, A to the line), used only with JP5 on 2-3. '
+  'Not behind R69: its drop would lift the low level of the line to about 1 V instead of the original 0.7 V', g)
 P('JP6', 'Jumper:SolderJumper_2_Open', 'RX BYPASS', 'Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm',
   {'1': 'TXRX_BUS', '2': 'RX_PIC'},
   'FALLBACK: open at the factory = RX through R50 100k; soldered = RX straight from the line as on the original '

@@ -37,7 +37,8 @@ Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 - **Check the encoder path on the original board with a meter** (unpowered, connectors unplugged). I read the connections
   from photos, and a few segments are hidden under the chips. Every pair must have continuity: U5.23–U8.8, U5.24–U8.10,
   U5.25–U8.2, U5.26–U8.12, MOTOR-IR 3–U7.5, MOTOR-IR 4–U7.3, AXIS-IR 3–U7.12, AXIS-IR 4–U7.10,
-  U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. If any of them does not, do not order.
+  U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. A pair without continuity does not stop the order: note it and rewire JP4
+  on the new board (`kicad/README.md`, "Fallbacks").
 - Print `kicad/mc004r/smd_4layer/render/mc004r_smd4_print_1to1.pdf` at 100 % scale and lay it on the original
   board: mounting holes, jack centres, JST connectors.
 - PCBWay fits the jacks (J2: Same Sky/CUI **PJ-006A** 5.5/2.0 mm for a standard 5.5/2.1 mm plug, vertical, height 13.2 mm;

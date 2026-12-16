@@ -23,6 +23,7 @@ class Variant:
     board_script: str
     parts_source: str           # 'module:ATTRIBUTE' holding the parts list
     part_numbers_source: str    # 'module:ATTRIBUTE' holding value -> (LCSC, manufacturer part) for the order
+    accessories_source: str     # 'module:ATTRIBUTE' holding value -> what else PCBWay buys for such a part
 
     @property
     def directory(self) -> Path:
@@ -42,6 +43,9 @@ class Variant:
     def part_numbers(self) -> dict[str, tuple[str, str]]:
         return imported(self.part_numbers_source)
 
+    def accessories(self) -> dict[str, list[tuple[str, str, str]]]:
+        return imported(self.accessories_source)
+
 
 def imported(source: str):
     """The object a 'module:ATTRIBUTE' source names (imported on demand: pcbnew-free scripts stay light)."""
@@ -52,10 +56,10 @@ def imported(source: str):
 VARIANTS = {
     'smd4': Variant(key='smd4', title='MC004-R SMD 4-layer', project='mc004r_smd4', folder='smd_4layer',
                     board_script='board_smd.py', parts_source='netlist_smd:PARTS4',
-                    part_numbers_source='part_numbers:LCSC'),
+                    part_numbers_source='part_numbers:LCSC', accessories_source='part_numbers:NO_ACCESSORIES'),
     'tht': Variant(key='tht', title='MC004-R THT 2-layer', project='mc004r_tht', folder='tht_2layer',
                    board_script='board_tht.py', parts_source='netlist_tht:PARTS_THT',
-                   part_numbers_source='part_numbers:LCSC_THT'),
+                   part_numbers_source='part_numbers:LCSC_THT', accessories_source='part_numbers:ACCESSORIES_THT'),
 }
 DEFAULT_KEY = 'smd4'
 

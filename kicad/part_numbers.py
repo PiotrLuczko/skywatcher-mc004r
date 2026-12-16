@@ -55,7 +55,7 @@ EN = {
     'MF-R050 (0,5 A)': 'PTC resettable fuse 0.5A radial', 'MF-R075 (0,75 A)': 'PTC resettable fuse 0.75A radial',
     'MF-R160 (1,6 A)': 'PTC resettable fuse 1.6A radial', 'MF-R185 (1,85 A)': 'PTC resettable fuse 1.85A radial',
     'power ferrite 3A axial': 'Power ferrite bead 600R 3A axial',
-    'SF-1206F500 (5 A)': 'Fuse 5A fast 1206', 'ATO 5A': 'ATO blade fuse holder + 5A fuse',
+    'SF-1206F500 (5 A)': 'Fuse 5A fast 1206', 'ATO 5A': 'ATO blade fuse holder (5A fuse: separate line)',
     'L78M05ABDT (-40 C)': '5V regulator L78M05ABDT', 'L7805': '5V regulator L7805ABV',
     'JMP 5V': 'Jumper header 1x2 (5V)', 'JMP 12V OUT': 'Jumper header 1x2 (12V OUT)',
     'JMP MOTOR': 'Jumper header 1x2 (MOTOR)', 'JMP 5V PIC': 'Jumper header 1x2 (5V PIC)',
@@ -74,7 +74,7 @@ EN = {
     '1N4148W': 'Switching diode 1N4148W', '1N4148': 'Switching diode 1N4148',
     'SMAJ18CA': 'TVS diode SMAJ18CA bidirectional', 'P4KE22CA': 'TVS diode P4KE22CA bidirectional',
     'SMAJ6.0A': 'TVS diode SMAJ6.0A unidirectional', 'P6KE6.8A': 'TVS diode P6KE6.8A unidirectional',
-    'SMBJ18A': 'TVS diode SMBJ18A unidirectional', 'P6KE18A': 'TVS diode P6KE18A unidirectional',
+    'SMBJ18A': 'TVS diode SMBJ18A unidirectional', 'P6KE22A': 'TVS diode P6KE22A unidirectional',
     '2N7002': 'N-MOSFET 2N7002', '2N7000': 'N-MOSFET 2N7000',
     'LM2902D': 'Quad op-amp LM2902', 'LM2902N': 'Quad op-amp LM2902',
     '74HC14D': 'Hex Schmitt inverter 74HC14', '74HC14': 'Hex Schmitt inverter 74HC14',
@@ -117,13 +117,12 @@ JACKS = {
 LCSC.update({
     **JACKS,
     'UART 5V': ('', 'Amphenol 95293-401A04LF 1x4 SMD pin header'),
-    'ALT/AZ': ('', 'Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132447, see ASSEMBLY_NOTES item 4)'),
+    'ALT/AZ': ('', 'Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132448, see ASSEMBLY_NOTES item 4)'),
     'ICSP': ('C178297', 'Amphenol 95293-401A06LF 1x6 SMD pin header'),
 })
 NO_PART = ('TestPoint', 'MountingHole', 'SolderJumper')     # bare copper pads
 
 # THT board: value from netlist.py -> (LCSC or '' when PCBWay buys by manufacturer part, manufacturer part and description)
-SHUNT = '2.54mm jumper shunt e.g. LCSC C132447'
 LCSC_THT = {
     '10k': ('C57436', 'UNI-ROYAL MFR0W4F1002A50 0.25W 1%'), '1k': ('C57435', 'UNI-ROYAL MFR0W4F1001A50 0.25W 1%'),
     '4k7': ('C57204', 'UNI-ROYAL MFR0W4F4701A50 0.25W 1%'), '220R': ('C57439', 'UNI-ROYAL MFR0W4F2200A50 0.25W 1%'),
@@ -131,14 +130,14 @@ LCSC_THT = {
     '47k': ('C410613', 'TyoHM RN1/4W-47K 0.25W 1%'), '100k': ('C119369', 'CCO MF1/4W-100K 0.25W 1%'),
     '100n': ('C84772', 'FH CT4-0805B104K500F3 X7R 50V P5.08'), '100n/50V': ('C84772', 'FH CT4-0805B104K500F3 X7R 50V P5.08'),
     '1n': ('C5632431', 'KNSCHA 178MU0007 1nF X7R 50V P5.08'),
-    '22p': ('', 'KEMET C315C220J5G5TA 22pF 50V C0G radial P5.08'),
+    '22p': ('', 'KEMET C322C220J2G5TA 22pF 200V C0G radial P5.08'),
     '10u/50V X7R': ('', 'TDK FG20X7R1H106KRT06 10uF 50V X7R radial P5.0, -55..125C (Digi-Key)'),
     '10u/50V': ('C46867109', 'Econd 10UF50VC110GL 10uF 50V 5x11 P2.0 -40..105C'),
     '100u/50V': ('C116229', 'Nichicon UHE1H101MPD 100uF 50V 8x11.5 P3.5 -40..105C'),
     '20MHz': ('C2842311', 'HCI X49ST2-20.000-F20JGDT HC-49S 20pF -40..85C'),
     '1N4007': ('C2457', 'MDD 1N4007G DO-41'), '1N4148': ('C258182', 'onsemi 1N4148 DO-35'),
     '1N5822': ('C2476', 'MDD 1N5822 DO-201AD'), 'BAT85': ('C134301', 'Nexperia BAT85,133 DO-34'),
-    'P6KE18A': ('C1975053', 'Vishay P6KE18A-E3/54 DO-15'), 'P6KE6.8A': ('C409413', 'Littelfuse P6KE6.8A DO-15'),
+    'P6KE22A': ('C1974964', 'Littelfuse P6KE22A DO-15'), 'P6KE6.8A': ('C409413', 'Littelfuse P6KE6.8A DO-15'),
     'P4KE22CA': ('C3718430', 'DIOTEC P4KE22CA bidirectional 400W DO-15'),
     '2N7000': ('C9114', 'JSCJ 2N7000 TO-92'), 'L7805': ('C16807', 'ST L7805ABV TO-220 -40..125C'),
     'axial ferrite': ('C42381113', 'ZE ZER6H-6*10-2.5T 600R@100MHz 3A, 6-hole bead D6xL10 axial'),
@@ -149,25 +148,38 @@ LCSC_THT = {
     'MF-R010 (0,1 A)': ('C89660', 'Bourns MF-R010 PTC 0.1A 60V'), 'MF-R020 (0,2 A)': ('', 'Bourns MF-R020 PTC 0.2A 60V radial'),
     'MF-R050 (0,5 A)': ('C208476', 'Bourns MF-R050 PTC 0.5A 60V'), 'MF-R075 (0,75 A)': ('C208478', 'Bourns MF-R075 PTC 0.75A 60V'),
     'MF-R160 (1,6 A)': ('C208483', 'Bourns MF-R160 PTC 1.6A 30V'), 'MF-R185 (1,85 A)': ('', 'Bourns MF-R185 PTC 1.85A 30V radial'),
-    'ATO 5A': ('C207061', 'Littelfuse 178.6165.0002 ATO fuse holder + fuse Littelfuse 0287005.PXCN (ATO blade 5A)'),
+    'ATO 5A': ('C207061', 'Littelfuse 178.6165.0002 ATO fuse holder'),
     'ON/OFF': ('C131337', 'JST B2B-PH-K-S(LF)(SN)'), 'MOTOR': ('C131339', 'JST B3B-PH-K-S(LF)(SN)'),
     'MOTOR-IR': ('C131334', 'JST B4B-PH-K-S(LF)(SN)'), 'AXIS-IR': ('C131334', 'JST B4B-PH-K-S(LF)(SN)'),
     'ICSP': ('C37208', 'BOOMELE 2.54-1x6P 1x6 pin header straight'),
     'UART 5V': ('C124378', 'Ckmtw B-2100S04P-A110 1x4 pin header straight'),
-    'ALT/AZ': ('C49257', f'BOOMELE 2.54-1*3P 1x3 pin header straight + {SHUNT}'),
+    'ALT/AZ': ('C49257', 'BOOMELE 2.54-1*3P 1x3 pin header straight'),
     'P4 JP1-JP3': ('C65114', 'BOOMELE 2.54-2*3P 2x3 pin header straight (shunts only where a P4 jumper is wanted)'),
     # integrated circuits: PCBWay solders the socket and inserts the chip (the PIC blank, programmed by the owner)
-    'PIC16F886-I/SP': ('C46335', 'Microchip PIC16F886-I/SP (blank) in DIP-28 socket XFCN IC254V-12-28-0743 (LCSC C2874014)'),
-    'L293D': ('C12340', 'ST L293D in DIP-16 socket XFCN IC254V-12-16-0743 (LCSC C2874010)'),
-    'LM2902N': ('C163647', 'TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)'),
-    '74HC14': ('C2907', 'TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)'),
+    'PIC16F886-I/SP': ('C46335', 'Microchip PIC16F886-I/SP (blank)'),
+    'L293D': ('C12340', 'ST L293D'),
+    'LM2902N': ('C163647', 'TI LM2902KN (LM2902 pinout, -40..125C)'),
+    '74HC14': ('C2907', 'TI SN74HC14N'),
     **JACKS,
 }
+# THT parts that need something PCBWay buys on its own BOM line (a part named only in a description gets missed):
+# value -> [(accessory name, LCSC, manufacturer part and description)]. The line carries the designators of its parts.
+ACCESSORY_FOOTPRINT = 'none (accessory)'
+DIP14_SOCKET = ('IC socket DIP-14', 'C2874009', 'XFCN IC254V-12-14-0743 DIP-14 IC socket 7.62mm')
+ACCESSORIES_THT = {
+    'PIC16F886-I/SP': [('IC socket DIP-28', 'C2874014', 'XFCN IC254V-12-28-0743 DIP-28 IC socket 7.62mm')],
+    'L293D': [('IC socket DIP-16', 'C2874010', 'XFCN IC254V-12-16-0743 DIP-16 IC socket 7.62mm')],
+    'LM2902N': [DIP14_SOCKET],
+    '74HC14': [DIP14_SOCKET],
+    'ATO 5A': [('ATO blade fuse 5A', '', 'Littelfuse 0287005.PXCN ATO blade fuse 5A')],
+    'ALT/AZ': [('Jumper shunt 2.54mm', 'C132448', 'Ckmtw Z-207002P0-0000 2.54mm jumper shunt (one per board, see ASSEMBLY_NOTES item 5)')],
+}
+NO_ACCESSORIES = {}
 # THT parts whose number or parameters could not be confirmed on 2026-12-16 (listed in the order notes)
 FERRITE_DOUBT = 'ZE datasheet unreadable: lead diameter and DC resistance unknown; rated -25..85 C'
 STRAIGHT_PINS_DOUBT = 'the LCSC page does not say straight or right-angle: straight pins are needed'
 NOT_CHECKED_THT = {
-    '22p': 'the former LCSC C123150 (TORCH) is gone; the KEMET part was not looked up',
+    '22p': 'not looked up on LCSC (the former C123150 is gone); the KEMET part has 5.08 mm leads (RS listing)',
     'MF-R020 (0,2 A)': 'not found on LCSC (exists in the Bourns MF-R datasheet)',
     'MF-R185 (1,85 A)': 'not found on LCSC (exists in the Bourns MF-R datasheet; MF-R200 does not exist)',
     'ATO 5A': 'the 5 A blade fuse is not on LCSC; any ATO (regular size, not mini) 5 A fuse fits',

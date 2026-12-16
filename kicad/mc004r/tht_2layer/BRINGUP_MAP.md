@@ -12,18 +12,18 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | TP3 | top | 34.1 | 64.5 | **GND** (net `GND`): ground |
 | TP4 | top | 61.6 | 129.6 | **GND** (net `GND`): ground |
 | TP5 | top | 54.6 | 72.5 | **TxRxD** (net `TXRX_BUS`): data line: about 5 V at rest |
-| TP6 | top | 65.1 | 103.0 | **RX** (net `RX_PIC`): PIC pin 18: same as TxRxD (through 100 kΩ) |
-| TP7 | top | 66.6 | 112.5 | **TX** (net `TX_PIC`): PIC pin 17: 5 V at rest, pulses while replying |
+| TP6 | top | 65.6 | 100.0 | **RX** (net `RX_PIC`): PIC pin 18: same as TxRxD (through 100 kΩ) |
+| TP7 | top | 61.6 | 112.5 | **TX** (net `TX_PIC`): PIC pin 17: 5 V at rest, pulses while replying |
 | TP8 | top | 23.1 | 127.0 | **MCLR** (net `MCLR`): about 4.7 V (0 V = PIC held in reset) |
-| TP9 | top | 61.6 | 112.5 | **EN** (net `MOT_EN`): RC0: 5 V when the motor is enabled |
-| TP10 | top | 69.1 | 129.6 | **PWM-A** (net `PWM_A`): RC2: PWM 19.5 kHz (direction A) |
-| TP11 | top | 56.6 | 112.5 | **PWM-B** (net `PWM_B`): RC1: PWM 19.5 kHz (direction B) |
+| TP9 | top | 56.6 | 112.5 | **EN** (net `MOT_EN`): RC0: 5 V when the motor is enabled |
+| TP10 | top | 76.6 | 117.0 | **PWM-A** (net `PWM_A`): RC2: PWM 19.5 kHz (direction A) |
+| TP11 | top | 61.6 | 107.5 | **PWM-B** (net `PWM_B`): RC1: PWM 19.5 kHz (direction B) |
 | TP12 | top | 135.6 | 62.5 | **ENC-RB2** (net `ENC_RB2`): axis encoder A (AXIS-IR 3): 0/5 V square wave while turning |
 | TP13 | top | 130.6 | 62.5 | **ENC-RB3** (net `ENC_RB3`): motor encoder B (MOTOR-IR 4): 0/5 V square wave while turning |
 | TP14 | top | 123.1 | 45.5 | **ENC-RB4** (net `ENC_RB4`): motor encoder A (MOTOR-IR 3): 0/5 V square wave while turning |
 | TP15 | top | 125.6 | 62.5 | **ENC-RB5** (net `ENC_RB5`): axis encoder B (AXIS-IR 4): 0/5 V square wave while turning |
 | TP16 | top | 81.6 | 66.0 | **VMOT** (net `VMOT`): 12 V at the L293 (after J14, F8, L2) |
-| TP17 | top | 96.6 | 134.6 | **RA5** (net `RA5_PAD`): PIC pin 7 through R89 1 kΩ; not connected anywhere else (see Fallbacks) |
+| TP17 | top | 22.6 | 90.0 | **RA5** (net `RA5_PAD`): PIC pin 7 through R89 1 kΩ; not connected anywhere else (see Fallbacks) |
 
 ## LEDs
 
@@ -54,17 +54,17 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | J14 | top | 100.5 | 74.5 | 12 V to the motor |
 | J15 | top | 5.5 | 76.5 | 12 V to the hand controller and the other board |
 | J16 | top | 115.0 | 119.5 | 5 V for the encoders and LM2902 (74HC14 stays powered) |
-| J17 | top | 33.5 | 121.0 | PIC 5 V (once cut, the PIC does not load the data line) |
+| J17 | top | 100.0 | 113.5 | PIC 5 V (once cut, the PIC does not load the data line) |
 
 ## Fallbacks: to correct a doubtful connection without a new board
 
 | Part | Side | X | Y | Description |
 |---|---|---|---|---|
-| D3 | top | 78.0 | 98.5 | the original transmit diode; fitted, in use only when JP5 is switched to it |
-| JP4 | top | 96.4 | 111.0 | ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), the other pad of the pair to the 74HC14 output (and its E LED). If the firmware counts a line wrongly: cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing |
+| D3 | top | 66.5 | 108.5 | the original transmit diode; fitted, in use only when JP5 is switched to it |
+| JP4 | top | 15.4 | 108.0 | ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), the other pad of the pair to the 74HC14 output (and its E LED). If the firmware counts a line wrongly: cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing |
 | JP5 | top | 64.5 | 95.0 | TX SEL, transmit path. Factory: middle pad (data line) bridged to the Q1 side = transmit through Q1. If the hand controller gets no answer: cut that bridge and solder the middle pad to the other outer pad = through D3, as on the original |
 | JP6 | top | 58.5 | 96.0 | RX BYP, receive path. Factory: open = RX through R50 100 kΩ. If replies are garbled: solder it = RX straight from the line, as on the original |
-| TP17 | top | 96.6 | 134.6 | RA5: pad for a wire, through R89 1 kΩ, if RA5 turns out to be connected on the original |
+| TP17 | top | 22.6 | 90.0 | RA5: pad for a wire, through R89 1 kΩ, if RA5 turns out to be connected on the original |
 
 ## Connectors
 

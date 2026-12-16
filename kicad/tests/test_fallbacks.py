@@ -34,8 +34,8 @@ class FallbacksOfABoard:
         self.assertEqual(selector['pins'], {'1': 'TX_Q1', '2': 'TXRX_BUS', '3': 'TX_D3'})
         self.assertEqual(part(self.parts, 'R77')['pins'], {'1': 'TX_Q1', '2': 'Q1_D'})
 
-    def test_d3_is_fitted_with_its_cathode_behind_r69(self):
-        self.assertEqual(part(self.parts, 'D3')['pins'], {'1': 'TX_SRC', '2': 'TX_D3'})
+    def test_d3_is_fitted_with_its_cathode_on_the_tx_pin_as_on_the_original(self):
+        self.assertEqual(part(self.parts, 'D3')['pins'], {'1': 'TX_PIC', '2': 'TX_D3'})
         self.assertEqual(part(self.parts, 'D3')['value'], self.d3_value)
         self.assertNotIn('D3', part_numbers.DNP)
         self.assertEqual(part(self.parts, 'R69')['pins'], {'1': 'TX_PIC', '2': 'TX_SRC'})

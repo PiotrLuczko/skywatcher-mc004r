@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/tht_2layer/mc004r_tht.kicad_pcb",
- "boardSha256": "684eb3faaf1b5d1734df80d0ea6503d4b20d8bee74417f5bd097554f67db39f9",
+ "boardSha256": "54c11ee08be69ca1ffdf85efdffa5e0c6c3924da06008c249cd184ca4154c632",
  "parts": [
   {
    "ref": "C1",
@@ -376,7 +376,7 @@
    "value": "1N4148",
    "isFitted": true,
    "pins": {
-    "1": "TX_SRC",
+    "1": "TX_PIC",
     "2": "TX_D3"
    }
   },
@@ -391,7 +391,7 @@
   },
   {
    "ref": "D4",
-   "value": "P6KE18A",
+   "value": "P6KE22A",
    "isFitted": true,
    "pins": {
     "1": "D12V",

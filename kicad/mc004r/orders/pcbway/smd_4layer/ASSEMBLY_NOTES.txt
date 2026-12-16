@@ -15,7 +15,7 @@ Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shu
    DO NOT SUBSTITUTE these three jacks without customer approval (send datasheet of the proposed part).
    The suffix X in PJ012-...X = any gold plating option. J7 = SMD header on the Bottom side.
 4. J9 (ALT/AZ) = 3-pin SMD header on the Bottom side (see assembly drawing for pin 1).
-   If standard 2.54 mm jumper shunts (e.g. LCSC C132447) are available: Board 1 shunt on pins 1-2 (label "ALT"),
+   If standard 2.54 mm jumper shunts (e.g. LCSC C132448) are available: Board 1 shunt on pins 1-2 (label "ALT"),
    Board 2 shunt on pins 2-3 (label "AZ"). If shunts are not stocked, leave J9 open (customer will fit the shunt).
    Solder jumpers J13-J17, JP4 (4 bridges) and JP5 are copper-bridged on the PCB (nothing to place, do not cut).
    JP1-JP3 and JP6 stay OPEN (no solder). D3 IS FITTED (it is in the BOM) even though JP5 does not use it at the factory.

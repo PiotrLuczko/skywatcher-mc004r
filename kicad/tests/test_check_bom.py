@@ -1,6 +1,14 @@
 import unittest
 
-from check_bom import mpn_value
+import part_numbers
+from check_bom import accessory_errors, mpn_value
+
+SOCKETED_PIC = [{'ref': 'U5', 'value': 'PIC16F886-I/SP', 'dnp': False}]
+PIC_SOCKET = {'PIC16F886-I/SP': [('IC socket DIP-28', 'C2874014', 'XFCN IC254V-12-28-0743 DIP-28 IC socket')]}
+
+
+def accessory_line(designators, value):
+    return {'Designator': designators, 'Value': value}
 
 
 class PartNumberValueTest(unittest.TestCase):
@@ -12,6 +20,30 @@ class PartNumberValueTest(unittest.TestCase):
 
     def test_part_number_without_an_encoded_value_is_not_checked(self):
         self.assertEqual(mpn_value('L7805ABV'), (None, None))
+
+
+class AccessoryLinesTest(unittest.TestCase):
+    def test_a_socketed_chip_without_its_socket_line_is_an_error(self):
+        self.assertEqual(accessory_errors([], SOCKETED_PIC, PIC_SOCKET), ['U5: no "IC socket DIP-28" line in the BOM'])
+
+    def test_a_socket_line_for_the_socketed_chip_passes(self):
+        self.assertEqual(accessory_errors([accessory_line('U5', 'IC socket DIP-28')], SOCKETED_PIC, PIC_SOCKET), [])
+
+    def test_an_accessory_line_without_the_part_that_needs_it_is_an_error(self):
+        errors = accessory_errors([accessory_line('U5,U6', 'IC socket DIP-28')], SOCKETED_PIC, PIC_SOCKET)
+        self.assertEqual(errors, ['U6: "IC socket DIP-28" line without a part that needs it'])
+
+
+class ThroughHoleAccessoriesTest(unittest.TestCase):
+    def test_every_accessory_line_names_its_manufacturer_first(self):
+        """The BOM takes Manufacturer and Mfr Part Number from the first two words of the description."""
+        for name, _, description in (a for lines in part_numbers.ACCESSORIES_THT.values() for a in lines):
+            with self.subTest(accessory=name):
+                self.assertFalse(any(c.isdigit() for c in description.split()[0]), description)
+
+    def test_pcbway_buys_a_socket_for_each_chip_the_blade_fuse_and_the_alt_az_shunt(self):
+        self.assertEqual(set(part_numbers.ACCESSORIES_THT),
+                         {'PIC16F886-I/SP', 'L293D', 'LM2902N', '74HC14', 'ATO 5A', 'ALT/AZ'})
 
 
 if __name__ == '__main__':

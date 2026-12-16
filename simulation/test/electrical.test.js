@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ElectricalSystem } from '../src/electrical.js';
-import { EncoderGain, telescopeBoards, withEncoderGain } from '../src/netlist.js';
+import {
+  EncoderGain, telescopeBoards, withCutBridges, withEncoderGain, withLinks,
+} from '../src/netlist.js';
 import { BOARD_DESIGNS, circuitFiles } from './helpers/project.js';
 
 /** The telescope powered up, with the processors holding all pins as inputs. */
@@ -16,6 +18,9 @@ function assertBetween(value, low, high, name) {
 }
 
 const illuminatedSensorAmperes = 0.001;
+const LAPTOP_ADAPTER_VOLTS = 19;
+/** A TTL input's guaranteed low; the original, diode D3 straight from the TX pin, gave about 0.7 V. */
+const ORIGINAL_LOW_LEVEL_LIMIT_VOLTS = 0.8;
 const encoderPaths = [['motorA', 'RB4'], ['motorB', 'RB3'], ['axisA', 'RB2'], ['axisB', 'RB5']];
 
 for (const design of BOARD_DESIGNS) {
@@ -35,6 +40,19 @@ for (const design of BOARD_DESIGNS) {
       else assertBetween(level, 4.5, 5.05, 'RA3');
     });
   }
+
+  test(`${design}: a 19 V supply (a laptop adapter) does not make the overvoltage TVS D4 conduct`, () => {
+    const system = new ElectricalSystem(telescopeBoards(parts));
+    system.setSupply({ volts: LAPTOP_ADAPTER_VOLTS, isSwitchOn: true });
+    assertBetween(Math.abs(system.amperes('ALT', 'D4')), 0, 0.001, 'D4 current');
+  });
+
+  test(`${design}: transmitting through D3 pulls the line as low as the original did`, () => {
+    const throughDiode = withLinks(withCutBridges(parts, 'JP5', [['1', '2']]), 'JP5', [['2', '3']]);
+    const system = poweredSystem(throughDiode);
+    system.inputs.ALT.pins.RC6.set(0);
+    assertBetween(system.voltage('ALT:TXRX_BUS'), 0, ORIGINAL_LOW_LEVEL_LIMIT_VOLTS, 'line while sending a zero');
+  });
 
   test(`${design}: the power switch cuts off both boards`, () => {
     const system = new ElectricalSystem(telescopeBoards(parts));

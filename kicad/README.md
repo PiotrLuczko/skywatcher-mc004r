@@ -126,7 +126,7 @@ Values of the SMD board; where the THT board differs, its value is in brackets.
 |---|---|
 | Short circuit, power from a car socket | F10 5 A fuse (THT: ATO blade fuse) + F1 PTC 2 A (THT: 1.85 A) (the PTC acts first; the current of the whole telescope flows through it) |
 | Reverse supply polarity | D1 SS34 (THT: 1N5822) at the input; the "IN" LED stays off |
-| Overvoltage on 12 V | D4 TVS 18 V (SMBJ18A; THT: P6KE18A) on the D12V rail (after switch J3, so it also protects the AZ board powered through RJ45 and trips F3 on reverse polarity at RJ45). A 19 V supply does **not** trigger the protection; at 24 V the diode sacrifices itself (short) and trips F1/F10 or F3 |
+| Overvoltage on 12 V | D4 TVS 18 V stand-off (SMBJ18A; THT: P6KE22A) on the D12V rail (after switch J3, so it also protects the AZ board powered through RJ45 and trips F3 on reverse polarity at RJ45). A 19 V supply does **not** trigger the protection; at 24 V the diode sacrifices itself (short) and trips F1/F10 or F3 |
 | Shorted regulator (12 V on 5 V) | D16 TVS 6 V (THT: 6.8 V): partial protection (until F1 trips the voltage can reach 8–10 V), the diode then needs replacing |
 | 5 V higher than the regulator input | D17 |
 | 12–15 V on the data or DROP line (badly plugged cable) | D5/D6 TVS 18 V (THT: 22 V) (do not conduct at battery voltage), R50/R51 100 kΩ to the PIC, Q1 60 V + R77, F2/F3 on the 12 V outputs |
@@ -156,7 +156,7 @@ the labels are on the silkscreen). Both boards have them; where they are: `BRING
 | Fallback | The doubt | Factory state | If it turns out wrong |
 |---|---|---|---|
 | JP4 (ENC SEL), 4 pairs | the encoder lines to RB2–RB5 are read from photos and the firmware; a few segments hide under the chips | 4 copper bridges: each 74HC14 output to the PIC pin marked next to it (RB2..RB5) | cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. In the emulator the firmware counts the position from the axis encoder (RB2, RB5): swapped RB2/RB5 count backwards, swapped RB3/RB4 change nothing |
-| JP5 (TX SEL) + D3 | transmitting through Q1 is new and untested on hardware | middle pad (data line) bridged to the Q1 side; D3 fitted but unused | cut that bridge and solder the middle pad to the other outer pad: transmitting through D3, as on the original. Then an unpowered PIC (J17 cut, F4 tripped) loads the data line through D3 again, as on the original |
+| JP5 (TX SEL) + D3 | transmitting through Q1 is new and untested on hardware | middle pad (data line) bridged to the Q1 side; D3 fitted but unused | cut that bridge and solder the middle pad to the other outer pad: transmitting through D3 straight from the TX pin, as on the original (a low level of about 0.7 V). Then, as on the original, an unpowered PIC (J17 cut, F4 tripped) loads the data line through D3 and 12 V on the line reaches the TX pin |
 | JP6 (RX BYP) | receiving through R50 100 kΩ is new | open: RX through R50 | solder it: RX straight from the line, as on the original |
 | R89 + TP17 (RA5) | the firmware drives RA5, the forum schematic leaves it unconnected | RA5 through R89 1 kΩ to the pad TP17 only | if RA5 turns out to be connected on the original, wire TP17 there |
 

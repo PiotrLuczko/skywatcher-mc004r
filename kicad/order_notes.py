@@ -59,7 +59,7 @@ Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shu
    DO NOT SUBSTITUTE these three jacks without customer approval (send datasheet of the proposed part).
    The suffix X in PJ012-...X = any gold plating option. J7 = SMD header on the Bottom side.
 4. J9 (ALT/AZ) = 3-pin SMD header on the Bottom side (see assembly drawing for pin 1).
-   If standard 2.54 mm jumper shunts (e.g. LCSC C132447) are available: Board 1 shunt on pins 1-2 (label "ALT"),
+   If standard 2.54 mm jumper shunts (e.g. LCSC C132448) are available: Board 1 shunt on pins 1-2 (label "ALT"),
    Board 2 shunt on pins 2-3 (label "AZ"). If shunts are not stocked, leave J9 open (customer will fit the shunt).
    Solder jumpers J13-J17, JP4 (4 bridges) and JP5 are copper-bridged on the PCB (nothing to place, do not cut).
    JP1-JP3 and JP6 stay OPEN (no solder). D3 IS FITTED (it is in the BOM) even though JP5 does not use it at the factory.
@@ -117,7 +117,8 @@ Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 - **Check the encoder path on the original board with a meter** (unpowered, connectors unplugged). I read the connections
   from photos, and a few segments are hidden under the chips. Every pair must have continuity: U5.23–U8.8, U5.24–U8.10,
   U5.25–U8.2, U5.26–U8.12, MOTOR-IR 3–U7.5, MOTOR-IR 4–U7.3, AXIS-IR 3–U7.12, AXIS-IR 4–U7.10,
-  U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. If any of them does not, do not order.
+  U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. A pair without continuity does not stop the order: note it and rewire JP4
+  on the new board (`kicad/README.md`, "Fallbacks").
 - Print `kicad/mc004r/smd_4layer/render/mc004r_smd4_print_1to1.pdf` at 100 % scale and lay it on the original
   board: mounting holes, jack centres, JST connectors.
 - PCBWay fits the jacks (J2: Same Sky/CUI **PJ-006A** 5.5/2.0 mm for a standard 5.5/2.1 mm plug, vertical, height 13.2 mm;
@@ -162,10 +163,10 @@ Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shu
    Jack HEIGHT and footprint are critical for the enclosure:
    DO NOT SUBSTITUTE these three jacks without customer approval (send datasheet of the proposed part).
    The suffix X in PJ012-...X = any gold plating option.
-4. ICs U5, U6, U7, U8 go in SOCKETS: solder the IC SOCKET (its part number is in the BOM Description), then INSERT
-   the IC, pin 1 to the notch on the silkscreen. U5 (PIC16F886-I/SP): fit BLANK (unprogrammed), no programming
+4. ICs U5, U6, U7, U8 go in SOCKETS: solder the IC SOCKET (its own BOM lines "IC socket DIP-..." with the same
+   designators), then INSERT the IC, pin 1 to the notch on the silkscreen. U5 (PIC16F886-I/SP): fit BLANK (unprogrammed), no programming
    service needed - customer programs it via J6.
-5. J9 (ALT/AZ) = 3-pin header with one 2.54 mm jumper shunt (in the BOM): Board 1 shunt on pins 1-2 (label "ALT"),
+5. J9 (ALT/AZ) = 3-pin header with one 2.54 mm jumper shunt (BOM line "Jumper shunt"): Board 1 shunt on pins 1-2 (label "ALT"),
    Board 2 shunt on pins 2-3 (label "AZ"). J8 (P4, 2x3 header): NO shunts.
    Solder jumpers J13-J17, JP4 (4 bridges) and JP5 are copper-bridged on the PCB (nothing to place, do not cut).
    JP6 stays OPEN (no solder). D3 IS FITTED (it is in the BOM) even though JP5 does not use it at the factory.
@@ -173,7 +174,7 @@ Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shu
    D1, D3, D4, D9, D15, D16, D17 (cathode band; D5, D6 are bidirectional), all LEDs (D10-D12, D18, D21-D30, short
    lead = cathode), electrolytic capacitors C3, C9 (+). C1 is a ceramic capacitor (not polarised).
    U1 (L7805, TO-220) lies flat on the board, tab down.
-7. F10 = ATO fuse holder: insert one 5 A ATO blade fuse (in the BOM row of F10).
+7. F10 = ATO fuse holder: insert one 5 A ATO blade fuse (BOM line "ATO blade fuse 5A").
 8. Test points TP*, mounting holes H1-H4: nothing to place.
 9. PCB: 2 layers, 1 oz copper, HASL lead-free. No conformal coating. Lead-free solder OK.
 10. DNP (do not populate): {dnp}. These pads stay EMPTY on purpose: the parts are not in the BOM or CPL and are
@@ -216,10 +217,15 @@ min hole 0.3 mm (vias), Solder mask green, Silkscreen white, Quantity 5 (PCB) / 
 
 ## Parts I could not confirm (check them in PCBWay's quote)
 {not_checked}
+## Frost
+U6 (ST L293D) is rated 0..70 C: in frost it may stop driving the motor. It sits in a socket, so a DIP-16 L293D with a wider
+range can replace it later; the other parts are rated to -40 C except the ferrite beads (-25 C) and the JST connectors (-25 C).
+
 ## Before you order
 - **Check the encoder path on the original board with a meter** (unpowered, connectors unplugged), as for the SMD board:
   every pair must have continuity: U5.23–U8.8, U5.24–U8.10, U5.25–U8.2, U5.26–U8.12, MOTOR-IR 3–U7.5, MOTOR-IR 4–U7.3,
-  AXIS-IR 3–U7.12, AXIS-IR 4–U7.10, U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. If any of them does not, do not order.
+  AXIS-IR 3–U7.12, AXIS-IR 4–U7.10, U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. A pair without continuity does not stop
+  the order: note it and rewire JP4 on the new board (`kicad/README.md`, "Fallbacks").
 - Print `kicad/mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf` at 100 % scale on A3 and plan the enclosure with it:
   mounting holes, jacks, JST connectors.
 - **Measure with a caliper on the original board the height of the DC jack above the laminate** (13.2 mm in the design)

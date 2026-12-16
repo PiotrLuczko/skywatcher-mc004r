@@ -36,6 +36,9 @@ class SmdVariantTest(unittest.TestCase):
     def test_smd_order_uses_the_smd_part_numbers(self):
         self.assertIs(VARIANTS['smd4'].part_numbers(), part_numbers.LCSC)
 
+    def test_smd_order_has_no_accessory_lines(self):
+        self.assertEqual(VARIANTS['smd4'].accessories(), {})
+
 
 class ThroughHoleVariantTest(unittest.TestCase):
     def test_tht_files_have_their_own_folder(self):
@@ -48,6 +51,9 @@ class ThroughHoleVariantTest(unittest.TestCase):
 
     def test_tht_order_uses_the_through_hole_part_numbers(self):
         self.assertIs(VARIANTS['tht'].part_numbers(), part_numbers.LCSC_THT)
+
+    def test_tht_order_buys_the_through_hole_accessories(self):
+        self.assertIs(VARIANTS['tht'].accessories(), part_numbers.ACCESSORIES_THT)
 
 
 if __name__ == '__main__':

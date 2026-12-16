@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/smd_4layer/mc004r_smd4.kicad_pcb",
- "boardSha256": "dede31f793849d07f9f9b678c052abdd7d4c2e14e70b17aa954a04dbe6fe1f4a",
+ "boardSha256": "6402585d704294e8ef13313b45faf1dc57a3f1bd0622aedba51ae403cef26fd3",
  "parts": [
   {
    "ref": "C1",
@@ -376,7 +376,7 @@
    "value": "1N4148W",
    "isFitted": true,
    "pins": {
-    "1": "TX_SRC",
+    "1": "TX_PIC",
     "2": "TX_D3"
    }
   },

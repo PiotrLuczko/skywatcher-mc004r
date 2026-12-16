@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks the parts list of each board's PCBWay package: every board part exactly once, BOM = CPL,
-references -> values in the design, values encoded in the R/C part numbers.
+references -> values in the design, values encoded in the R/C part numbers, an accessory line (IC socket, blade fuse,
+jumper shunt) for every part that needs one and for no other.
 
 python3 check_bom.py [smd4|tht|all]   (default: every board in variants.py)
 """
@@ -40,8 +41,11 @@ def report(variant):
     expected = {p['ref'] for p in parts if not any(k in p['fp'] for k in J.NO_PART) and p['ref'] not in J.DNP}
     result = BomReport(design=len(expected))
     seen = []
-    rows = list(csv.DictReader(open(variant.order_directory / f'{variant.project}_BOM.csv')))
-    result.rows = len(rows)
+    all_rows = list(csv.DictReader(open(variant.order_directory / f'{variant.project}_BOM.csv')))
+    accessory_rows = [r for r in all_rows if r['Footprint'] == J.ACCESSORY_FOOTPRINT]
+    rows = [r for r in all_rows if r['Footprint'] != J.ACCESSORY_FOOTPRINT]
+    result.rows = len(all_rows)
+    result.errors += accessory_errors(accessory_rows, parts, variant.accessories())
     for r in rows:
         refs = r['Designator'].split(',')
         seen += refs
@@ -66,6 +70,15 @@ def report(variant):
     if set(seen) != expected: result.errors.append(f'BOM != design: missing {sorted(expected - set(seen))}, extra {sorted(set(seen) - expected)}')
     if sorted(cpl) != sorted(seen): result.errors.append(f'BOM != CPL: {sorted(set(seen) ^ set(cpl))}')
     return result
+
+
+def accessory_errors(rows, parts, accessories):
+    """Errors for missing or surplus accessory lines. rows: BOM lines of accessories (Designator, Value);
+    accessories: value -> [(accessory name, LCSC, description)]."""
+    needed = {(p['ref'], name) for p in parts if not p.get('dnp') for name, _, _ in accessories.get(p['value'], [])}
+    listed = {(ref, r['Value']) for r in rows for ref in r['Designator'].split(',')}
+    return ([f'{ref}: no "{name}" line in the BOM' for ref, name in sorted(needed - listed)]
+            + [f'{ref}: "{name}" line without a part that needs it' for ref, name in sorted(listed - needed)])
 
 
 def ohms(v):           # '4k7' -> 4700, '220R' -> 220, '10k' -> 10000
