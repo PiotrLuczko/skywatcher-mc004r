@@ -21,6 +21,19 @@ class PartNumberValueTest(unittest.TestCase):
     def test_part_number_without_an_encoded_value_is_not_checked(self):
         self.assertEqual(mpn_value('L7805ABV'), (None, None))
 
+    def test_through_hole_resistor_values_written_out_in_the_part_number(self):
+        for mpn, ohms in (('MF1/4W-100K', 100_000), ('RN1/4W-47K', 47_000), ('MFR-25JT-52-2K2', 2200)):
+            with self.subTest(mpn=mpn):
+                self.assertEqual(mpn_value(mpn), ('R', ohms))
+
+    def test_through_hole_capacitor_values_coded_in_the_part_number(self):
+        for mpn, farads in (('C322C220J2G5TA', 22e-12), ('FG20X7R1H106KRT06', 10e-6), ('CT4-0805B104K500F3', 100e-9),
+                            ('UHE1H101MPD', 100e-6), ('10UF50VC110GL', 10e-6)):
+            with self.subTest(mpn=mpn):
+                kind, value = mpn_value(mpn)
+                self.assertEqual(kind, 'C')
+                self.assertAlmostEqual(value, farads, delta=farads * 1e-9)
+
 
 class AccessoryLinesTest(unittest.TestCase):
     def test_a_socketed_chip_without_its_socket_line_is_an_error(self):

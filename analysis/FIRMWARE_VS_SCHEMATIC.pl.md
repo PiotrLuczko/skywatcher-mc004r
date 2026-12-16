@@ -70,7 +70,8 @@ kolejność decyduje o kierunku liczenia. Przy połączeniach ze schematu każda
 różnych enkoderów i liczniki nie działają.
 
 Ścieżki oryginału (MC004 Rev F, zdjęcia `forum-stargazerslounge-351363/images/1835532080_mc004front.jpg`
-i `1406116967_mc004back.jpg`, porównane z własnymi `Teleskop/IMG_1088.JPG`, `IMG_1094.JPG`, `IMG_9617.JPG`):
+i `1406116967_mc004back.jpg`, porównane z własnymi IMG_1088 i IMG_1094 (spoza repozytorium) oraz
+`photos/Photos-1-001/IMG_9617.JPG`):
 
 | Czujnik | LM324 (U7) | 74HC14 (U8) | PIC na oryginale | PIC na schemacie z forum |
 |---|---|---|---|---|
@@ -88,8 +89,8 @@ R5, R6, R7, R11 oraz C18 są na oryginalnych płytkach nieobsadzone.
 **Wzmocnienie (drugi błąd schematu w tej sekcji, poprawiony w projekcie 2026-12-13).** Każdy kanał LM324 jest na
 oryginale wzmacniaczem nieodwracającym ×11: 10k z wyjścia na wejście (−) (R32, R38, R35, R41) i 1k z wejścia (−) do
 masy (R31, R37, R34, R40). Schemat z forum ma ten 1k z wyjścia do masy, co daje wzmocnienie 1. Widać to na zdjęciach
-trzech płytek z forum i obu płytek tego teleskopu (`Teleskop/IMG_2355.JPG`, `Teleskop/IMG_1088.JPG`,
-`Teleskop/IMG_1094.JPG`, `photos/IMG_9220.JPG`, `Teleskop/IMG_20220823_115008.jpg`). Czujnik enkodera nie ma
+trzech płytek z forum i obu płytek tego teleskopu (`photos/IMG_9220.JPG`, `photos/IMG_20220823_115008.jpg` oraz
+IMG_2355, IMG_1088, IMG_1094 spoza repozytorium). Czujnik enkodera nie ma
 własnego wzmacniacza (tylko LED, rezystor i podwójny fototranzystor). W emulatorze (`../simulation/`) 74HC14 przełącza
 się przy ok. 0,25 mA prądu czujnika z wzmocnieniem 11, a przy wzmocnieniu 1 dopiero przy ok. 2,8 mA. Prąd
 prawdziwego czujnika nie jest zmierzony.

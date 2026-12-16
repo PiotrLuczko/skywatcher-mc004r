@@ -1,4 +1,4 @@
 (version 1)
 (rule "pads of one part"
-  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent.Reference == B.Parent.Reference")
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('JP5') && B.memberOfFootprint('JP5')) || (A.memberOfFootprint('JP6') && B.memberOfFootprint('JP6')) || (A.memberOfFootprint('C3') && B.memberOfFootprint('C3')))")
   (constraint clearance (min 0.2mm)))

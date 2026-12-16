@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/tht_2layer/mc004r_tht.kicad_pcb",
- "boardSha256": "54c11ee08be69ca1ffdf85efdffa5e0c6c3924da06008c249cd184ca4154c632",
+ "boardSha256": "214af55193a27998c03f3aa42f482136bdc293d677ff4b0a59a2e44f825a8753",
  "parts": [
   {
    "ref": "C1",

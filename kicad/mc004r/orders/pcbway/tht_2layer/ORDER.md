@@ -29,7 +29,7 @@ into sockets, so you can swap them yourself. On arrival only programming the PIC
 
 ## Board parameters
 Layers **2**, 150 x 166 mm, FR-4, **1.6 mm**, Surface finish **HASL lead free**, Copper **1 oz**,
-Min track/spacing 6/6 mil (on the board: tracks from 0.3 mm, gaps from 0.2 mm inside the solder jumpers),
+Min track/spacing 6/6 mil (on the board: tracks from 0.2 mm, gaps from 0.2 mm inside JP5, JP6 and C3),
 min hole 0.3 mm (vias), Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 
 ## Parts I could not confirm (check them in PCBWay's quote)
@@ -49,10 +49,12 @@ U6 (ST L293D) is rated 0..70 C: in frost it may stop driving the motor. It sits 
 range can replace it later; the other parts are rated to -40 C except the ferrite beads (-25 C) and the JST connectors (-25 C).
 
 ## Before you order
-- **Check the encoder path on the original board with a meter** (unpowered, connectors unplugged), as for the SMD board:
-  every pair must have continuity: U5.23–U8.8, U5.24–U8.10, U5.25–U8.2, U5.26–U8.12, MOTOR-IR 3–U7.5, MOTOR-IR 4–U7.3,
-  AXIS-IR 3–U7.12, AXIS-IR 4–U7.10, U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9. A pair without continuity does not stop
-  the order: note it and rewire JP4 on the new board (`kicad/README.md`, "Fallbacks").
+- **Check the encoder path on the original board with a meter** (unpowered, connectors unplugged). I read the connections
+  from photos, and a few segments are hidden under the chips. Every pair must have continuity:
+  U5.23–U8.8, U5.24–U8.10, U5.25–U8.2, U5.26–U8.12, MOTOR-IR 3–U7.5, MOTOR-IR 4–U7.3,
+  AXIS-IR 3–U7.12, AXIS-IR 4–U7.10, U7.1–U8.11, U7.7–U8.1, U7.8–U8.13, U7.14–U8.9.
+  A pair without continuity does not stop the order: note it and rewire JP4 on the new board (`kicad/README.md`,
+  "Fallbacks").
 - Print `kicad/mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf` at 100 % scale on A3 and plan the enclosure with it:
   mounting holes, jacks, JST connectors.
 - **Measure with a caliper on the original board the height of the DC jack above the laminate** (13.2 mm in the design)
@@ -64,10 +66,13 @@ range can replace it later; the other parts are rated to -40 C except the ferrit
 - PCBWay checks the files and the BOM (1-2 days) and may propose substitutes. Resistors, capacitors, LEDs, ferrites:
   accept. ICs, U1, diodes, fuses, connectors, jacks: send me the proposal before accepting.
 - If they ask about the rotation/polarity of a part: the assembly drawing (PDF) applies, not the silkscreen.
+- The jacks J2, J4, J5 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept substitute jacks
+  without checking the drawing (height, pin spacing). I have not checked the availability of these parts.
 - Before the first power-up check the finished board with a meter: the DC jack centre pin = plus, no short
   12 V–GND, and which RJ12/RJ45 contacts are 12 V and GND (compare with the original board), before plugging in the hand controller.
 - Jumper J9 (ALT/AZ, removable): on pins 1-2 = ALT axis; on pins 2-3 (pin 3 is unused, only a place to park it) or
-  removed = AZ axis. J8 (P4) stays without shunts (as on the original boards; it selects the mount model).
+  removed = AZ axis. PCBWay fits it; check with a meter on arrival: on the ALT board pin 1 of header J9 has continuity
+  to ground. J8 (P4) stays without shunts (as on the original boards; it selects the mount model).
 - The solder jumpers JP4, JP5, JP6 are set at the factory as the design expects; `kicad/mc004r/tht_2layer/BRINGUP_MAP.md`
   says when and how to change them.
 

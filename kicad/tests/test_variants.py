@@ -36,8 +36,8 @@ class SmdVariantTest(unittest.TestCase):
     def test_smd_order_uses_the_smd_part_numbers(self):
         self.assertIs(VARIANTS['smd4'].part_numbers(), part_numbers.LCSC)
 
-    def test_smd_order_has_no_accessory_lines(self):
-        self.assertEqual(VARIANTS['smd4'].accessories(), {})
+    def test_smd_order_buys_the_alt_az_shunt_on_its_own_line(self):
+        self.assertEqual(set(VARIANTS['smd4'].accessories()), {'ALT/AZ'})
 
 
 class ThroughHoleVariantTest(unittest.TestCase):

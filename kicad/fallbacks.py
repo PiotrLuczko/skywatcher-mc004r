@@ -7,6 +7,9 @@ Each is set at the factory to what the design takes as right (README.md, "Fallba
 - JP6, receive bypass: open = through R50 100 kΩ; soldered = straight, as on the original,
 - R89 + TP17: RA5, which the firmware drives but the forum schematic leaves unconnected, brought out to a pad.
 """
+import math
+from typing import NamedTuple
+
 import part_numbers
 
 ENCODER_PINS = ('RB2', 'RB3', 'RB4', 'RB5')
@@ -45,8 +48,32 @@ def factory_state_errors(parts, unfitted=part_numbers.DNP):
 
 # silkscreen labels next to the fallbacks; fix_silk never hides them (the bring-up map gives each label with its position)
 LABELS = {'JP4': 'ENC SEL', 'JP5': 'TX SEL', 'JP6': 'RX BYP', 'TP17': 'RA5'}
+# fix_silk may move a fallback label up to 6 mm from its place under the part; further away it could name another part
+LABEL_REACH = 8.0
 
 
-def hidden_labels(silk_texts):
-    """The fallback labels missing from the silkscreen, given the texts on it."""
-    return [f'{ref} label "{label}"' for ref, label in LABELS.items() if label not in silk_texts]
+class SilkText(NamedTuple):
+    text: str
+    side: str           # 'F' or 'B'
+    x: float            # centre, mm
+    y: float
+
+
+class PartBox(NamedTuple):
+    side: str
+    x0: float           # courtyard, mm
+    y0: float
+    x1: float
+    y1: float
+
+
+def misplaced_labels(silk_texts: list[SilkText], part_boxes: dict[str, PartBox]) -> list[str]:
+    """The fallback labels that are not on the silkscreen within LABEL_REACH of their part, on its side of the board."""
+    return [f'{ref} label "{label}"' for ref, label in LABELS.items()
+            if not any(text.text == label and is_next_to(text, part_boxes[ref]) for text in silk_texts)]
+
+
+def is_next_to(text: SilkText, box: PartBox) -> bool:
+    outside_x = max(box.x0 - text.x, 0.0, text.x - box.x1)
+    outside_y = max(box.y0 - text.y, 0.0, text.y - box.y1)
+    return text.side == box.side and math.hypot(outside_x, outside_y) <= LABEL_REACH

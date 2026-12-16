@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "kicad/mc004r/smd_4layer/mc004r_smd4.kicad_sch")
-    (date "2026-12-16T03:09:11+0100")
+    (date "2026-12-16T07:05:49+0100")
     (tool "Eeschema 9.0.9-9.0.9~ubuntu24.04.1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -1401,14 +1401,14 @@
       (description "ALT/AZ: 1x3 header with a removable jumper. Jumper on pins 1-2 = RA3 low = axis 2 = ALT; jumper on pins 2-3 (pin 3 unused, a place to park it) or removed = axis 1 = AZ")
       (fields
         (field (name "LCSC"))
-        (field (name "MPN") "Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132448, see ASSEMBLY_NOTES item 4)")
+        (field (name "MPN") "Amphenol 95293-401A03LF 1x3 SMD pin header")
         (field (name "Assembly") "PCBWay")
         (field (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Right")
         (field (name "Datasheet"))
         (field (name "Description") "ALT/AZ: 1x3 header with a removable jumper. Jumper on pins 1-2 = RA3 low = axis 2 = ALT; jumper on pins 2-3 (pin 3 unused, a place to park it) or removed = axis 1 = AZ"))
       (libsource (lib "Connector_Generic") (part "Conn_01x03") (description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"))
       (property (name "LCSC") (value ""))
-      (property (name "MPN") (value "Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132448, see ASSEMBLY_NOTES item 4)"))
+      (property (name "MPN") (value "Amphenol 95293-401A03LF 1x3 SMD pin header"))
       (property (name "Assembly") (value "PCBWay"))
       (property (name "Sheetname") (value ""))
       (property (name "Sheetfile") (value "mc004r_smd4.kicad_sch"))

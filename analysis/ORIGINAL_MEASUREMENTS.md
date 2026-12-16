@@ -21,7 +21,8 @@ too small.
 
 ## Part positions
 
-Photos `Teleskop/IMG_1088`, `IMG_1094` (solder side) and `IMG_9617` (empty RJ12 pads) straightened to the outline
+Photos IMG_1088, IMG_1094 (solder side, not in this repository) and `photos/Photos-1-001/IMG_9617` (empty RJ12 pads)
+straightened to the outline
 63.81 × 53.34 mm. Pads and holes are measured in the plane of the board, so the jack height does not distort the
 result. Scale check: SOIC 1.28 mm (should be 1.27), JST-PH 2.01 (2.00), RJ 2.54–2.57 (2.54). Accuracy about ±0.3 mm.
 

@@ -21053,7 +21053,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132448, see ASSEMBLY_NOTES item 4)"
+		(property "MPN" "Amphenol 95293-401A03LF 1x3 SMD pin header"
 			(at 421.64 477.52 0)
 			(effects
 				(font

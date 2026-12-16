@@ -117,7 +117,7 @@ JACKS = {
 LCSC.update({
     **JACKS,
     'UART 5V': ('', 'Amphenol 95293-401A04LF 1x4 SMD pin header'),
-    'ALT/AZ': ('', 'Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132448, see ASSEMBLY_NOTES item 4)'),
+    'ALT/AZ': ('', 'Amphenol 95293-401A03LF 1x3 SMD pin header'),
     'ICSP': ('C178297', 'Amphenol 95293-401A06LF 1x6 SMD pin header'),
 })
 NO_PART = ('TestPoint', 'MountingHole', 'SolderJumper')     # bare copper pads
@@ -166,15 +166,16 @@ LCSC_THT = {
 # value -> [(accessory name, LCSC, manufacturer part and description)]. The line carries the designators of its parts.
 ACCESSORY_FOOTPRINT = 'none (accessory)'
 DIP14_SOCKET = ('IC socket DIP-14', 'C2874009', 'XFCN IC254V-12-14-0743 DIP-14 IC socket 7.62mm')
+JUMPER_SHUNT = ('Jumper shunt 2.54mm', 'C132448', 'Ckmtw Z-207002P0-0000 2.54mm jumper shunt (one per board, see ASSEMBLY_NOTES)')
 ACCESSORIES_THT = {
     'PIC16F886-I/SP': [('IC socket DIP-28', 'C2874014', 'XFCN IC254V-12-28-0743 DIP-28 IC socket 7.62mm')],
     'L293D': [('IC socket DIP-16', 'C2874010', 'XFCN IC254V-12-16-0743 DIP-16 IC socket 7.62mm')],
     'LM2902N': [DIP14_SOCKET],
     '74HC14': [DIP14_SOCKET],
     'ATO 5A': [('ATO blade fuse 5A', '', 'Littelfuse 0287005.PXCN ATO blade fuse 5A')],
-    'ALT/AZ': [('Jumper shunt 2.54mm', 'C132448', 'Ckmtw Z-207002P0-0000 2.54mm jumper shunt (one per board, see ASSEMBLY_NOTES item 5)')],
+    'ALT/AZ': [JUMPER_SHUNT],
 }
-NO_ACCESSORIES = {}
+ACCESSORIES_SMD = {'ALT/AZ': [JUMPER_SHUNT]}
 # THT parts whose number or parameters could not be confirmed on 2026-12-16 (listed in the order notes)
 FERRITE_DOUBT = 'ZE datasheet unreadable: lead diameter and DC resistance unknown; rated -25..85 C'
 STRAIGHT_PINS_DOUBT = 'the LCSC page does not say straight or right-angle: straight pins are needed'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the KiCad schematic of a board from its parts list: python3 gen_sch.py [smd4] (see variants.py)
+"""Generates the KiCad schematic of a board from its parts list: python3 gen_sch.py [smd4|tht] (see variants.py)
 
 Every pin gets a net label (local label) exactly at its connection point; pins without a net
 get a no-connect marker. Symbols are taken from the KiCad libraries installed on the system
@@ -231,7 +231,6 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
         pro.write_text(json.dumps({'meta': {'filename': f'{PROJECT}.kicad_pro', 'version': 3}}, indent=2))
     print(f'OK: {len(parts)} parts, {sum(1 for i in items if i[0]=="label")} labels, '
           f'{sum(1 for i in items if i[0]=="no_connect")} NC')
-
 
 
 def write_library_tables(directory):

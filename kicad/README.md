@@ -7,7 +7,7 @@ bring-up aids. It has the same circuit logic and firmware (`MC004d.hex`) as the 
 (`netlist.py`) gives two boards; build either or both:
 
 - **SMD, 4 layers** (`mc004r/smd_4layer/`): the original's size, 63.8 × 53.3 mm, a drop-in replacement.
-- **THT, 2 layers** (`mc004r/tht_2layer/`): through-hole parts, 150 × 166 mm in labelled sections, the chips in
+- **THT, 2 layers** (`mc004r/tht_2layer/`): through-hole parts, 150 × 166 mm, the chips in
   sockets: easy to repair with a soldering iron, but it needs its own enclosure.
 
 The two identical boards of a telescope (ALT and AZ axis) differ only in the position of jumper J9.
@@ -73,23 +73,27 @@ not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
 - Dimensions as on the original (`orig.py`): holes 55.9 × 45.6 mm, centres of the DC / RJ45 / RJ12 jacks 15.0 / 31.95 /
   47.15 mm from the left edge, MOTOR on the top edge, PWR_SW on the left, MOTOR-IR and AXIS-IR on the right (viewed
   from the IC side).
-- Labels: only some references fit on the silkscreen (about 80 are hidden). All of them are on the assembly drawings
+- Labels: only some references fit on the silkscreen (about 90 are hidden: a text may not lie under the body of
+  another part, where it could not be read once the part is fitted). All of them are on the assembly drawings
   (`*_assembly_top/bottom.pdf`) and in `BRINGUP_MAP.md`.
 
 ## THT board
 
-- 2 layers, GND pour on both, 150 × 166 mm. The parts sit on the top in labelled sections: DIAGNOSTICS (the row of
-  LEDs with their names), MICROCONTROLLER, POWER, MOTOR, COMMS, ENCODERS. The jacks J2, J4, J5 are the same vertical
-  ones as on the SMD board, on the bottom; the JST-PH connectors stand on the top.
+- 2 layers, GND pour on both, 150 × 166 mm. The parts sit on the top; as on the SMD board there are no sections: a
+  part sits as close as possible to the pins it connects to. The diagnostic LEDs stand in one labelled row along the
+  top edge. The jacks J2, J4, J5 are the same vertical ones as on the SMD board, on the bottom, with their names
+  above them; the JST-PH connectors stand on the top.
 - Only through-hole parts: DIP chips in sockets (PCBWay inserts them, the PIC blank), axial resistors, standing
   3 A ferrite beads, Bourns MF-R polymer fuses (footprints sized to the bodies), a 5 A ATO blade fuse F10 in a holder,
   the L7805 lying flat, C1 a radial X7R ceramic.
 - The power jumpers J13–J17 are copper-bridged pads with 2.54 mm holes: cut the bridge to disconnect, the holes take
   a wire or a header with a shunt. P4 (JP1–JP3 on the SMD board) is J8, a 2×3 header without shunts.
-- Tracks: signals 0.3–0.4 mm, 5 V 0.6 mm, 12 V / motor 1.0 mm. The pads of one part may be 0.2 mm apart (the solder
-  jumpers' own gap): a custom DRC rule in `mc004r_tht.kicad_dru`.
-- The silkscreen has every reference except TP13, and the jumper labels except "JMP 12V OUT" at J15 (no room); all of
-  them are on the assembly drawings and in `BRINGUP_MAP.md`. The 1:1 print
+- Tracks: signals 0.4 mm (0.2–0.3 mm where they pass between pins), 5 V 0.6 mm, 12 V / motor 1.0 mm; where a 12 V
+  track passes between pins it narrows to 0.75 mm (about 14 cm in all, 6 short pieces down to 0.5–0.6 mm). The pads
+  of JP5, JP6 and C3 may be 0.2 mm apart (their own spacing): a custom DRC rule in `mc004r_tht.kicad_dru`, limited to
+  these three parts.
+- The silkscreen has every reference and every label except "ENC-RB2" at its test point (no room); all of them are
+  on the assembly drawings and in `BRINGUP_MAP.md`. No text lies under the body of another part. The 1:1 print
   (`mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf`) is on A3.
 
 ## Changes from the original
@@ -155,7 +159,7 @@ the labels are on the silkscreen). Both boards have them; where they are: `BRING
 
 | Fallback | The doubt | Factory state | If it turns out wrong |
 |---|---|---|---|
-| JP4 (ENC SEL), 4 pairs | the encoder lines to RB2–RB5 are read from photos and the firmware; a few segments hide under the chips | 4 copper bridges: each 74HC14 output to the PIC pin marked next to it (RB2..RB5) | cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. In the emulator the firmware counts the position from the axis encoder (RB2, RB5): swapped RB2/RB5 count backwards, swapped RB3/RB4 change nothing |
+| JP4 (ENC SEL), 4 pairs | the encoder lines to RB2–RB5 are read from photos and the firmware; a few segments hide under the chips | 4 copper bridges: each 74HC14 output (pad marked with its sensor: AX = AXIS-IR, MO = MOTOR-IR, A/B = pin 3/4) to the PIC pin marked next to it (RB2..RB5) | cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. In the emulator the firmware counts the position from the axis encoder (RB2, RB5): swapped RB2/RB5 count backwards, swapped RB3/RB4 change nothing |
 | JP5 (TX SEL) + D3 | transmitting through Q1 is new and untested on hardware | middle pad (data line) bridged to the Q1 side; D3 fitted but unused | cut that bridge and solder the middle pad to the other outer pad: transmitting through D3 straight from the TX pin, as on the original (a low level of about 0.7 V). Then, as on the original, an unpowered PIC (J17 cut, F4 tripped) loads the data line through D3 and 12 V on the line reaches the TX pin |
 | JP6 (RX BYP) | receiving through R50 100 kΩ is new | open: RX through R50 | solder it: RX straight from the line, as on the original |
 | R89 + TP17 (RA5) | the firmware drives RA5, the forum schematic leaves it unconnected | RA5 through R89 1 kΩ to the pad TP17 only | if RA5 turns out to be connected on the original, wire TP17 there |
@@ -180,7 +184,10 @@ swap)** and the ferrite beads (−25…85 °C). A conformal coating after assemb
 where: `mc004r/orders/UPLOAD_GUIDE.md`.
 PCBWay fits **everything**, including the jacks J2, J4, J5 and the UART header J7 (these four lines have no LCSC
 number and are bought by manufacturer part number; do not accept substitute jacks without checking the height and the
-pin spacing). `ORDER.md` has a "Before you order" checklist.
+pin spacing). What PCBWay buys for a part but does not solder as a part of its own has its own BOM line with the
+designators of the parts that need it: the J9 jumper shunt on both boards, on THT also the IC sockets and the 5 A blade
+fuse; `check_bom.py` checks that each one is there. `ASSEMBLY_NOTES.txt` is short (about 15 lines) on purpose, so
+the factory reads it to the end. `ORDER.md` has a "Before you order" checklist.
 J6/J7 on SMD: Amphenol 95293-401A06LF / -401A04LF SMD headers (footprint `…SMD_Pin1Right`, matching the
 manufacturer drawing). THT: PCBWay solders the IC sockets and inserts the chips; the parts whose numbers could not be
 confirmed (`NOT_CHECKED_THT` in `part_numbers.py`) are listed in its `ORDER.md`. The JLCPCB packages were retired on
@@ -190,8 +197,8 @@ confirmed (`NOT_CHECKED_THT` in `part_numbers.py`) are listed in its `ORDER.md`.
 
 1. **Height of the vertical jacks against the cover:** the pad layout and pin numbering of J2 (DC), J4 (RJ12),
    J5 (RJ45) and of connectors J10 (MOTOR: pin 1 = L13/OUT2 black, pin 3 = L12/OUT1 red), J11 and J12 are confirmed
-   from photos of both sides of the original boards (`Teleskop/IMG_1088..1094.JPG`,
-   `photos/Photos-1-001/IMG_9612..9618.JPG`). Before ordering, lay the 1:1 print on the original and measure with a
+   from photos of both sides of the original boards (`photos/Photos-1-001/IMG_9612..9618.JPG`, and IMG_1088..1094,
+   which are not in this repository). Before ordering, lay the 1:1 print on the original and measure with a
    caliper the height of the DC jack (13.2 mm on the PJ-006A, 2.0 mm pin for a 5.5/2.1 mm plug) and the mounting hole
    spacing. RJ jacks measured: 17.0 mm on the original, 16.4 mm on the PJ012.
 2. Values of C25, C26, C29, C30 (encoder filters, 1 nF assumed), C3, C12 (on the original the pads C18, C19, C20 at

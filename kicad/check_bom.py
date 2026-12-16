@@ -98,13 +98,24 @@ def code_val(code, digits):   # EIA: '1002' -> 100*10^2 ; '104' -> 10*10^4
     return int(sig) * 10 ** exp
 
 
+# part number patterns with the value in them: (kind, pattern, value of the first non-empty group)
+PICOFARAD_CODES = (r'CC0805KRX7R9BB(\d{3})|CL21[BC](\d{3})|CL31A(\d{3})|1210B(\d{3})'   # YAGEO, Samsung, SMD
+                   r'|C3\d\dC(\d{3})|FG\d\dX7R\d[A-Z](\d{3})|CT4-\d{4}B(\d{3})')      # KEMET, TDK, FH
+VALUE_PATTERNS = (
+    ('R', r'(?:0805W8F|MFR0W4F)(\d{4})', lambda code: code_val(code, 3)),        # UNI-ROYAL SMD 0805 / through-hole 0.25 W
+    ('R', r'(?:MF|RN)1/4W-(\d+[RKM]?\d*)$', lambda text: ohms(text.replace('K', 'k'))),     # CCO, TyoHM
+    ('R', r'MFR-25\w+-52-(\d+[RKM]\d*)$', lambda text: ohms(text.replace('K', 'k'))),      # YAGEO MFR-25
+    ('C', PICOFARAD_CODES, lambda code: code_val(code, 2) * 1e-12),
+    ('C', r'UHE\d[A-Z](\d{3})', lambda code: code_val(code, 2) * 1e-6),                    # Nichicon: coded in uF
+    ('C', r'^(\d+)UF\d+V', lambda microfarads: int(microfarads) * 1e-6),                   # Econd
+)
+
+
 def mpn_value(mpn):
-    m = re.search(r'(?:0805W8F|MFR0W4F)(\d{4})', mpn)      # UNI-ROYAL SMD 0805 / through-hole 0.25 W
-    if m: return 'R', code_val(m.group(1), 3)
-    m = re.search(r'CC0805KRX7R9BB(\d{3})|CL21[BC](\d{3})|CL31A(\d{3})|1210B(\d{3})', mpn)
-    if m:
-        c = next(g for g in m.groups() if g)
-        return 'C', code_val(c, 2) * 1e-12
+    for kind, pattern, value in VALUE_PATTERNS:
+        m = re.search(pattern, mpn)
+        if m:
+            return kind, value(next(g for g in m.groups() if g))
     return None, None
 
 

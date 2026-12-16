@@ -2,29 +2,30 @@
 """Tidies up the silkscreen on a finished, routed board; it does not touch the tracks.
 
   python3 fix_silk.py <file.kicad_pcb> [--min 0.8]
-  python3 fix_silk.py <file.kicad_pcb> --check     only checks that the fallback labels are on the silkscreen
+  python3 fix_silk.py <file.kicad_pcb> --check     only checks the silkscreen: every fallback label next to its part,
+                                                   no text under the body of another part
 
 - moves the parts of part outlines that stick out past the board (e.g. connectors over the edge) to the Fab layer,
 - keeps every reference (R12, U5...) and board text (ICSP, 5V...) where it is if it does not collide; otherwise looks for
   free space next to the part / nearby, shrinking the font down to --min mm; when that fails it hides it
-  (the reference stays on the Fab assembly layer and in the position file),
+  (the reference stays on the Fab assembly layer and in the position file); the body (courtyard) of another part on the
+  same side counts as taken: a text there would be hidden once the part is fitted,
 - except the fallback labels (fallbacks.LABELS): they are placed first, may turn by 90 degrees and move further away, and are
   never hidden; when one does not fit, the board is not saved and the script fails.
 """
-import gc, os, sys
+import gc, math, os, sys
 from collections import defaultdict
 from pathlib import Path
 import pcbnew
-from fallbacks import LABELS as FALLBACK_LABELS, hidden_labels
+from fallbacks import LABELS as FALLBACK_LABELS, PartBox, SilkText, misplaced_labels
 
 MM = pcbnew.FromMM
 TO = pcbnew.ToMM
 PAD_GAP = 0.15     # gap between text and pads (solder mask)
 SILK_GAP = 0.15    # gap between texts
 EDGE_GAP = 0.3     # from the board edge
-SECTION_TITLE_DROPS = (0, 0.25, 0.5)    # a section title not kept in place may move this far down, into its section
 CELL = 2.0
-SILK_LAYERS = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+SILK_SIDES = {pcbnew.F_SilkS: 'F', pcbnew.B_SilkS: 'B'}
 LABEL_RADII = (0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)     # mm from the original position, for board texts
 FALLBACK_LABEL_RADII = LABEL_RADII + (5.0, 6.0)
 
@@ -83,7 +84,7 @@ def main(pcb, min_size):
                ((r[0] + r[2]) / 2, r[1] - m), ((r[0] + r[2]) / 2, r[3] + m)]
         return all(outline.Contains(pcbnew.VECTOR2I(MM(x), MM(y))) for x, y in pts)
 
-    silk = {pcbnew.F_SilkS: 'F', pcbnew.B_SilkS: 'B'}
+    silk = SILK_SIDES
     grids = {'F': Grid(), 'B': Grid()}
     removed = 0
     padgrid = {'F': Grid(), 'B': Grid()}             # pads and holes: a part outline must not cover them
@@ -98,7 +99,6 @@ def main(pcb, min_size):
             if it.GetLayer() in silk and isinstance(it, pcbnew.PCB_SHAPE):
                 rs = seg_rects(it, 0)
                 if it.GetShape() == pcbnew.SHAPE_T_CIRCLE:      # circle: check the circumference, not the whole rectangle
-                    import math
                     c, rad = it.GetCenter(), TO(it.GetRadius())
                     rs = [(TO(c.x) + rad * math.cos(a) - 0.1, TO(c.y) + rad * math.sin(a) - 0.1,
                            TO(c.x) + rad * math.cos(a) + 0.1, TO(c.y) + rad * math.sin(a) + 0.1)
@@ -121,58 +121,16 @@ def main(pcb, min_size):
         if 'MountingHole' in fp.GetFPIDAsString():
             for side in 'FB':
                 grids[side].add(rect(fp.GetBoundingBox(), 0.2), ('hole', fp.GetReference()))
-    # board texts (section titles, labels) that do not collide with parts stay where they are,
-    # and the section lines are broken around them
+    bodies = body_grids(b)
+    # board texts (labels) that do not collide with parts stay where they are
     prekept = set()
     for d in b.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in silk:
             r = rect(d.GetBoundingBox(), 0.0)
             side = silk[d.GetLayer()]
-            if inside(r) and not grids[side].hit(r):
+            if inside(r) and not grids[side].hit(r) and not bodies[side].hit(r):
                 grids[side].add(rect(d.GetBoundingBox(), SILK_GAP), 'text')
                 prekept.add(d.m_Uuid.AsString())
-    # section lines: break them where they cross parts or other lines
-    secgrid = {'F': Grid(), 'B': Grid()}
-    cut = 0
-    for d in list(b.GetDrawings()):
-        if d.GetLayer() not in silk or not isinstance(d, pcbnew.PCB_SHAPE) or d.GetShape() != pcbnew.SHAPE_T_SEGMENT:
-            continue
-        side = silk[d.GetLayer()]
-        a0, a1 = d.GetStart(), d.GetEnd()
-        x0, y0, x1, y1 = TO(a0.x), TO(a0.y), TO(a1.x), TO(a1.y)
-        w = TO(d.GetWidth()) / 2
-        n = max(1, int(max(abs(x1 - x0), abs(y1 - y0)) / 0.25))
-        runs, cur = [], None
-        for i in range(n):
-            xa, ya = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n
-            xb, yb = x0 + (x1 - x0) * (i + 1) / n, y0 + (y1 - y0) * (i + 1) / n
-            r = (min(xa, xb) - w, min(ya, yb) - w, max(xa, xb) + w, max(ya, yb) + w)
-            free = not grids[side].hit(r) and not secgrid[side].hit(r) and inside(r, 0.0)
-            if free:
-                cur = [cur[0], (xb, yb)] if cur else [(xa, ya), (xb, yb)]
-            elif cur:
-                runs.append(cur); cur = None
-        if cur:
-            runs.append(cur)
-        runs = [rn for rn in runs if abs(rn[1][0] - rn[0][0]) + abs(rn[1][1] - rn[0][1]) >= 0.5]
-        if len(runs) == 1 and runs[0] == [(x0, y0), (x1, y1)]:
-            pass
-        else:
-            cut += 1
-            if not runs:
-                d.SetLayer(pcbnew.Dwgs_User)
-            for k, ((ax, ay), (bx, by)) in enumerate(runs):
-                s = d if k == 0 else pcbnew.PCB_SHAPE(b)
-                if k:
-                    s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetWidth(d.GetWidth()); s.SetLayer(d.GetLayer()); b.Add(s)
-                s.SetStart(pcbnew.VECTOR2I(MM(ax), MM(ay))); s.SetEnd(pcbnew.VECTOR2I(MM(bx), MM(by)))
-        for (ax, ay), (bx, by) in runs:
-            secgrid[side].add((min(ax, bx) - w - SILK_GAP, min(ay, by) - w - SILK_GAP,
-                               max(ax, bx) + w + SILK_GAP, max(ay, by) + w + SILK_GAP))
-    for side in 'FB':
-        for k, v in secgrid[side].cells.items():
-            grids[side].cells[k].extend(v)
-
     # 2) texts to place: part references and board texts
     items = []
     for fp in b.GetFootprints():
@@ -184,7 +142,7 @@ def main(pcb, min_size):
     for d in b.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in silk and d.m_Uuid.AsString() not in prekept:
             items.append(('txt', d, None))
-    # the fallback labels first (they must fit), then large texts (section titles), then the bigger parts
+    # the fallback labels first (they must fit), then large texts, then the bigger parts
     items.sort(key=lambda it: (not is_fallback_label(it[0], it[1]), it[0] != 'txt', -TO(it[1].GetTextHeight()),
                                -(it[2].GetArea() if it[2] else 0)))
 
@@ -193,7 +151,7 @@ def main(pcb, min_size):
 
     def ok(t, side, owner):
         r = bbox_of(t)
-        return inside(r) and not grids[side].hit(r)
+        return inside(r) and not grids[side].hit(r) and not bodies[side].hit(r, ignore=owner)
 
     moved = shrunk = hidden = 0
     unplaceable = []
@@ -231,9 +189,6 @@ def main(pcb, min_size):
                                   (cx0 - g - tw / 2, my + f * (cy1 - cy0)), (cx1 + g + tw / 2, my + f * (cy1 - cy0))]
                     for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
                         cands.append((mx + dx * ((cx1 - cx0) / 2 + g + tw / 2), my + dy * ((cy1 - cy0) / 2 + g + th / 2)))
-                elif TO(h0) >= 1.5:     # section title: along its section line, or a little lower, off the line
-                    for dx in [0] + [s * k * 0.5 for k in range(1, 81) for s in (1, -1)]:
-                        cands += [(x + dx, y + dy) for dy in SECTION_TITLE_DROPS]
                 else:
                     for rr in (FALLBACK_LABEL_RADII if is_fallback else LABEL_RADII):
                         for dx, dy in ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1)):
@@ -271,24 +226,71 @@ def main(pcb, min_size):
     if pro.exists():
         pro.write_text(pro.read_text().replace('"lib_footprint_mismatch": "warning"', '"lib_footprint_mismatch": "ignore"'))
     print(f'{pcb.name}: unchanged {kept}, moved {moved} (of which shrunk {shrunk}), '
-          f'hidden {hidden}, outline parts off the board -> Fab {removed}, section lines broken {cut}')
+          f'hidden {hidden}, outline parts off the board -> Fab {removed}')
 
 
 def is_fallback_label(kind, text):
     return kind == 'txt' and text.GetText() in FALLBACK_LABELS.values()
 
 
-def missing_fallback_labels(pcb):
-    """The fallback labels that are not on the silkscreen of the finished board."""
-    board = pcbnew.LoadBoard(str(pcb))
-    return hidden_labels({d.GetText() for d in board.GetDrawings()
-                         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in SILK_LAYERS})
+def body_grids(board):
+    """The courtyards of the parts on each side, tagged with their reference."""
+    bodies = {'F': Grid(), 'B': Grid()}
+    for fp in board.GetFootprints():
+        for side, courtyard in courtyards(fp):
+            bodies[side].add(rect(courtyard.BBox()), fp.GetReference())
+    return bodies
+
+
+def courtyards(fp):
+    for side, layer in (('F', pcbnew.F_CrtYd), ('B', pcbnew.B_CrtYd)):
+        courtyard = fp.GetCourtyard(layer)
+        if courtyard.OutlineCount():
+            yield side, courtyard
 
 
 def check(pcb):
-    missing = missing_fallback_labels(pcb)
-    print(f'{pcb.name}: fallback labels on the silkscreen: {", ".join(missing) + " MISSING" if missing else "all"}')
-    return not missing
+    board = pcbnew.LoadBoard(str(pcb))
+    misplaced = misplaced_labels(board_silk_texts(board), fallback_part_boxes(board))
+    covered = covered_texts(board)
+    print(f'{pcb.name}: fallback labels next to their parts: {", ".join(misplaced) + " MISPLACED" if misplaced else "all"}')
+    print(f'{pcb.name}: texts under the body of another part: {", ".join(covered) or "none"}')
+    return not misplaced and not covered
+
+
+def board_silk_texts(board):
+    return [SilkText(d.GetText(), SILK_SIDES[d.GetLayer()], *centre(d)) for d in board.GetDrawings()
+            if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in SILK_SIDES and d.IsVisible()]
+
+
+def fallback_part_boxes(board):
+    boxes = {}
+    for ref in FALLBACK_LABELS:
+        fp = board.FindFootprintByReference(ref)
+        side, courtyard = next(courtyards(fp))
+        boxes[ref] = PartBox(side, *rect(courtyard.BBox()))
+    return boxes
+
+
+def covered_texts(board):
+    """The visible silkscreen texts whose centre lies under the body (courtyard) of another part on their side."""
+    texts = [(None, d) for d in board.GetDrawings() if isinstance(d, pcbnew.PCB_TEXT)]
+    texts += [(fp.GetReference(), t) for fp in board.GetFootprints()
+              for t in [fp.Reference(), *fp.GraphicalItems()] if isinstance(t, pcbnew.PCB_TEXT)]
+    found = []
+    for owner, text in texts:
+        if text.GetLayer() not in SILK_SIDES or not text.IsVisible():
+            continue
+        point = text.GetBoundingBox().GetCenter()
+        found += [f'"{text.GetText()}" under {fp.GetReference()}' for fp in board.GetFootprints()
+                  for side, courtyard in courtyards(fp)
+                  if side == SILK_SIDES[text.GetLayer()] and fp.GetReference() != owner and courtyard.Contains(point)]
+    return found
+
+
+def centre(text):
+    point = text.GetBoundingBox().GetCenter()
+    return TO(point.x), TO(point.y)
 
 
 if __name__ == '__main__':

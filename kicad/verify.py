@@ -3,7 +3,7 @@
 the factory state of the fallbacks (fallbacks.py) and the encoder path from the connector to the PIC pin plus the gain of its amplifiers (against the original and the firmware,
 independently of the definition).
 
-Usage: python3 verify.py [smd4]   (a board key from variants.py; default smd4)
+Usage: python3 verify.py [smd4|tht]   (a board key from variants.py; default smd4)
 """
 import os, re, subprocess, sys
 from pathlib import Path

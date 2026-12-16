@@ -69,7 +69,8 @@ order sets the counting direction. With the schematic's connections each pair ge
 different encoders, and neither counter works.
 
 Tracks on the original (MC004 Rev F, photos `forum-stargazerslounge-351363/images/1835532080_mc004front.jpg`
-and `1406116967_mc004back.jpg`, compared with my own `Teleskop/IMG_1088.JPG`, `IMG_1094.JPG`, `IMG_9617.JPG`):
+and `1406116967_mc004back.jpg`, compared with my own IMG_1088 and IMG_1094 (not in this repository) and
+`photos/Photos-1-001/IMG_9617.JPG`):
 
 | Sensor | LM324 (U7) | 74HC14 (U8) | PIC on the original | PIC on the forum schematic |
 |---|---|---|---|---|
@@ -88,8 +89,8 @@ R5, R6, R7, R11 and C18 are unpopulated on the original boards.
 channel is a ×11 non-inverting amplifier: 10k from the output to the (−) input (R32, R38, R35, R41) and 1k from the
 (−) input to ground (R31, R37, R34, R40). The forum schematic has that 1k from the output to ground, which gives a gain
 of 1. This is visible on photos of three boards from the forum and of both boards of this telescope
-(`Teleskop/IMG_2355.JPG`, `Teleskop/IMG_1088.JPG`, `Teleskop/IMG_1094.JPG`, `photos/IMG_9220.JPG`,
-`Teleskop/IMG_20220823_115008.jpg`). The encoder sensor has no amplifier of its own (only an LED, a resistor and a dual
+(`photos/IMG_9220.JPG`, `photos/IMG_20220823_115008.jpg`, and IMG_2355, IMG_1088, IMG_1094, which are not in this
+repository). The encoder sensor has no amplifier of its own (only an LED, a resistor and a dual
 phototransistor). In the emulator (`../simulation/`) the 74HC14 switches at about 0.25 mA of sensor current with a gain
 of 11, and only at about 2.8 mA with a gain of 1. The current of the real sensor has not been measured.
 

@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-"""Variant D: 4-layer SMD board at the size of the original (mc004r/smd_4layer/). Run: python3 board_smd.py
-(variant C, 2 layers 75 x 65 mm, removed 2026-11-23; the [W H layers] arguments remain for experiments)
+"""SMD board: 4 layers at the size of the original (mc004r/smd_4layer/). Run: python3 board_smd.py
 
 Viewed from the component side; bottom edge = the edge with the jacks. RJ/DC jacks and right-angle JST-PH connectors on the bottom,
 at the edges as on the original (connector bodies stick out past the board). SMD parts on both sides.
 """
-import os, sys
-from pathlib import Path
+import os
 import pcbnew
-import netlist_smd as N
 import pcbgen
 import orig
 import fallbacks
+import led_labels
+from variants import VARIANTS
 
-BW, BH = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (orig.W, orig.H)
-LAYERS = int(sys.argv[3]) if len(sys.argv) > 3 else 4              # 4 copper layers (2 do not fit)
-VARIANT = 'smd' if LAYERS == 2 else 'smd_4layer'
-PROJECT = 'mc004r_smd' if LAYERS == 2 else 'mc004r_smd4'
-PARTS = N.PARTS if LAYERS == 2 else N.PARTS4
+VARIANT = VARIANTS['smd4']
+PARTS = VARIANT.parts()
+BW, BH = orig.W, orig.H
+LAYERS = 4                                        # 2 copper layers do not fit
 X0, HOLES, ORIG_L, ORIG_T = orig.frame(BW, BH)
 EDGE_IN = 2.0                                     # pin row of a right-angle connector from the board edge
 
@@ -40,9 +38,7 @@ def opening_rot_bottom(fpid, direction):
 
 
 fpid = {p['ref']: p['fp'] for p in PARTS}
-LEDS = [('D18', 'IN'), ('D10', '5V'), ('D11', 'COM'), ('D12', 'RC4'), ('D21', 'MOT'), ('D22', 'OUT'),
-        ('D23', 'PIC'), ('D24', 'ENC'), ('D25', 'M>'), ('D26', 'M<'), ('D27', 'E1'), ('D28', 'E2'),
-        ('D29', 'E3'), ('D30', 'E4')]
+LEDS = list(led_labels.SMD.items())
 LABELS = dict(LEDS)
 LABELS.update({p['ref']: p['value'] for p in PARTS if p['ref'].startswith('TP')})     # TP: signal name
 LABELS.update({'J13': '5V', 'J14': 'MOT', 'J15': 'OUT', 'J16': 'ENC', 'J17': 'PIC', 'J9': 'ALT/AZ', 'J6': 'ICSP',
@@ -51,18 +47,15 @@ LABELS.update(fallbacks.LABELS)
 REVISION_TEXT = 'MC004-R rev D'
 
 CFG = dict(
-    project=PROJECT, out=Path(__file__).parent / 'mc004r' / VARIANT / f'{PROJECT}.kicad_pcb', parts=PARTS, layers=LAYERS,
-    BW=BW, BH=BH, holes=HOLES, hole_keepout=float(os.environ.get('HOLEK', '3.6')), hole_copper_keepout=3.8, gap=0.5 if LAYERS == 2 else 0.4, section_margin=0.0, edge_margin=0.6,
-    allow_bottom=True, overflow=True, jacks=orig.jacks(BW, BH),
+    project=VARIANT.project, out=VARIANT.pcb, parts=PARTS, layers=LAYERS,
+    BW=BW, BH=BH, holes=HOLES, hole_keepout=float(os.environ.get('HOLEK', '3.6')), hole_copper_keepout=3.8, gap=0.4,
+    edge_margin=0.6, allow_bottom=True, jacks=orig.jacks(BW, BH),
     fixed_padc={
         'J10': (ORIG_L + orig.CONN['J10'][0], ORIG_T + EDGE_IN, opening_rot_bottom(fpid['J10'], 'up'), 'B'),
         'J3': (ORIG_L + EDGE_IN, ORIG_T + orig.CONN['J3'][1], opening_rot_bottom(fpid['J3'], 'left'), 'B'),
         'J11': (ORIG_L + orig.W - EDGE_IN, ORIG_T + orig.CONN['J11'][1], opening_rot_bottom(fpid['J11'], 'right'), 'B'),
         'J12': (ORIG_L + orig.W - EDGE_IN, ORIG_T + orig.CONN['J12'][1], opening_rot_bottom(fpid['J12'], 'right'), 'B'),
     },
-    fixed={'U5': (BW / 2 + 2, BH / 2 - 9, 90, 'F'), 'U6': (BW / 2 - 17, BH / 2 - 4, 90, 'F'),
-           'U7': (BW / 2 + 15, BH / 2 + 2, 0, 'F'), 'U8': (BW / 2 - 2, BH / 2 + 3, 90, 'F'),
-           'U1': (BW / 2 + 12, BH / 2 - 6, 0, 'B')},
     labels=LABELS, labels_no_space=('TP',),
     anchors={'C6': ('U5', '20'), 'C11': ('U6', '20'), 'C21': ('U7', '4'), 'C27': ('U8', '14'),
              'C22': ('J11', '1'), 'C23': ('J12', '1'), 'C2': ('U1', '1'), 'C3': ('U1', '3'), 'C4': ('U1', '3'),
@@ -70,8 +63,7 @@ CFG = dict(
              'L2': ('U6', '10'), 'D16': ('U1', '3'), 'D17': ('U1', '1'), 'J13': ('U1', '3'),
              'TP1': ('U1', '1'), 'TP2': ('U1', '3'), 'TP3': ('U1', '2'), 'TP4': ('U5', '19'), 'TP16': ('U6', '10'),
              'D10': ('U1', '3'), 'D21': ('U6', '10')},
-    sections={}, group_section={},
-    texts=[('MC004-R SMD', BW / 2, BH / 2 + 12, 1.0, 'F')],
+    texts=[(REVISION_TEXT, 37.0, 42.4, 1.0, 'F')],       # free strip under the JST pin rows (rev D placement)
     edge_keepout=0.4,
     rules={'track': 0.25, 'clearance': 0.2, 'via': 0.6, 'via_drill': 0.3, 'min_track': 0.15, 'min_clearance': 0.15,
            'power_clearance': 0.2, 'power_via': 0.8, 'power_via_drill': 0.4},
@@ -88,21 +80,19 @@ CFG = dict(
 # No sections (since 2026-11-26): a part goes as close as possible to the pins it connects to; top side first
 # (within REACH), only then the bottom. Shorter connections, fewer parts on the bottom (easier assembly).
 # LEDs, test points and solder jumpers on the top where possible (visible and reachable during bring-up).
-if LAYERS == 4:
-    CFG['reach'] = float(os.environ.get('REACH', '9'))
-    CFG['top_first'] = {r for r, _ in LEDS} | {p['ref'] for p in PARTS if p['ref'].startswith(('TP', 'JP'))} | \
-                       {'J13', 'J14', 'J15', 'J16', 'J17'}
-    # UART and the ALT/AZ jumper on the bottom (jack side: the cover is 16 mm from the board). ICSP J6 on the top: it does not
-    # fit on the bottom (the autorouter does not finish); the free height on the IC side is NOT measured (J6 is about 6 mm)
-    CFG['bottom_only'] = set(os.environ.get('BOTTOM', 'J7,J9').split(','))
-    CFG['top_first'] |= set(os.environ.get('TOPFIRST', 'J6').split(','))
-    CFG['fixed'] = {'U5': (32.0, 17.5, 90, 'F'), 'U6': (11.0, 21.0, 90, 'F'),
-                    'U7': (51.5, 9.5, 0, 'F'), 'U8': (51.5, 23.5, 0, 'F')}
-    ux, uy, ur, us = os.environ.get('U1POS', '12,34,0,F').split(',')
-    CFG['fixed']['U1'] = (float(ux), float(uy), int(ur), us)
-    dx, dy, dr, ds = os.environ.get('D4POS', '10.5,39.0,0,B').split(',')
-    CFG['fixed']['D4'] = (float(dx), float(dy), int(dr), ds)
-    CFG['texts'] = [(REVISION_TEXT, 37.0, 42.4, 1.0, 'F')]       # free strip under the JST pin rows (rev D placement)
+CFG['reach'] = float(os.environ.get('REACH', '9'))
+CFG['top_first'] = {r for r, _ in LEDS} | {p['ref'] for p in PARTS if p['ref'].startswith(('TP', 'JP'))} | \
+                   {'J13', 'J14', 'J15', 'J16', 'J17'}
+# UART and the ALT/AZ jumper on the bottom (jack side: the cover is 16 mm from the board). ICSP J6 on the top: it does not
+# fit on the bottom (the autorouter does not finish); the free height on the IC side is NOT measured (J6 is about 6 mm)
+CFG['bottom_only'] = set(os.environ.get('BOTTOM', 'J7,J9').split(','))
+CFG['top_first'] |= set(os.environ.get('TOPFIRST', 'J6').split(','))
+CFG['fixed'] = {'U5': (32.0, 17.5, 90, 'F'), 'U6': (11.0, 21.0, 90, 'F'),
+                'U7': (51.5, 9.5, 0, 'F'), 'U8': (51.5, 23.5, 0, 'F')}
+ux, uy, ur, us = os.environ.get('U1POS', '12,34,0,F').split(',')
+CFG['fixed']['U1'] = (float(ux), float(uy), int(ur), us)
+dx, dy, dr, ds = os.environ.get('D4POS', '10.5,39.0,0,B').split(',')
+CFG['fixed']['D4'] = (float(dx), float(dy), int(dr), ds)
 
 
 if __name__ == '__main__':

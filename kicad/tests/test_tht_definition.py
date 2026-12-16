@@ -59,7 +59,6 @@ class ThroughHoleDefinitionTest(unittest.TestCase):
                   if not any(kind in p['fp'] for kind in part_numbers.NO_PART) and p['ref'] not in part_numbers.DNP]
         self.assertEqual([p['ref'] for p in fitted if not p.get('fields', {}).get('MPN')], [])
 
-
     def test_tht_polymer_fuses_are_real_bourns_models(self):
         self.assertEqual([p['value'] for p in self.polymer_fuses() if bourns_model(p) not in BOURNS_MF_R_BODY_WIDTH], [])
 

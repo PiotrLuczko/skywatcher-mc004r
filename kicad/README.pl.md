@@ -7,7 +7,7 @@ do uruchamiania. Ten sam układ logiczny i firmware (`MC004d.hex`) co oryginał.
 powstają dwie płytki; można zbudować jedną albo obie:
 
 - **SMD, 4 warstwy** (`mc004r/smd_4layer/`): rozmiar oryginału 63,8 × 53,3 mm, wprost na jego miejsce.
-- **THT, 2 warstwy** (`mc004r/tht_2layer/`): elementy przewlekane, 150 × 166 mm w opisanych sekcjach, układy
+- **THT, 2 warstwy** (`mc004r/tht_2layer/`): elementy przewlekane, 150 × 166 mm, układy
   w podstawkach: łatwa do naprawy lutownicą, ale potrzebuje własnej obudowy.
 
 Dwie identyczne płytki teleskopu (oś ALT i AZ) różnią się tylko położeniem zworki J9.
@@ -72,23 +72,27 @@ pracy (zmienne `PWRW` i `REACH` w `board_smd.py`).
 - Wokół otworów montażowych (promień 3,8 mm) nie ma miedzi; elementy min. 3,6 mm od środka otworu.
 - Wymiary jak oryginał (`orig.py`): otwory 55,9 × 45,6 mm, środki gniazd DC 15,0 / RJ45 31,95 / RJ12 47,15 mm od lewej
   krawędzi, MOTOR na górnej krawędzi, PWR_SW po lewej, MOTOR-IR i AXIS-IR po prawej (widok od strony układów).
-- Opisy: na nadruku mieści się tylko część oznaczeń (ok. 80 ukrytych). Komplet jest na rysunkach montażowych
+- Opisy: na nadruku mieści się tylko część oznaczeń (ok. 90 ukrytych: napis nie może leżeć pod korpusem innej
+  części, bo po montażu nie dałoby się go przeczytać). Komplet jest na rysunkach montażowych
   (`*_assembly_top/bottom.pdf`) i w `BRINGUP_MAP.md`.
 
 ## Płytka THT
 
-- 2 warstwy, wylewka GND na obu, 150 × 166 mm. Elementy leżą na wierzchu w opisanych sekcjach: DIAGNOSTICS (rząd
-  diod LED z nazwami), MICROCONTROLLER, POWER, MOTOR, COMMS, ENCODERS. Gniazda J2, J4, J5 to te same pionowe co na
-  płytce SMD, od spodu; złącza JST-PH stoją na wierzchu.
+- 2 warstwy, wylewka GND na obu, 150 × 166 mm. Elementy leżą na wierzchu; jak na płytce SMD nie ma sekcji: element
+  leży jak najbliżej nóżek, z którymi się łączy. Diody diagnostyczne stoją w jednym opisanym rzędzie wzdłuż górnej
+  krawędzi. Gniazda J2, J4, J5 to te same pionowe co na płytce SMD, od spodu, z nazwami nad nimi; złącza JST-PH stoją
+  na wierzchu.
 - Wyłącznie elementy przewlekane: układy DIP w podstawkach (PCBWay je wkłada, PIC czysty), rezystory osiowe, stojące
   ferryty 3 A, bezpieczniki polimerowe Bourns MF-R (footprinty dobrane do korpusów), bezpiecznik samochodowy ATO 5 A
   F10 w gnieździe, L7805 leżący, C1 ceramiczny X7R z wyprowadzeniami.
 - Zworki zasilania J13–J17 to pola zwarte miedzią z otworami 2,54 mm: przeciąć mostek = rozłączyć, w otwory wchodzi
   drut albo listwa ze zworką. P4 (na płytce SMD JP1–JP3) to J8, listwa 2×3 bez zworek.
-- Ścieżki: sygnały 0,3–0,4 mm, 5 V 0,6 mm, 12 V / silnik 1,0 mm. Pola jednego elementu mogą być 0,2 mm od siebie
-  (własna szczelina zworek lutowanych): osobna reguła DRC w `mc004r_tht.kicad_dru`.
-- Na nadruku są wszystkie oznaczenia poza TP13 i wszystkie opisy zworek poza „JMP 12V OUT” przy J15 (zabrakło
-  miejsca); komplet jest na rysunkach montażowych i w `BRINGUP_MAP.md`. Wydruk 1:1
+- Ścieżki: sygnały 0,4 mm (0,2–0,3 mm tam, gdzie przechodzą między nóżkami), 5 V 0,6 mm, 12 V / silnik 1,0 mm;
+  tam, gdzie ścieżka 12 V przechodzi między nóżkami, zwęża się do 0,75 mm (razem ok. 14 cm, 6 krótkich odcinków do
+  0,5–0,6 mm). Pola JP5, JP6 i C3 mogą być 0,2 mm od siebie (ich własny rozstaw): osobna reguła DRC
+  w `mc004r_tht.kicad_dru`, ograniczona do tych trzech części.
+- Na nadruku są wszystkie oznaczenia i opisy poza „ENC-RB2” przy jego punkcie pomiarowym (zabrakło miejsca); komplet
+  jest na rysunkach montażowych i w `BRINGUP_MAP.md`. Żaden napis nie leży pod korpusem innej części. Wydruk 1:1
   (`mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf`) jest na A3.
 
 ## Zmiany względem oryginału
@@ -154,7 +158,7 @@ nadruku). Mają je obie płytki; gdzie leżą: `BRINGUP_MAP.md` danej płytki.
 
 | Zabezpieczenie | Wątpliwość | Stan fabryczny | Jeśli okaże się złe |
 |---|---|---|---|
-| JP4 (ENC SEL), 4 pary | linie enkoderów do RB2–RB5 odczytane ze zdjęć i firmware; kilka odcinków chowa się pod układami | 4 mostki miedziane: każde wyjście 74HC14 do nóżki PIC-a opisanej obok (RB2..RB5) | przeciąć mostki danych par i połączyć drutem każde pole 74HC14 z właściwym polem RB. W emulatorze firmware liczy pozycję z enkodera osi (RB2, RB5): zamienione RB2/RB5 liczą wstecz, zamienione RB3/RB4 nic nie zmieniają |
+| JP4 (ENC SEL), 4 pary | linie enkoderów do RB2–RB5 odczytane ze zdjęć i firmware; kilka odcinków chowa się pod układami | 4 mostki miedziane: każde wyjście 74HC14 (pole opisane czujnikiem: AX = AXIS-IR, MO = MOTOR-IR, A/B = styk 3/4) do nóżki PIC-a opisanej obok (RB2..RB5) | przeciąć mostki danych par i połączyć drutem każde pole 74HC14 z właściwym polem RB. W emulatorze firmware liczy pozycję z enkodera osi (RB2, RB5): zamienione RB2/RB5 liczą wstecz, zamienione RB3/RB4 nic nie zmieniają |
 | JP5 (TX SEL) + D3 | nadawanie przez Q1 jest nowe i niesprawdzone na sprzęcie | środkowe pole (linia danych) zwarte ze stroną Q1; D3 zamontowana, ale nieużywana | przeciąć ten mostek i zalutować środkowe pole z drugim skrajnym: nadawanie przez D3 wprost z nóżki TX, jak w oryginale (stan niski ok. 0,7 V). Wtedy, jak w oryginale, niezasilony PIC (przecięta J17, zadziałał F4) obciąża linię danych przez D3, a 12 V na linii dochodzi do nóżki TX |
 | JP6 (RX BYP) | odbiór przez R50 100 kΩ jest nowy | rozwarta: RX przez R50 | zalutować: RX wprost z linii, jak w oryginale |
 | R89 + TP17 (RA5) | firmware steruje RA5, schemat z forum zostawia ją niepodłączoną | RA5 przez R89 1 kΩ tylko do pola TP17 | jeśli RA5 okaże się podłączona w oryginale, poprowadzić drut z TP17 |
@@ -178,7 +182,10 @@ ST L293DD ma 0…70 °C)**. Na płytce THT: **U6 ST L293D (0…70 °C, w podstaw
 `ASSEMBLY_NOTES.txt`, `ORDER.md`, `MC004d.hex`, `preview/`. Punkt zerowy: lewy dolny róg płytki.
 PCBWay montuje **wszystko**, także gniazda J2, J4, J5 i listwę UART J7 (te cztery pozycje bez numeru LCSC, kupowane
 wg numeru producenta; zamienników gniazd nie akceptować bez sprawdzenia wysokości i rozstawu nóżek).
-`ORDER.md` ma listę „Before you order” (przed zamówieniem).
+To, co PCBWay kupuje do części, ale nie lutuje jako osobnej części, ma własną pozycję w BOM z oznaczeniami części,
+które tego potrzebują: zworka J9 na obu płytkach, na THT także podstawki układów i bezpiecznik samochodowy 5 A;
+`check_bom.py` sprawdza, czy każda jest. `ASSEMBLY_NOTES.txt` jest celowo krótki (ok. 15 linii), żeby fabryka
+przeczytała go do końca. `ORDER.md` ma listę „Before you order” (przed zamówieniem).
 J6/J7 na SMD: listwy SMD Amphenol 95293-401A06LF / -401A04LF (footprint `…SMD_Pin1Right`, zgodny z rysunkiem
 producenta). THT: PCBWay lutuje podstawki i wkłada układy; części, których numerów nie udało się potwierdzić
 (`NOT_CHECKED_THT` w `part_numbers.py`), wypisuje jej `ORDER.md`. Paczki JLCPCB wycofane 2026-11-26.
@@ -188,7 +195,7 @@ Co gdzie wgrać: `mc004r/orders/UPLOAD_GUIDE.md`.
 
 1. **Wysokość gniazd pionowych względem pokrywy:** układ pól i numeracja nóżek J2 (DC), J4 (RJ12), J5 (RJ45) oraz
    złączy J10 (MOTOR: pin 1 = L13/OUT2 czarny, pin 3 = L12/OUT1 czerwony), J11 i J12 potwierdzone ze zdjęć obu stron
-   oryginalnych płytek (`Teleskop/IMG_1088..1094.JPG`, `photos/Photos-1-001/IMG_9612..9618.JPG`). Przed zamówieniem
+   oryginalnych płytek (`photos/Photos-1-001/IMG_9612..9618.JPG` oraz IMG_1088..1094 spoza repozytorium). Przed zamówieniem
    przyłożyć wydruk 1:1 do oryginału i zmierzyć suwmiarką wysokość gniazda DC (13,2 mm w PJ-006A, bolec 2,0 mm
    pod wtyk 5,5/2,1 mm) oraz rozstaw otworów montażowych. Gniazda RJ zmierzone: 17,0 mm w oryginale, 16,4 mm w PJ012.
 2. Wartości C25, C26, C29, C30 (filtry enkoderów, przyjęto 1 nF), C3, C12 (pola C18, C19, C20 przy złączu MOTOR

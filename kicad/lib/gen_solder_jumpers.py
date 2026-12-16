@@ -18,29 +18,34 @@ KINDS = {
     'THT': dict(pair_pitch=2.54, pad_width=1.7, pad_height=1.7, drill=1.0),
     'SMD': dict(pair_pitch=1.6, pad_width=1.2, pad_height=1.0, drill=None),
 }
+PIC_PIN_LABELS = ('RB2', 'RB3', 'RB4', 'RB5')        # under the even pads: the PIC pin each pair feeds
+# over the odd pads: the encoder signal each pair carries at the factory, as wired on the original (encoder_path.py):
+# AX = AXIS-IR, MO = MOTOR-IR, A/B = its pin 3/4
+SENSOR_LABELS = ('AXA', 'MOB', 'MOA', 'AXB')
 FOOTPRINTS = [
-    # (name, pairs, kind, labels under the even pads: the PIC pin each pair feeds, for rewiring)
-    ('SolderJumper_2x04_P2.54mm_Bridged_THT', 4, 'THT', ('RB2', 'RB3', 'RB4', 'RB5')),
-    ('SolderJumper_2x04_P2.54mm_Bridged_SMD', 4, 'SMD', ('RB2', 'RB3', 'RB4', 'RB5')),
-    ('SolderJumper_1x02_P2.54mm_Bridged_THT', 1, 'THT', ()),          # power section jumpers J13-J17
+    # (name, pairs, kind, labels under the even pads, labels over the odd pads)
+    ('SolderJumper_2x04_P2.54mm_Bridged_THT', 4, 'THT', PIC_PIN_LABELS, SENSOR_LABELS),
+    ('SolderJumper_2x04_P2.54mm_Bridged_SMD', 4, 'SMD', PIC_PIN_LABELS, SENSOR_LABELS),
+    ('SolderJumper_1x02_P2.54mm_Bridged_THT', 1, 'THT', (), ()),          # power section jumpers J13-J17
 ]
 
 
 def main():
-    for name, pairs, kind, labels in FOOTPRINTS:
+    for name, pairs, kind, pin_labels, sensor_labels in FOOTPRINTS:
         path = LIBRARY / f'{name}.kicad_mod'
-        path.write_text(footprint_text(name, pairs, kind, labels))
+        path.write_text(footprint_text(name, pairs, kind, pin_labels, sensor_labels))
         print('written', path.name)
 
 
-def footprint_text(name, pairs, kind, labels=()):
+def footprint_text(name, pairs, kind, pin_labels=(), sensor_labels=()):
     shape = KINDS[kind]
     columns = [(pair - (pairs - 1) / 2) * COLUMN_PITCH for pair in range(pairs)]
     odd_y, even_y = -shape['pair_pitch'] / 2, shape['pair_pitch'] / 2
     half_width = columns[-1] + shape['pad_width'] / 2 + 0.3
     half_height = even_y + shape['pad_height'] / 2 + 0.3
     label_y = half_height + 0.8
-    bottom = label_y + 0.5 if labels else half_height
+    bottom = label_y + 0.5 if pin_labels else half_height
+    top = -(label_y + 0.5) if sensor_labels else -half_height
     lines = [
         f'(footprint "{name}"',
         '\t(version 20241229)',
@@ -49,7 +54,7 @@ def footprint_text(name, pairs, kind, labels=()):
         f'\t(descr "{pairs} solder jumper pair(s), bridged at the factory by a {BRIDGE_WIDTH} mm copper strip (net tie); '
         f'cut the strip to open a pair ({kind})")',
         '\t(tags "net tie solder jumper bridged")',
-        text_property('Reference', 'REF**', 0, -half_height - 1.0, 'F.SilkS'),
+        text_property('Reference', 'REF**', 0, top - 1.0, 'F.SilkS'),
         text_property('Value', name, 0, bottom + 1.2, 'F.Fab'),
         hidden_property('Datasheet'), hidden_property('Description'),
         '\t(attr through_hole exclude_from_pos_files exclude_from_bom)' if shape['drill']
@@ -62,10 +67,11 @@ def footprint_text(name, pairs, kind, labels=()):
         lines.append(filled_polygon('F.Cu', x - BRIDGE_WIDTH / 2, -reach, x + BRIDGE_WIDTH / 2, reach))
         lines.append(filled_rectangle('F.Mask', x - BRIDGE_WIDTH, -gap, x + BRIDGE_WIDTH, gap))
     lines.append(outline('F.SilkS', -half_width, -half_height, half_width, half_height, SILK_LINE))
-    lines.append(outline('F.CrtYd', -half_width - COURTYARD_MARGIN, -half_height - COURTYARD_MARGIN,
+    lines.append(outline('F.CrtYd', -half_width - COURTYARD_MARGIN, top - COURTYARD_MARGIN,
                          half_width + COURTYARD_MARGIN, bottom + COURTYARD_MARGIN, COURTYARD_LINE))
     lines.append(user_text('${REFERENCE}', 0, 0, 'F.Fab', 0.6))
-    lines += [user_text(label, x, label_y, 'F.SilkS', LABEL_HEIGHT) for x, label in zip(columns, labels)]
+    lines += [user_text(label, x, -label_y, 'F.SilkS', LABEL_HEIGHT) for x, label in zip(columns, sensor_labels)]
+    lines += [user_text(label, x, label_y, 'F.SilkS', LABEL_HEIGHT) for x, label in zip(columns, pin_labels)]
     for pair, x in enumerate(columns):
         lines.append(pad(str(2 * pair + 1), x, odd_y, shape))
         lines.append(pad(str(2 * pair + 2), x, even_y, shape))

@@ -1,8 +1,7 @@
 """Library for generating the MC004-R boards (KiCad 9, pcbnew).
 
 build(cfg) creates the .kicad_pcb file: outline, holes, footprints with nets, placement (fixed positions +
-automatic next to the pins a part connects to, only within its own section), section frames and names
-on the silkscreen, a no-track strip at the edges. Coordinates in mm from the top left corner of the board, y axis down.
+automatic next to the pins a part connects to), labels on the silkscreen, a no-track strip at the edges. Coordinates in mm from the top left corner of the board, y axis down.
 """
 import json, math, re, uuid
 from pathlib import Path
@@ -86,6 +85,9 @@ def add_segment(board, layer, x0, y0, x1, y1, w):
     s.SetLayer(layer); s.SetWidth(mm(w)); board.Add(s)
 
 
+LABEL_SIZE, LABEL_GAP = 1.0, 0.3       # function label of a part (e.g. a diagnostic LED): mm, under the part
+
+
 def add_text(board, layer, text, x, y, size=1.5, thick=0.25, hjust='left', vjust='top', mirror=False):
     t = pcbnew.PCB_TEXT(board); t.SetText(text); t.SetLayer(layer)
     t.SetTextSize(VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(thick))
@@ -102,9 +104,7 @@ def build(cfg):
     BW, BH = cfg['BW'], cfg['BH']
     parts = cfg['parts']
     gap = cfg.get('gap', 2.0)
-    margin = cfg.get('section_margin', 0.8)
     big_nets = set(cfg.get('big_nets', ['GND', 'VCC', 'D12V', 'VMOT']))
-    sections, gsec = cfg.get('sections', {}), cfg.get('group_section', {})
     labels = cfg.get('labels', {})
     def lbl_extra(ref):                # room under the part for a label (not for tiny pads such as TPs)
         return 3.0 if ref in labels and not ref.startswith(tuple(cfg.get('labels_no_space', ('~',)))) else 0.0
@@ -159,11 +159,6 @@ def build(cfg):
         k = cfg.get('hole_keepout', 4.5)
         for side in 'FB':
             occupied[side].append((f'H{i+1}', (hx - k, hy - k, hx + k, hy + k)))
-
-    for name, sec in sections.items():             # room for the section names
-        lx, ly = sec.get('label_at', sec['outline'][0])
-        ts = cfg.get('section_text', 1.6)
-        occupied['F'].append(('lbl_' + name, (lx, ly, lx + 2 * ts / 1.6 + 1.25 * ts / 1.6 * len(name), ly + 1.2 + ts)))
 
     # jacks on the bottom at the bottom edge; the jack opening faces outwards (+y)
     for ref, (cx, overhang) in cfg.get('jacks', {}).items():
@@ -234,14 +229,9 @@ def build(cfg):
         place_center(fps[ref], cx, cy, 0, 'F')
         occupy(fps[ref], lbl_extra(ref)); placed.add(ref)
 
-    def allowed_rects(part):
-        if part['ref'].startswith('TP') or part['group'] not in gsec:
-            return [(0, 0, BW, BH)]
-        return sections[gsec[part['group']]]['rects']
-
     em = cfg.get('edge_margin', 1.0)
     min_dist = cfg.get('min_dist', {})        # {ref: (other_ref, mm)}: e.g. PTCs away from the warm regulator
-    def fits(rect, rects, side='F', ref=None):
+    def fits(rect, side='F', ref=None):
         if ref in min_dist:
             other, dist = min_dist[ref]
             ox0, oy0, ox1, oy1 = crt_bbox(fps[other])
@@ -249,9 +239,6 @@ def build(cfg):
             if math.hypot(dx, dy) < dist:
                 return False
         if rect[0] < em or rect[1] < em or rect[2] > BW - em or rect[3] > BH - em:
-            return False
-        if not any(rect[0] >= x0 + margin and rect[1] >= y0 + margin and rect[2] <= x1 - margin
-                   and rect[3] <= y1 - margin for (x0, y0, x1, y1) in rects):
             return False
         if any(rect[0] < x1 and x0 < rect[2] and rect[1] < y1 and y0 < rect[3] for (x0, y0, x1, y1) in cutouts):
             return False
@@ -294,19 +281,10 @@ def build(cfg):
             sides = ['F', 'B'] if (cfg.get('allow_bottom') and smd_only) else ['F']
             if part['ref'] in cfg.get('bottom_only', ()):     # e.g. headers: the jack side surely has room for the height
                 sides = ['B']
-            rects = allowed_rects(part)
-            cands = []
-            for (rx0, ry0, rx1, ry1) in rects:
-                y = ry0
-                while y <= ry1:
-                    x = rx0
-                    while x <= rx1:
-                        cands.append(((x - a[0]) ** 2 + (y - a[1]) ** 2, x, y))
-                        x += 0.5
-                    y += 0.5
-            cands.sort()
+            cands = sorted(((x * 0.5 - a[0]) ** 2 + (y * 0.5 - a[1]) ** 2, x * 0.5, y * 0.5)
+                           for y in range(int(BH * 2) + 1) for x in range(int(BW * 2) + 1))
             done = False
-            def try_place(cands, rects, sides=sides, reach=None):
+            def try_place(cands, sides=sides, reach=None):
                 for side in sides:
                     for d2, cx, cy in cands:
                         if reach is not None and d2 > reach * reach:
@@ -314,27 +292,19 @@ def build(cfg):
                         for rot in (0, 90):
                             w, h = dims[rot]
                             r = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2 + extra)
-                            if fits(r, rects, side, part['ref']) and \
-                                    (smd_only or fits(r, rects, 'F' if side == 'B' else 'B')):   # through-hole: both sides
+                            if fits(r, side, part['ref']) and \
+                                    (smd_only or fits(r, 'F' if side == 'B' else 'B')):   # through-hole: both sides
                                 place_center(fp, cx, cy, rot, side); occupy(fp, extra)
                                 placed.add(part['ref'])
                                 return True
                 return False
             reach = cfg.get('reach')                    # first the top nearby, then the bottom nearby, then further away
             if part['ref'] in cfg.get('top_first', ()) and 'B' in sides:
-                done = try_place(cands, rects, ['F']) or try_place(cands, rects, ['B'])
+                done = try_place(cands, ['F']) or try_place(cands, ['B'])
             elif reach and len(sides) > 1:
-                done = try_place(cands, rects, ['F'], reach) or try_place(cands, rects, ['B'], reach) or \
-                       try_place(cands, rects)
+                done = try_place(cands, ['F'], reach) or try_place(cands, ['B'], reach) or try_place(cands)
             else:
-                done = try_place(cands, rects)
-            if not done and cfg.get('overflow'):        # no room in the section: the nearest free spot on the board
-                whole = [(0, 0, BW, BH)]
-                allc = sorted(((x * 0.5 - a[0]) ** 2 + (y * 0.5 - a[1]) ** 2, x * 0.5, y * 0.5)
-                              for x in range(int(BW * 2) + 1) for y in range(int(BH * 2) + 1))
-                done = try_place(allc, whole)
-                if done:
-                    print(f'  {part["ref"]}: outside its section (no room)')
+                done = try_place(cands)
             if not done:
                 unplaced.append(part['ref'])
         todo = rest
@@ -342,20 +312,14 @@ def build(cfg):
             break
     unplaced += [p['ref'] for p in todo]
 
-    # silkscreen: section frames and names
-    for name, sec in sections.items():
-        pts = sec['outline']
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
-            add_segment(board, pcbnew.F_SilkS, x0, y0, x1, y1, cfg.get('section_line', 0.25))
-        lx, ly = sec.get('label_at', pts[0])
-        ts = cfg.get('section_text', 1.6)
-        add_text(board, pcbnew.F_SilkS, name, lx + 0.6 * ts / 1.6, ly + 0.5 * ts / 1.6, ts, max(0.15, 0.3 * ts / 1.6))
     # function labels (e.g. of the diagnostic LEDs) under the part
     for ref, text in labels.items():               # text on the same side of the board as the part
         x0, y0, x1, y1 = crt_bbox(fps[ref])
         bottom = fps[ref].IsFlipped()
-        add_text(board, pcbnew.B_SilkS if bottom else pcbnew.F_SilkS, text, (x0 + x1) / 2, y1 + 0.3, 1.0, 0.15,
-                 'center', mirror=bottom)
+        # above the part when there is no board under it (a jack at the edge)
+        y, vjust = (y1 + LABEL_GAP, 'top') if y1 + LABEL_GAP + LABEL_SIZE <= BH else (y0 - LABEL_GAP, 'bottom')
+        add_text(board, pcbnew.B_SilkS if bottom else pcbnew.F_SilkS, text, (x0 + x1) / 2, y, LABEL_SIZE, 0.15,
+                 'center', vjust, mirror=bottom)
     for (text, x, y, size, side) in cfg.get('texts', []):
         layer = pcbnew.F_SilkS if side == 'F' else pcbnew.B_SilkS
         add_text(board, layer, text, x, y, size, max(0.15, size / 7), 'center', 'center', mirror=(side == 'B'))
@@ -413,8 +377,8 @@ def build(cfg):
     pcbnew.SaveBoard(str(out), board)
     set_sheet(out, sheet_for(BW, BH))
     set_netclasses(out.with_suffix('.kicad_pro'), cfg.get('netclasses', {}), cfg.get('rules'))
-    if 'same_part_pad_clearance' in cfg:
-        write_same_part_pad_rule(out.with_suffix('.kicad_dru'), cfg['same_part_pad_clearance'])
+    if 'close_pads' in cfg:
+        out.with_suffix('.kicad_dru').write_text(close_pads_rule(*cfg['close_pads']))
     return unplaced
 
 
@@ -433,12 +397,15 @@ def set_sheet(pcb, sheet):
     pcb.write_text(text)
 
 
-def write_same_part_pad_rule(path, clearance):
-    """Custom DRC rule: pads of one part may be closer than their net classes allow, down to `clearance` mm. Their
-    spacing is the part's own (a solder jumper's 0.3 mm gap, a 2 mm pitch capacitor), not a routing decision."""
-    path.write_text('(version 1)\n(rule "pads of one part"\n'
-                    '  (condition "A.Type == \'Pad\' && B.Type == \'Pad\' && A.Parent.Reference == B.Parent.Reference")\n'
-                    f'  (constraint clearance (min {clearance}mm)))\n')
+def close_pads_rule(references, clearance):
+    """Custom DRC rule (.kicad_dru text): the pads of each named part may be closer than their net classes allow, down
+    to `clearance` mm. Their spacing is the part's own (a solder jumper's 0.3 mm gap, a 2 mm pitch capacitor), not a
+    routing decision; every other part keeps the net class clearances."""
+    inside_one_part = ' || '.join(f"(A.memberOfFootprint('{reference}') && B.memberOfFootprint('{reference}'))"
+                                  for reference in references)
+    return ('(version 1)\n(rule "pads of one part"\n'
+            f'  (condition "A.Type == \'Pad\' && B.Type == \'Pad\' && ({inside_one_part})")\n'
+            f'  (constraint clearance (min {clearance}mm)))\n')
 
 
 def set_netclasses(pro, netclasses, rules=None):

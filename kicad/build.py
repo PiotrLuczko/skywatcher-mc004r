@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The whole process from the definition to the order files, for each board in variants.py.
 
-  python3 build.py [smd4|all] [route|check]   the board(s) to build (default: smd4, the 4-layer SMD board)
+  python3 build.py [smd4|tht|all] [route|check]   the board(s) to build (default: smd4, the 4-layer SMD board)
 
   python3 build.py            everything except routing: schematic, placement, tracks imported from the existing
                               .ses file, GND pours and vias, silkscreen, checks, order package
@@ -11,8 +11,8 @@
                               parity, BOM)
 
 Each step is a separate process (pcbnew in Python does not survive several board operations in one process).
-Order: gen_sch -> verify -> board_smd -> route prep -> [route auto] -> route finish -> fix_silk -> DRC ->
-bringup_map -> orders -> check_bom.
+Order: gen_sch -> board script (board_smd / board_tht) -> route prep -> [route auto] -> route finish -> fix_silk ->
+checks (verify, fix_silk --check, DRC) -> bringup_map -> orders -> check_bom.
 """
 import os, subprocess, sys
 from pathlib import Path

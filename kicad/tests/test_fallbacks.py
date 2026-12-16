@@ -1,10 +1,18 @@
 import unittest
 
 import part_numbers
-from fallbacks import LABELS, factory_state_errors, hidden_labels
+from fallbacks import LABEL_REACH, LABELS, PartBox, SilkText, factory_state_errors, misplaced_labels
 from tests.helpers import BOARD_PART_LISTS, part, with_changed_part
 
 ENCODER_PINS = ('RB2', 'RB3', 'RB4', 'RB5')
+# the fallback parts side by side on the top, 10 mm apart
+PART_BOXES = {ref: PartBox(side='F', x0=10.0 * i, y0=0.0, x1=10.0 * i + 4, y1=3.0) for i, ref in enumerate(LABELS)}
+
+
+def labels_below_their_parts():
+    """Each fallback label 1 mm under its part, where the board generator puts it."""
+    return [SilkText(text=LABELS[ref], side=box.side, x=(box.x0 + box.x1) / 2, y=box.y1 + 1.0)
+            for ref, box in PART_BOXES.items()] + [SilkText(text='5V', side='F', x=50.0, y=50.0)]
 
 
 class FallbacksOfABoard:
@@ -77,11 +85,21 @@ class FallbackMarksTest(unittest.TestCase):
         test_point_names = {p['value'] for p in BOARD_PART_LISTS['tht'] if p['ref'].startswith('TP') and p['ref'] != 'TP17'}
         self.assertFalse(set(LABELS.values()) & test_point_names)
 
-    def test_all_labels_on_the_silkscreen_are_fine(self):
-        self.assertEqual(hidden_labels(silk_texts=set(LABELS.values()) | {'5V'}), [])
+    def test_labels_next_to_their_parts_are_fine(self):
+        self.assertEqual(misplaced_labels(labels_below_their_parts(), PART_BOXES), [])
 
-    def test_a_hidden_label_is_reported(self):
-        self.assertEqual(hidden_labels(silk_texts=set(LABELS.values()) - {LABELS['JP6']}), [f'JP6 label "{LABELS["JP6"]}"'])
+    def test_a_missing_label_is_reported(self):
+        texts = [t for t in labels_below_their_parts() if t.text != LABELS['JP6']]
+        self.assertEqual(misplaced_labels(texts, PART_BOXES), [f'JP6 label "{LABELS["JP6"]}"'])
+
+    def test_a_label_far_from_its_part_is_reported(self):
+        texts = [t._replace(y=PART_BOXES['JP5'].y1 + LABEL_REACH + 1) if t.text == LABELS['JP5'] else t
+                 for t in labels_below_their_parts()]
+        self.assertEqual(misplaced_labels(texts, PART_BOXES), [f'JP5 label "{LABELS["JP5"]}"'])
+
+    def test_a_label_on_the_other_side_of_the_board_is_reported(self):
+        texts = [t._replace(side='B') if t.text == LABELS['JP4'] else t for t in labels_below_their_parts()]
+        self.assertEqual(misplaced_labels(texts, PART_BOXES), [f'JP4 label "{LABELS["JP4"]}"'])
 
 
 class ThroughHoleBoardFallbacksTest(FallbacksOfABoard, unittest.TestCase):

@@ -20,7 +20,8 @@ płytką, więc perspektywa odsunęła je na zewnątrz (RJ12 o ok. 2 mm), a obry
 
 ## Położenie elementów
 
-Zdjęcia `Teleskop/IMG_1088`, `IMG_1094` (strona lutów) i `IMG_9617` (puste pola RJ12) wyprostowane do obrysu
+Zdjęcia IMG_1088, IMG_1094 (strona lutów, spoza repozytorium) i `photos/Photos-1-001/IMG_9617` (puste pola RJ12)
+wyprostowane do obrysu
 63,81 × 53,34 mm. Mierzone są pola i otwory w płaszczyźnie płytki, więc wysokość gniazd nie zniekształca wyniku.
 Kontrola skali: SOIC 1,28 mm (powinno być 1,27), JST-PH 2,01 (2,00), RJ 2,54–2,57 (2,54). Dokładność ok. ±0,3 mm.
 

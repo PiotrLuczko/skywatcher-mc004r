@@ -35,14 +35,14 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | D18 | top | 20.6 | 13.3 | IN: 12 V from this board's DC jack (before the switch); stays off on a board powered through RJ45 |
 | D21 | top | 13.6 | 45.4 | MOT: motor 12 V (after J14, F8) |
 | D22 | bottom | 31.6 | 21.9 | OUT: 12 V to the hand controller and the other board (after J15) |
-| D23 | top | 17.6 | 47.4 | PIC: PIC 5 V (after J17, F4) |
-| D24 | top | 11.1 | 50.9 | ENC: 5 V for the encoders and LM2902 (after J16) |
-| D25 | top | 22.1 | 6.8 | M>: motor turning one way |
-| D26 | bottom | 18.1 | 20.4 | M<: motor turning the other way |
-| D27 | bottom | 56.0 | 12.8 | E1: RB2, axis encoder A (AXIS-IR 3) |
-| D28 | bottom | 22.1 | 5.8 | E2: RB3, motor encoder B (MOTOR-IR 4) |
-| D29 | bottom | 22.1 | 12.8 | E3: RB4, motor encoder A (MOTOR-IR 3) |
-| D30 | bottom | 21.6 | 19.4 | E4: RB5, axis encoder B (AXIS-IR 4) |
+| D23 | top | 11.1 | 50.9 | PIC: PIC 5 V (after J17, F4) |
+| D24 | top | 23.1 | 6.8 | ENC: 5 V for the encoders and LM2902 (after J16) |
+| D25 | bottom | 3.5 | 32.9 | M>: motor turning one way |
+| D26 | bottom | 6.0 | 39.4 | M<: motor turning the other way |
+| D27 | bottom | 22.1 | 5.8 | E1: RB2, axis encoder A (AXIS-IR 3) |
+| D28 | bottom | 22.1 | 12.8 | E2: RB3, motor encoder B (MOTOR-IR 4) |
+| D29 | bottom | 17.1 | 44.9 | E3: RB4, motor encoder A (MOTOR-IR 3) |
+| D30 | bottom | 13.6 | 46.9 | E4: RB5, axis encoder B (AXIS-IR 4) |
 
 ## Jumpers (headers with a removable shunt: J9, on THT also J8; solder jumpers: closed at the factory except JP1-JP3, cut = open)
 
@@ -50,12 +50,12 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 |---|---|---|---|---|
 | J9 | bottom | 23.6 | 41.9 | ALT/AZ, 3-pin header with a removable jumper: pins 1-2 = axis 2 (ALT); pins 2-3 or none = axis 1 (AZ) |
 | J13 | top | 2.5 | 28.9 | 5 V from U1 to the rest of the board |
-| J14 | bottom | 2.5 | 43.9 | 12 V to the motor |
-| J15 | bottom | 2.5 | 28.4 | 12 V to the hand controller and the other board |
-| J16 | bottom | 59.5 | 17.4 | 5 V for the encoders and LM2902 (74HC14 stays powered) |
+| J14 | bottom | 3.0 | 43.4 | 12 V to the motor |
+| J15 | bottom | 2.5 | 24.9 | 12 V to the hand controller and the other board |
+| J16 | bottom | 56.5 | 17.9 | 5 V for the encoders and LM2902 (74HC14 stays powered) |
 | J17 | bottom | 27.6 | 23.9 | PIC 5 V (once cut, the PIC does not load the data line) |
-| JP1 | bottom | 17.1 | 44.9 | P4 JP1 (RA0): open |
-| JP2 | bottom | 13.6 | 45.4 | P4 JP2 (RA1): open |
+| JP1 | bottom | 24.1 | 23.4 | P4 JP1 (RA0): open |
+| JP2 | bottom | 20.6 | 20.9 | P4 JP2 (RA1): open |
 | JP3 | bottom | 10.6 | 45.4 | P4 JP3 (RA2): open |
 
 ## Fallbacks: to correct a doubtful connection without a new board
@@ -63,7 +63,7 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | Part | Side | X | Y | Description |
 |---|---|---|---|---|
 | D3 | bottom | 45.5 | 35.9 | the original transmit diode; fitted, in use only when JP5 is switched to it |
-| JP4 | bottom | 51.7 | 38.9 | ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), the other pad of the pair to the 74HC14 output (and its E LED). If the firmware counts a line wrongly: cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing |
+| JP4 | bottom | 51.5 | 38.9 | ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), the other pad of the pair, marked with its sensor (AX = AXIS-IR, MO = MOTOR-IR, A/B = pin 3/4), to the 74HC14 output (and its LED). If the firmware counts a line wrongly: cut the bridges of the pairs concerned and wire each 74HC14 pad to the right RB pad. The emulator with the original firmware: the position is counted from the axis encoder (RB2, RB5), so swapped RB2/RB5 make it count backwards, swapped RB3/RB4 change nothing |
 | JP5 | top | 56.0 | 22.4 | TX SEL, transmit path. Factory: middle pad (data line) bridged to the Q1 side = transmit through Q1. If the hand controller gets no answer: cut that bridge and solder the middle pad to the other outer pad = through D3, as on the original |
 | JP6 | top | 57.0 | 29.9 | RX BYP, receive path. Factory: open = RX through R50 100 kΩ. If replies are garbled: solder it = RX straight from the line, as on the original |
 | TP17 | top | 17.1 | 13.3 | RA5: pad for a wire, through R89 1 kΩ, if RA5 turns out to be connected on the original |
