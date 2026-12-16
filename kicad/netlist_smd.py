@@ -49,10 +49,12 @@ BY_REF = {
     # Amphenol 95293-401AxxLF: alternating pads, the first on the RIGHT looking down along the header (manufacturer drawing)
     'J6': 'Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Right',   # ICSP (PICkit)
     'J7': 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Right',   # UART
+    'JP4': 'MC004R:SolderJumper_2x04_P2.54mm_Bridged_SMD',
+    'TP17': 'TestPoint:TestPoint_Pad_D1.5mm',     # a wire is soldered to it, so larger than the probe points
 }
 POWER_BEADS = ('L1', 'L2', 'L3', 'L4', 'L6', 'L12', 'L13', 'L22', 'L24')     # 12 V path, motor and ground return
 VALUE = {'D1': 'SS34', 'D4': 'SMBJ18A', 'D16': 'SMAJ6.0A', 'D17': 'S1M', 'D5': 'SMAJ18CA', 'D6': 'SMAJ18CA',
-         'D15': 'BAT54', 'D9': '1N4148W',
+         'D15': 'BAT54', 'D9': '1N4148W', 'D3': '1N4148W',
          'C1': '47u/50V', 'C9': '100u/50V', 'C3': '10u/50V 1206', 'F10': 'SF-1206F500 (5 A)',
          'F1': 'PTC 1812 2,0 A', 'F3': 'PTC 1812 1,5 A', 'F8': 'PTC 1812 0,75 A', 'U7': 'LM2902D', 'U8': '74HC14D',
          'F4': 'PTC 1206 0,2 A', 'F5': 'PTC 1206 0,2 A', 'F6': 'PTC 1206 0,2 A', 'F7': 'PTC 1206 0,5 A',

@@ -146,8 +146,8 @@ R('R50', '100k', 'TXRX_BUS', 'RX_PIC',
   'an unpowered PIC (J17, F4) does not load the data line', g)
 R('R51', '100k', 'DROP_BUS', 'DROP_PIC', 'NEW: like R50, for the DROP line (RA4)', g)
 P('Q1', 'Transistor_FET:2N7000', '2N7000', FP_TO92, {'1': 'GND', '2': 'TX_INV', '3': 'Q1_D'},
-  'CHANGED: transmitting through a 60 V transistor instead of the diode D3 straight from the TX pin', g)
-R('R77', '100R', 'TXRX_BUS', 'Q1_D',
+  'CHANGED: transmitting through a 60 V transistor instead of the diode D3 straight from the TX pin (D3 stays as a fallback, JP5)', g)
+R('R77', '100R', 'TX_Q1', 'Q1_D',
   'NEW: limits the Q1 current to about 0.14 A when the line has 12 V on it (badly plugged cable) while transmitting; '
   'low level on the line 0.1-0.45 V (depends on the pull-up in the hand controller, unknown; the original with diode D3 gave about 0.7 V)', g)
 R('R71', '100k', 'TX_INV', 'GND', 'NEW: transistor off when there is no 74HC14 in the socket', g)
@@ -156,6 +156,16 @@ P('Q2', 'Transistor_FET:2N7000', '2N7000', FP_TO92, {'1': 'TX_SRC', '2': 'VCC_U5
   'NEW: switch as in a level shifter (gate on the PIC supply): TX low pulls the gate input down; '
   'an unpowered PIC (jumper J17, F4) cannot pull the data line low', g)
 R('R69', '220R', 'TX_PIC', 'TX_SRC', 'NEW: TX pin protection', g)
+P('JP5', 'Jumper:SolderJumper_3_Bridged12', 'TX SEL', 'Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm',
+  {'1': 'TX_Q1', '2': 'TXRX_BUS', '3': 'TX_D3'},
+  'FALLBACK: transmit path. Bridged 1-2 at the factory = through Q1; if the hand controller does not answer, cut 1-2 and '
+  'solder 2-3 = the original path through diode D3 (the TX pin pulls the line down)', g)
+D('D3', '1N4148', FP_DO35, 'TX_SRC', 'TX_D3',
+  'FALLBACK: the original transmit diode (K to the TX pin, behind R69; A to the line), used only with JP5 on 2-3', g)
+P('JP6', 'Jumper:SolderJumper_2_Open', 'RX BYPASS', 'Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm',
+  {'1': 'TXRX_BUS', '2': 'RX_PIC'},
+  'FALLBACK: open at the factory = RX through R50 100k; soldered = RX straight from the line as on the original '
+  '(if R50 with the pin capacitance slows the edges too much)', g)
 R('R53', '100k', 'TXRX_BUS', 'COM_SENSE',
   'NEW: CMOS 74HC14 input of the activity LED (100 kΩ minimises the line load when the board is off)', g)
 
@@ -183,7 +193,7 @@ for i, (net, name) in enumerate([('D12V', '12V'), ('VCC', '5V'), ('GND', 'GND'),
 # ---------------------------------------------------------------- microcontroller
 g = 'mcu'
 P('U5', 'MCU_Microchip_PIC16:PIC16F886-IP', 'PIC16F886-I/SP', 'Package_DIP:DIP-28_W7.62mm_Socket',
-  {'1': 'MCLR', '2': 'RA0_PIN', '3': 'RA1_PIN', '4': 'RA2_PIN', '5': 'RA3_PIN', '6': 'DROP_PIC', '7': None,
+  {'1': 'MCLR', '2': 'RA0_PIN', '3': 'RA1_PIN', '4': 'RA2_PIN', '5': 'RA3_PIN', '6': 'DROP_PIC', '7': 'RA5_PIN',
    '8': 'GND', '9': 'OSC1', '10': 'OSC2', '11': 'MOT_EN', '12': 'PWM_B', '13': 'PWM_A', '14': None,
    '15': 'RC4_LED', '16': None, '17': 'TX_PIC', '18': 'RX_PIC', '19': 'GND', '20': 'VCC_U5', '21': 'RB0_PD',
    '22': 'RB1_PD', '23': 'RB2_PIN', '24': 'RB3_PIN', '25': 'RB4_PIN', '26': 'RB5_PIN', '27': 'PGC', '28': 'PGD'},
@@ -223,11 +233,20 @@ R('R90', '100k', 'RB0_PD', 'GND', 'NEW: the unused RB0 input does not float (les
 R('R91', '100k', 'RB1_PD', 'GND', 'NEW: the unused RB1 input does not float', g)
 R('R92', '100k', 'PGC', 'GND', 'NEW: RB6/PGC does not float without a programmer (the PICkit has its own 4.7 kΩ, no conflict)', g)
 R('R93', '100k', 'PGD', 'GND', 'NEW: RB7/PGD does not float without a programmer', g)
-R('R64', '47k', 'ENC_RB2', 'RB2_PIN',
+R('R64', '47k', 'ENC_SEL_RB2', 'RB2_PIN',
   'NEW: protection against a wrong firmware (pin as an output); 47 kΩ so that the 74HC14 does not power the PIC through its inputs', g)
-R('R65', '47k', 'ENC_RB3', 'RB3_PIN', 'NEW', g)
-R('R66', '47k', 'ENC_RB4', 'RB4_PIN', 'NEW', g)
-R('R67', '47k', 'ENC_RB5', 'RB5_PIN', 'NEW', g)
+R('R65', '47k', 'ENC_SEL_RB3', 'RB3_PIN', 'NEW', g)
+R('R66', '47k', 'ENC_SEL_RB4', 'RB4_PIN', 'NEW', g)
+R('R67', '47k', 'ENC_SEL_RB5', 'RB5_PIN', 'NEW', g)
+P('JP4', 'MC004R:SolderJumper_4x2_Bridged', 'ENC SEL', 'MC004R:SolderJumper_2x04_P2.54mm_Bridged_THT',
+  {'1': 'ENC_RB2', '2': 'ENC_SEL_RB2', '3': 'ENC_RB3', '4': 'ENC_SEL_RB3',
+   '5': 'ENC_RB4', '6': 'ENC_SEL_RB4', '7': 'ENC_RB5', '8': 'ENC_SEL_RB5'},
+  'FALLBACK: encoder line selector, 74HC14 side on the odd pads, PIC side (R64-R67) on the even ones. All bridged at the '
+  'factory as the photos and the firmware say; if a sensor line turns out swapped, cut the bridges and wire the pads '
+  'in the right order', g)
+R('R89', '1k', 'RA5_PIN', 'RA5_PAD',
+  'FALLBACK: RA5 (the firmware drives it, the forum schematic leaves it unconnected) to pad TP17; 1k protects the pin', g)
+P('TP17', 'Connector:TestPoint', 'RA5', FP_TP, {'1': 'RA5_PAD'}, 'FALLBACK: RA5 pad, for a wire if the original used RA5', g)
 
 # ---------------------------------------------------------------- motor driver
 g = 'motor'
