@@ -6,7 +6,7 @@ import {
   EncoderGain, EncoderWiring, prefixNets, withCutBridges, withEncoderGain, withEncoderWiring, withLinks,
 } from '../src/netlist.js';
 import { partsFor, parseOhms } from '../src/parts.js';
-import { circuitFile, repositoryPath } from './helpers/project.js';
+import { BOARD_DESIGNS, circuitFiles, repositoryPath } from './helpers/project.js';
 
 const findPart = (parts, ref) => parts.find((part) => part.ref === ref);
 const gainResistorPins = (parts) => ['R31', 'R37', 'R34', 'R40'].map((ref) => Object.values(findPart(parts, ref).pins));
@@ -14,46 +14,57 @@ const INVERTING_INPUTS_TO_GROUND = [['INA_N', 'GND'], ['INB_N', 'GND'], ['INC_N'
 const jumper = (ref, bridges = []) => ({ ref, value: ref, isFitted: true, pins: { 1: 'A', 2: 'B', 3: 'C', 4: 'D' }, bridges });
 const linkedNets = (parts) => partsFor(parts).flatMap(({ elements }) => elements.map((element) => element.nets));
 
-test('the emulator circuit comes from the current board file', () => {
-  const board = readFileSync(repositoryPath(circuitFile.boardFile));
-  assert.equal(circuitFile.boardSha256, createHash('sha256').update(board).digest('hex'), 'run: npm run circuit');
-});
+for (const design of BOARD_DESIGNS) {
+  const { boardFile, boardSha256, parts } = circuitFiles[design];
+
+  test(`${design}: the emulator circuit comes from the current board file`, () => {
+    const board = readFileSync(repositoryPath(boardFile));
+    assert.equal(boardSha256, createHash('sha256').update(board).digest('hex'), 'run: npm run circuit');
+  });
+
+  test(`${design}: the board design has a gain of 11 like the original`, () => {
+    assert.deepEqual(gainResistorPins(parts), INVERTING_INPUTS_TO_GROUND);
+  });
+
+  test(`${design}: hand controller line capacitors C28 and C31 are unpopulated like on the original`, () => {
+    assert.deepEqual(['C28', 'C31'].map((ref) => findPart(parts, ref).isFitted), [false, false]);
+  });
+
+  test(`${design}: gain 11: the 1k resistor goes from the inverting input to ground`, () => {
+    const withGainEleven = withEncoderGain(withEncoderGain(parts, EncoderGain.ONE), EncoderGain.ELEVEN);
+    assert.deepEqual(gainResistorPins(withGainEleven), INVERTING_INPUTS_TO_GROUND);
+  });
+
+  test(`${design}: gain 1: the 1k resistor goes from the output to ground`, () => {
+    const withGainOne = withEncoderGain(parts, EncoderGain.ONE);
+    assert.deepEqual(gainResistorPins(withGainOne), [['OUTA', 'GND'], ['OUTB', 'GND'], ['OUTC', 'GND'], ['OUTD', 'GND']]);
+  });
+
+  test(`${design}: the old encoder connections mix the motor and axis signals`, () => {
+    const { pins } = findPart(withEncoderWiring(parts, EncoderWiring.FORUM_SCHEMATIC), 'U8');
+    assert.deepEqual([pins[2], pins[12]], ['ENC_RB5', 'ENC_RB4']);
+  });
+
+  test(`${design}: variants do not change the loaded parts list`, () => {
+    const before = JSON.stringify(parts);
+    withEncoderGain(parts, EncoderGain.ONE);
+    withEncoderWiring(parts, EncoderWiring.FORUM_SCHEMATIC);
+    withCutBridges(parts, 'J13', [['1', '2']]);
+    withLinks(parts, 'J13', [['1', '2']]);
+    assert.equal(JSON.stringify(parts), before);
+  });
+
+  test(`${design}: the power jumpers J13–J17 come from the board as bridged links`, () => {
+    assert.deepEqual(['J13', 'J14', 'J15', 'J16', 'J17'].map((ref) => findPart(parts, ref).bridges), Array(5).fill([['1', '2']]));
+  });
+
+  test(`${design}: every fitted part has an emulator model`, () => {
+    assert.doesNotThrow(() => partsFor(parts));
+  });
+}
 
 test('resistor values with a letter in place of the decimal point', () => {
   assert.deepEqual(['220R', '1k', '4k7', '2k2', '100k'].map(parseOhms), [220, 1000, 4700, 2200, 100_000]);
-});
-
-test('the board design has a gain of 11 like the original', () => {
-  assert.deepEqual(gainResistorPins(circuitFile.parts), INVERTING_INPUTS_TO_GROUND);
-});
-
-test('hand controller line capacitors C28 and C31 are unpopulated like on the original', () => {
-  assert.deepEqual(['C28', 'C31'].map((ref) => findPart(circuitFile.parts, ref).isFitted), [false, false]);
-});
-
-test('gain 11: the 1k resistor goes from the inverting input to ground', () => {
-  const parts = withEncoderGain(withEncoderGain(circuitFile.parts, EncoderGain.ONE), EncoderGain.ELEVEN);
-  assert.deepEqual(gainResistorPins(parts), INVERTING_INPUTS_TO_GROUND);
-});
-
-test('gain 1: the 1k resistor goes from the output to ground', () => {
-  const parts = withEncoderGain(circuitFile.parts, EncoderGain.ONE);
-  assert.deepEqual(gainResistorPins(parts), [['OUTA', 'GND'], ['OUTB', 'GND'], ['OUTC', 'GND'], ['OUTD', 'GND']]);
-});
-
-test('the old encoder connections mix the motor and axis signals', () => {
-  const parts = withEncoderWiring(circuitFile.parts, EncoderWiring.FORUM_SCHEMATIC);
-  const { pins } = findPart(parts, 'U8');
-  assert.deepEqual([pins[2], pins[12]], ['ENC_RB5', 'ENC_RB4']);
-});
-
-test('variants do not change the loaded parts list', () => {
-  const before = JSON.stringify(circuitFile.parts);
-  withEncoderGain(circuitFile.parts, EncoderGain.ONE);
-  withEncoderWiring(circuitFile.parts, EncoderWiring.FORUM_SCHEMATIC);
-  withCutBridges(circuitFile.parts, 'J13', [['1', '2']]);
-  withLinks(circuitFile.parts, 'J13', [['1', '2']]);
-  assert.equal(JSON.stringify(circuitFile.parts), before);
 });
 
 test('a bridged jumper is closed until its bridge is cut', () => {
@@ -79,18 +90,12 @@ test('a link to a pad without a net is refused', () => {
   assert.throws(() => partsFor(withLinks([jumper('JP4')], 'JP4', [['1', '9']])), /Pin 9 of JP4/);
 });
 
-test('the power jumpers J13–J17 come from the board as bridged links', () => {
-  assert.deepEqual(['J13', 'J14', 'J15', 'J16', 'J17'].map((ref) => findPart(circuitFile.parts, ref).bridges),
-    Array(5).fill([['1', '2']]));
-});
-
 test('the prefix tells the nets of the two boards apart', () => {
   const [part] = prefixNets([{ ref: 'R1', value: '1k', isFitted: true, pins: { 1: 'VCC', 2: 'GND' } }], 'ALT');
   assert.deepEqual(part.pins, { 1: 'ALT:VCC', 2: 'ALT:GND' });
 });
 
-test('every board part has a model, and an unknown part stops the circuit build', () => {
-  assert.doesNotThrow(() => partsFor(circuitFile.parts));
+test('a part without a model stops the circuit build', () => {
   assert.throws(() => partsFor([{ ref: 'XX1', value: '?', isFitted: true, pins: {} }]), /XX1/);
 });
 

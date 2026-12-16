@@ -3,6 +3,7 @@ from pathlib import Path
 
 import netlist_smd
 import netlist_tht
+import part_numbers
 from variants import VARIANTS, parse_build_args
 
 KICAD = Path(__file__).resolve().parent.parent
@@ -32,6 +33,9 @@ class SmdVariantTest(unittest.TestCase):
     def test_smd_parts_are_the_4_layer_list(self):
         self.assertIs(VARIANTS['smd4'].parts(), netlist_smd.PARTS4)
 
+    def test_smd_order_uses_the_smd_part_numbers(self):
+        self.assertIs(VARIANTS['smd4'].part_numbers(), part_numbers.LCSC)
+
 
 class ThroughHoleVariantTest(unittest.TestCase):
     def test_tht_files_have_their_own_folder(self):
@@ -41,6 +45,9 @@ class ThroughHoleVariantTest(unittest.TestCase):
 
     def test_tht_parts_are_the_through_hole_list(self):
         self.assertIs(VARIANTS['tht'].parts(), netlist_tht.PARTS_THT)
+
+    def test_tht_order_uses_the_through_hole_part_numbers(self):
+        self.assertIs(VARIANTS['tht'].part_numbers(), part_numbers.LCSC_THT)
 
 
 if __name__ == '__main__':

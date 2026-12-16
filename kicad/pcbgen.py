@@ -4,13 +4,16 @@ build(cfg) creates the .kicad_pcb file: outline, holes, footprints with nets, pl
 automatic next to the pins a part connects to, only within its own section), section frames and names
 on the silkscreen, a no-track strip at the edges. Coordinates in mm from the top left corner of the board, y axis down.
 """
-import json, math, uuid
+import json, math, re, uuid
 from pathlib import Path
 import pcbnew
 from pcbnew import FromMM, ToMM, VECTOR2I
 
 from kicadlibs import FPDIR
 OX, OY = 100.0, 60.0                 # board position on the sheet
+# landscape sheets the board may be drawn on, smallest first: (name, width, height) in mm
+SHEETS = (('A4', 297.0, 210.0), ('A3', 420.0, 297.0), ('A2', 594.0, 420.0))
+SHEET_MARGIN = 10.0
 
 
 def mm(v):
@@ -408,10 +411,26 @@ def build(cfg):
     out.parent.mkdir(parents=True, exist_ok=True)
     board.SetFileName(str(out))
     pcbnew.SaveBoard(str(out), board)
+    set_sheet(out, sheet_for(BW, BH))
     set_netclasses(out.with_suffix('.kicad_pro'), cfg.get('netclasses', {}), cfg.get('rules'))
     if 'same_part_pad_clearance' in cfg:
         write_same_part_pad_rule(out.with_suffix('.kicad_dru'), cfg['same_part_pad_clearance'])
     return unplaced
+
+
+def sheet_for(board_width, board_height):
+    """The smallest sheet that holds the board at (OX, OY) with a margin: the 1:1 print and the assembly drawings are
+    plotted on the whole sheet, so a board sticking out of it is cut off."""
+    return next(name for name, width, height in SHEETS
+                if OX + board_width + SHEET_MARGIN <= width and OY + board_height + SHEET_MARGIN <= height)
+
+
+def set_sheet(pcb, sheet):
+    """In the saved file: pcbnew's Python binding does not expose the page settings."""
+    text, count = re.subn(r'\(paper "[^"]*"\)', f'(paper "{sheet}")', pcb.read_text(), count=1)
+    if count != 1:
+        raise SystemExit(f'{pcb}: no (paper ...) entry to set')
+    pcb.write_text(text)
 
 
 def write_same_part_pad_rule(path, clearance):

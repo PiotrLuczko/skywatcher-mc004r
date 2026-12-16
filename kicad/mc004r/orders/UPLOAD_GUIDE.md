@@ -1,7 +1,12 @@
 # What to upload where
 
-One order: `pcbway/smd_4layer/` (SMD board, 4 layers, 63.8 x 53.3 mm; PCBWay, full assembly on both
-sides, they buy all parts, including the ICSP header J6).
+One order per board you choose; each folder is complete on its own:
+
+- `pcbway/smd_4layer/`: SMD board, 4 layers, 63.8 x 53.3 mm (the size of the original); full assembly on both sides.
+- `pcbway/tht_2layer/`: through-hole board, 2 layers, bigger than the original (it needs its own enclosure), easy to
+  repair with a soldering iron; full assembly, the chips in sockets.
+
+PCBWay buys all parts of both, including the ICSP header J6.
 
 | File | On the site |
 |---|---|

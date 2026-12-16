@@ -22,6 +22,7 @@ class Variant:
     folder: str
     board_script: str
     parts_source: str           # 'module:ATTRIBUTE' holding the parts list
+    part_numbers_source: str    # 'module:ATTRIBUTE' holding value -> (LCSC, manufacturer part) for the order
 
     @property
     def directory(self) -> Path:
@@ -36,15 +37,25 @@ class Variant:
         return ORDERS_DIRECTORY / self.folder
 
     def parts(self) -> list[dict]:
-        module, _, attribute = self.parts_source.partition(':')
-        return getattr(importlib.import_module(module), attribute)
+        return imported(self.parts_source)
+
+    def part_numbers(self) -> dict[str, tuple[str, str]]:
+        return imported(self.part_numbers_source)
+
+
+def imported(source: str):
+    """The object a 'module:ATTRIBUTE' source names (imported on demand: pcbnew-free scripts stay light)."""
+    module, _, attribute = source.partition(':')
+    return getattr(importlib.import_module(module), attribute)
 
 
 VARIANTS = {
     'smd4': Variant(key='smd4', title='MC004-R SMD 4-layer', project='mc004r_smd4', folder='smd_4layer',
-                    board_script='board_smd.py', parts_source='netlist_smd:PARTS4'),
+                    board_script='board_smd.py', parts_source='netlist_smd:PARTS4',
+                    part_numbers_source='part_numbers:LCSC'),
     'tht': Variant(key='tht', title='MC004-R THT 2-layer', project='mc004r_tht', folder='tht_2layer',
-                   board_script='board_tht.py', parts_source='netlist_tht:PARTS_THT'),
+                   board_script='board_tht.py', parts_source='netlist_tht:PARTS_THT',
+                   part_numbers_source='part_numbers:LCSC_THT'),
 }
 DEFAULT_KEY = 'smd4'
 

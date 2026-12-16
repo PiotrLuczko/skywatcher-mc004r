@@ -1,0 +1,32 @@
+ASSEMBLY NOTES - MC004-R telescope motor controller (THT, 2 layers, 150 x 166 mm)
+==================================================================================
+Quantity: 2 assembled boards, both IDENTICAL; they differ only in the jumper shunt on J9 (item 5).
+
+1. Turnkey assembly, all parts in the BOM sourced by PCBWay. PREFERRED SUPPLIER: LCSC - part numbers and links are
+   in the BOM columns Supplier / Supplier Part Number / Supplier Link. Rows WITHOUT an LCSC number: please buy by the
+   Manufacturer Part Number (e.g. Digi-Key / Mouser).
+   Equivalent parts with the same value, package, lead spacing, voltage and temperature range are acceptable for
+   resistors, capacitors, LEDs and ferrite beads. Please ask before substituting ICs, U1, diodes, fuses, connectors.
+2. ALL 156 parts are THROUGH-HOLE (no SMD). All on the TOP side EXCEPT the jacks J2, J4, J5, which sit on the
+   BOTTOM side (Layer column in the CPL) and are soldered from the top.
+3. Jacks J2 (DC, PJ-006A), J4 (RJ12, PJ012-6P6CX), J5 (RJ45, PJ012-8P8CX) are VERTICAL / TOP-ENTRY types: the plug
+   goes in perpendicular to the board. They sit flat on the BOTTOM side, opening facing away from the board.
+   Jack HEIGHT and footprint are critical for the enclosure:
+   DO NOT SUBSTITUTE these three jacks without customer approval (send datasheet of the proposed part).
+   The suffix X in PJ012-...X = any gold plating option.
+4. ICs U5, U6, U7, U8 go in SOCKETS: solder the IC SOCKET (its part number is in the BOM Description), then INSERT
+   the IC, pin 1 to the notch on the silkscreen. U5 (PIC16F886-I/SP): fit BLANK (unprogrammed), no programming
+   service needed - customer programs it via J6.
+5. J9 (ALT/AZ) = 3-pin header with one 2.54 mm jumper shunt (in the BOM): Board 1 shunt on pins 1-2 (label "ALT"),
+   Board 2 shunt on pins 2-3 (label "AZ"). J8 (P4, 2x3 header): NO shunts.
+   Solder jumpers J13-J17, JP4 (4 bridges) and JP5 are copper-bridged on the PCB (nothing to place, do not cut).
+   JP6 stays OPEN (no solder). D3 IS FITTED (it is in the BOM) even though JP5 does not use it at the factory.
+6. Polarised parts - check against the silkscreen and the assembly drawings: U1, U5, U6, U7, U8, Q1, Q2, diodes
+   D1, D3, D4, D9, D15, D16, D17 (cathode band; D5, D6 are bidirectional), all LEDs (D10-D12, D18, D21-D30, short
+   lead = cathode), electrolytic capacitors C3, C9 (+). C1 is a ceramic capacitor (not polarised).
+   U1 (L7805, TO-220) lies flat on the board, tab down.
+7. F10 = ATO fuse holder: insert one 5 A ATO blade fuse (in the BOM row of F10).
+8. Test points TP*, mounting holes H1-H4: nothing to place.
+9. PCB: 2 layers, 1 oz copper, HASL lead-free. No conformal coating. Lead-free solder OK.
+10. DNP (do not populate): C18, C28, C31, R5, R6, R7, R11. These pads stay EMPTY on purpose: the parts are not in the BOM or CPL and are
+    crossed out on the assembly drawings.

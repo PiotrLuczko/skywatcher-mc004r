@@ -1,0 +1,1851 @@
+{
+ "boardFile": "kicad/mc004r/tht_2layer/mc004r_tht.kicad_pcb",
+ "boardSha256": "684eb3faaf1b5d1734df80d0ea6503d4b20d8bee74417f5bd097554f67db39f9",
+ "parts": [
+  {
+   "ref": "C1",
+   "value": "10u/50V X7R",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C10",
+   "value": "100n/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "VMOT",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C11",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U6",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C12",
+   "value": "100n/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "12V_SW",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C18",
+   "value": "100n/50V",
+   "isFitted": false,
+   "pins": {
+    "1": "MOT_A",
+    "2": "MOT_B"
+   }
+  },
+  {
+   "ref": "C2",
+   "value": "100n/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C21",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U7",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C22",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_ENC",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C23",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_ENC",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C25",
+   "value": "1n",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_M_A",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C26",
+   "value": "1n",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_M_B",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C27",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U8",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C28",
+   "value": "100p",
+   "isFitted": false,
+   "pins": {
+    "1": "TXRX_BUS",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C29",
+   "value": "1n",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_A_A",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C3",
+   "value": "10u/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_REG",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C30",
+   "value": "1n",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_A_B",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C31",
+   "value": "100p",
+   "isFitted": false,
+   "pins": {
+    "1": "DROP_BUS",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C32",
+   "value": "100n/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C33",
+   "value": "100n/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C4",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_REG",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C6",
+   "value": "100n",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C7",
+   "value": "22p",
+   "isFitted": true,
+   "pins": {
+    "1": "OSC1",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C8",
+   "value": "22p",
+   "isFitted": true,
+   "pins": {
+    "1": "OSC2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C9",
+   "value": "100u/50V",
+   "isFitted": true,
+   "pins": {
+    "1": "VMOT",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "D1",
+   "value": "1N5822",
+   "isFitted": true,
+   "pins": {
+    "1": "12V_P",
+    "2": "12V_F"
+   }
+  },
+  {
+   "ref": "D10",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_PWR_A"
+   }
+  },
+  {
+   "ref": "D11",
+   "value": "yellow 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_COM_A"
+   }
+  },
+  {
+   "ref": "D12",
+   "value": "red 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_RC4_A"
+   }
+  },
+  {
+   "ref": "D15",
+   "value": "BAT85",
+   "isFitted": true,
+   "pins": {
+    "1": "MCLR_PU",
+    "2": "VCC_U5"
+   }
+  },
+  {
+   "ref": "D16",
+   "value": "P6KE6.8A",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "D17",
+   "value": "1N4007",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "VCC_REG"
+   }
+  },
+  {
+   "ref": "D18",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_IN_A"
+   }
+  },
+  {
+   "ref": "D21",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_S1_A"
+   }
+  },
+  {
+   "ref": "D22",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_S2_A"
+   }
+  },
+  {
+   "ref": "D23",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_S3_A"
+   }
+  },
+  {
+   "ref": "D24",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_S4_A"
+   }
+  },
+  {
+   "ref": "D25",
+   "value": "red 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "MOT_B",
+    "2": "LED_MOT"
+   }
+  },
+  {
+   "ref": "D26",
+   "value": "green 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "LED_MOT",
+    "2": "MOT_B"
+   }
+  },
+  {
+   "ref": "D27",
+   "value": "yellow 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_E1_A"
+   }
+  },
+  {
+   "ref": "D28",
+   "value": "yellow 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_E2_A"
+   }
+  },
+  {
+   "ref": "D29",
+   "value": "yellow 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_E3_A"
+   }
+  },
+  {
+   "ref": "D3",
+   "value": "1N4148",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_SRC",
+    "2": "TX_D3"
+   }
+  },
+  {
+   "ref": "D30",
+   "value": "yellow 3mm",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "LED_E4_A"
+   }
+  },
+  {
+   "ref": "D4",
+   "value": "P6KE18A",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "D5",
+   "value": "P4KE22CA",
+   "isFitted": true,
+   "pins": {
+    "1": "TXRX_BUS",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "D6",
+   "value": "P4KE22CA",
+   "isFitted": true,
+   "pins": {
+    "1": "DROP_BUS",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "D9",
+   "value": "1N4148",
+   "isFitted": true,
+   "pins": {
+    "1": "UART_TXIN",
+    "2": "TXRX_BUS"
+   }
+  },
+  {
+   "ref": "F1",
+   "value": "MF-R185 (1,85 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "PWR_FUSED",
+    "2": "12V_F"
+   }
+  },
+  {
+   "ref": "F10",
+   "value": "ATO 5A",
+   "isFitted": true,
+   "pins": {
+    "1": "PWR_IN",
+    "2": "PWR_FUSED"
+   }
+  },
+  {
+   "ref": "F2",
+   "value": "MF-R050 (0,5 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V_OUT",
+    "2": "D12V_HC"
+   }
+  },
+  {
+   "ref": "F3",
+   "value": "MF-R160 (1,6 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V_OUT",
+    "2": "D12V_J1"
+   }
+  },
+  {
+   "ref": "F4",
+   "value": "MF-R010 (0,1 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_MCU",
+    "2": "VCC_U5"
+   }
+  },
+  {
+   "ref": "F5",
+   "value": "MF-R010 (0,1 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_ENCS",
+    "2": "VCC_U7"
+   }
+  },
+  {
+   "ref": "F6",
+   "value": "MF-R010 (0,1 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "VCC_U8"
+   }
+  },
+  {
+   "ref": "F7",
+   "value": "MF-R020 (0,2 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "VCC_U6"
+   }
+  },
+  {
+   "ref": "F8",
+   "value": "MF-R075 (0,75 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V_MOT",
+    "2": "VMOT_F"
+   }
+  },
+  {
+   "ref": "F9",
+   "value": "MF-R020 (0,2 A)",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_ENCS",
+    "2": "VCC_ENC"
+   }
+  },
+  {
+   "ref": "H1",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H2",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H3",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H4",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "J10",
+   "value": "MOTOR",
+   "isFitted": true,
+   "pins": {
+    "1": "MOTOR_1",
+    "3": "MOTOR_2"
+   }
+  },
+  {
+   "ref": "J11",
+   "value": "MOTOR-IR",
+   "isFitted": true,
+   "pins": {
+    "1": "MIR_1",
+    "2": "MIR_2",
+    "3": "MIR_3",
+    "4": "MIR_4"
+   }
+  },
+  {
+   "ref": "J12",
+   "value": "AXIS-IR",
+   "isFitted": true,
+   "pins": {
+    "1": "AIR_1",
+    "2": "AIR_2",
+    "3": "AIR_3",
+    "4": "AIR_4"
+   }
+  },
+  {
+   "ref": "J13",
+   "value": "JMP 5V",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_REG",
+    "2": "VCC"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "J14",
+   "value": "JMP MOTOR",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "D12V_MOT"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "J15",
+   "value": "JMP 12V OUT",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "D12V_OUT"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "J16",
+   "value": "JMP 5V ENC",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "VCC_ENCS"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "J17",
+   "value": "JMP 5V PIC",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "VCC_MCU"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "J2",
+   "value": "DC 12V 5.5/2.1",
+   "isFitted": true,
+   "pins": {
+    "1": "PWR_IN",
+    "2": "PWR_RET2",
+    "3": "PWR_RET3"
+   }
+  },
+  {
+   "ref": "J3",
+   "value": "ON/OFF",
+   "isFitted": true,
+   "pins": {
+    "1": "12V_P",
+    "2": "12V_SW"
+   }
+  },
+  {
+   "ref": "J4",
+   "value": "HC",
+   "isFitted": true,
+   "pins": {
+    "2": "HC_TXRX",
+    "3": "HC_12V",
+    "4": "HC_TXRX",
+    "5": "HC_GND",
+    "6": "HC_DROP"
+   }
+  },
+  {
+   "ref": "J5",
+   "value": "AZ MOTOR",
+   "isFitted": true,
+   "pins": {
+    "1": "J1_12V",
+    "3": "J1_TXRX",
+    "4": "J1_12V",
+    "5": "J1_TXRX",
+    "6": "J1_GND",
+    "7": "J1_DROP",
+    "8": "J1_GND"
+   }
+  },
+  {
+   "ref": "J6",
+   "value": "ICSP",
+   "isFitted": true,
+   "pins": {
+    "1": "MCLR",
+    "2": "VCC",
+    "3": "GND",
+    "4": "PGD",
+    "5": "PGC"
+   }
+  },
+  {
+   "ref": "J7",
+   "value": "UART 5V",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "TXRX_BUS",
+    "3": "UART_TXIN",
+    "4": "DROP_BUS"
+   }
+  },
+  {
+   "ref": "J8",
+   "value": "P4 JP1-JP3",
+   "isFitted": true,
+   "pins": {
+    "1": "RA0_JP1",
+    "2": "GND",
+    "3": "RA1_JP2",
+    "4": "GND",
+    "5": "RA2_JP3",
+    "6": "GND"
+   }
+  },
+  {
+   "ref": "J9",
+   "value": "ALT/AZ",
+   "isFitted": true,
+   "pins": {
+    "1": "ALTAZ",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "JP4",
+   "value": "ENC SEL",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB2",
+    "2": "ENC_SEL_RB2",
+    "3": "ENC_RB3",
+    "4": "ENC_SEL_RB3",
+    "5": "ENC_RB4",
+    "6": "ENC_SEL_RB4",
+    "7": "ENC_RB5",
+    "8": "ENC_SEL_RB5"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6"
+    ],
+    [
+     "7",
+     "8"
+    ]
+   ]
+  },
+  {
+   "ref": "JP5",
+   "value": "TX SEL",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_Q1",
+    "2": "TXRX_BUS",
+    "3": "TX_D3"
+   },
+   "bridges": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "ref": "JP6",
+   "value": "RX BYPASS",
+   "isFitted": true,
+   "pins": {
+    "1": "TXRX_BUS",
+    "2": "RX_PIC"
+   }
+  },
+  {
+   "ref": "L1",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "12V_SW",
+    "2": "D12V"
+   }
+  },
+  {
+   "ref": "L10",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "HC_GND",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L11",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "HC_DROP",
+    "2": "DROP_BUS"
+   }
+  },
+  {
+   "ref": "L12",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "MOT_A",
+    "2": "MOTOR_2"
+   }
+  },
+  {
+   "ref": "L13",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "MOT_B",
+    "2": "MOTOR_1"
+   }
+  },
+  {
+   "ref": "L14",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "AIR_1",
+    "2": "VCC_ENC"
+   }
+  },
+  {
+   "ref": "L15",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "AIR_2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L16",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "AIR_3",
+    "2": "ENC_A_A"
+   }
+  },
+  {
+   "ref": "L17",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "AIR_4",
+    "2": "ENC_A_B"
+   }
+  },
+  {
+   "ref": "L18",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "MIR_1",
+    "2": "VCC_ENC"
+   }
+  },
+  {
+   "ref": "L19",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "MIR_2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L2",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "VMOT_F",
+    "2": "VMOT"
+   }
+  },
+  {
+   "ref": "L20",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "MIR_3",
+    "2": "ENC_M_A"
+   }
+  },
+  {
+   "ref": "L21",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "MIR_4",
+    "2": "ENC_M_B"
+   }
+  },
+  {
+   "ref": "L22",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "PWR_RET3",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L23",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "HC_GND",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L24",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "J1_GND",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L3",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "PWR_RET2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L4",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V_J1",
+    "2": "J1_12V"
+   }
+  },
+  {
+   "ref": "L5",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "J1_TXRX",
+    "2": "TXRX_BUS"
+   }
+  },
+  {
+   "ref": "L6",
+   "value": "power ferrite 3A axial",
+   "isFitted": true,
+   "pins": {
+    "1": "J1_GND",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "L7",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "J1_DROP",
+    "2": "DROP_BUS"
+   }
+  },
+  {
+   "ref": "L8",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V_HC",
+    "2": "HC_12V"
+   }
+  },
+  {
+   "ref": "L9",
+   "value": "axial ferrite",
+   "isFitted": true,
+   "pins": {
+    "1": "HC_TXRX",
+    "2": "TXRX_BUS"
+   }
+  },
+  {
+   "ref": "Q1",
+   "value": "2N7000",
+   "isFitted": true,
+   "pins": {
+    "1": "GND",
+    "2": "TX_INV",
+    "3": "Q1_D"
+   }
+  },
+  {
+   "ref": "Q2",
+   "value": "2N7000",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_SRC",
+    "2": "VCC_U5",
+    "3": "TX_BUF"
+   }
+  },
+  {
+   "ref": "R1",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "DROP_BUS"
+   }
+  },
+  {
+   "ref": "R10",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "RA0_JP1"
+   }
+  },
+  {
+   "ref": "R11",
+   "value": "1k",
+   "isFitted": false,
+   "pins": {
+    "1": "OUTD",
+    "2": "ENC_A_A"
+   }
+  },
+  {
+   "ref": "R2",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "TXRX_BUS"
+   }
+  },
+  {
+   "ref": "R20",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "MCLR_PU",
+    "2": "MCLR"
+   }
+  },
+  {
+   "ref": "R3",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "ALTAZ"
+   }
+  },
+  {
+   "ref": "R30",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_M_A",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R31",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "INA_N",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R32",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "INA_N",
+    "2": "OUTA"
+   }
+  },
+  {
+   "ref": "R33",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_A_B",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R34",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "INC_N",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R35",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "INC_N",
+    "2": "OUTC"
+   }
+  },
+  {
+   "ref": "R36",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_M_B",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R37",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "INB_N",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R38",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "INB_N",
+    "2": "OUTB"
+   }
+  },
+  {
+   "ref": "R39",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_A_A",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R40",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "IND_N",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R41",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "IND_N",
+    "2": "OUTD"
+   }
+  },
+  {
+   "ref": "R44",
+   "value": "220R",
+   "isFitted": true,
+   "pins": {
+    "1": "PWM_A",
+    "2": "IN2"
+   }
+  },
+  {
+   "ref": "R45",
+   "value": "220R",
+   "isFitted": true,
+   "pins": {
+    "1": "PWM_B",
+    "2": "IN1"
+   }
+  },
+  {
+   "ref": "R5",
+   "value": "1k",
+   "isFitted": false,
+   "pins": {
+    "1": "OUTA",
+    "2": "ENC_M_B"
+   }
+  },
+  {
+   "ref": "R50",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "TXRX_BUS",
+    "2": "RX_PIC"
+   }
+  },
+  {
+   "ref": "R51",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "DROP_BUS",
+    "2": "DROP_PIC"
+   }
+  },
+  {
+   "ref": "R52",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "TX_BUF"
+   }
+  },
+  {
+   "ref": "R53",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "TXRX_BUS",
+    "2": "COM_SENSE"
+   }
+  },
+  {
+   "ref": "R54",
+   "value": "2k2",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC",
+    "2": "LED_PWR_A"
+   }
+  },
+  {
+   "ref": "R55",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "COM_LED",
+    "2": "LED_COM_A"
+   }
+  },
+  {
+   "ref": "R56",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "RC4_LED",
+    "2": "LED_RC4_A"
+   }
+  },
+  {
+   "ref": "R6",
+   "value": "1k",
+   "isFitted": false,
+   "pins": {
+    "1": "OUTC",
+    "2": "ENC_A_B"
+   }
+  },
+  {
+   "ref": "R60",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "RA0_PIN",
+    "2": "RA0_JP1"
+   }
+  },
+  {
+   "ref": "R61",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "RA1_PIN",
+    "2": "RA1_JP2"
+   }
+  },
+  {
+   "ref": "R62",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "RA2_PIN",
+    "2": "RA2_JP3"
+   }
+  },
+  {
+   "ref": "R63",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "RA3_PIN",
+    "2": "ALTAZ"
+   }
+  },
+  {
+   "ref": "R64",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_SEL_RB2",
+    "2": "RB2_PIN"
+   }
+  },
+  {
+   "ref": "R65",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_SEL_RB3",
+    "2": "RB3_PIN"
+   }
+  },
+  {
+   "ref": "R66",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_SEL_RB4",
+    "2": "RB4_PIN"
+   }
+  },
+  {
+   "ref": "R67",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_SEL_RB5",
+    "2": "RB5_PIN"
+   }
+  },
+  {
+   "ref": "R68",
+   "value": "220R",
+   "isFitted": true,
+   "pins": {
+    "1": "MOT_EN",
+    "2": "L293_EN"
+   }
+  },
+  {
+   "ref": "R69",
+   "value": "220R",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_PIC",
+    "2": "TX_SRC"
+   }
+  },
+  {
+   "ref": "R7",
+   "value": "1k",
+   "isFitted": false,
+   "pins": {
+    "1": "OUTB",
+    "2": "ENC_M_A"
+   }
+  },
+  {
+   "ref": "R70",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "12V_P",
+    "2": "LED_IN_A"
+   }
+  },
+  {
+   "ref": "R71",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_INV",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R72",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "L293_EN",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R73",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "IN1",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R74",
+   "value": "10k",
+   "isFitted": true,
+   "pins": {
+    "1": "IN2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R76",
+   "value": "2k2",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R77",
+   "value": "100R",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_Q1",
+    "2": "Q1_D"
+   }
+  },
+  {
+   "ref": "R8",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "RA2_JP3"
+   }
+  },
+  {
+   "ref": "R80",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "VMOT",
+    "2": "LED_S1_A"
+   }
+  },
+  {
+   "ref": "R81",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V_OUT",
+    "2": "LED_S2_A"
+   }
+  },
+  {
+   "ref": "R82",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "LED_S3_A"
+   }
+  },
+  {
+   "ref": "R83",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_ENCS",
+    "2": "LED_S4_A"
+   }
+  },
+  {
+   "ref": "R84",
+   "value": "2k2",
+   "isFitted": true,
+   "pins": {
+    "1": "MOT_A",
+    "2": "LED_MOT"
+   }
+  },
+  {
+   "ref": "R85",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB2",
+    "2": "LED_E1_A"
+   }
+  },
+  {
+   "ref": "R86",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB3",
+    "2": "LED_E2_A"
+   }
+  },
+  {
+   "ref": "R87",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB4",
+    "2": "LED_E3_A"
+   }
+  },
+  {
+   "ref": "R88",
+   "value": "4k7",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB5",
+    "2": "LED_E4_A"
+   }
+  },
+  {
+   "ref": "R89",
+   "value": "1k",
+   "isFitted": true,
+   "pins": {
+    "1": "RA5_PIN",
+    "2": "RA5_PAD"
+   }
+  },
+  {
+   "ref": "R9",
+   "value": "47k",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC_U5",
+    "2": "RA1_JP2"
+   }
+  },
+  {
+   "ref": "R90",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "RB0_PD",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R91",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "RB1_PD",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R92",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "PGC",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R93",
+   "value": "100k",
+   "isFitted": true,
+   "pins": {
+    "1": "PGD",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "TP1",
+   "value": "12V",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V"
+   }
+  },
+  {
+   "ref": "TP10",
+   "value": "PWM-A",
+   "isFitted": true,
+   "pins": {
+    "1": "PWM_A"
+   }
+  },
+  {
+   "ref": "TP11",
+   "value": "PWM-B",
+   "isFitted": true,
+   "pins": {
+    "1": "PWM_B"
+   }
+  },
+  {
+   "ref": "TP12",
+   "value": "ENC-RB2",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB2"
+   }
+  },
+  {
+   "ref": "TP13",
+   "value": "ENC-RB3",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB3"
+   }
+  },
+  {
+   "ref": "TP14",
+   "value": "ENC-RB4",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB4"
+   }
+  },
+  {
+   "ref": "TP15",
+   "value": "ENC-RB5",
+   "isFitted": true,
+   "pins": {
+    "1": "ENC_RB5"
+   }
+  },
+  {
+   "ref": "TP16",
+   "value": "VMOT",
+   "isFitted": true,
+   "pins": {
+    "1": "VMOT"
+   }
+  },
+  {
+   "ref": "TP17",
+   "value": "RA5",
+   "isFitted": true,
+   "pins": {
+    "1": "RA5_PAD"
+   }
+  },
+  {
+   "ref": "TP2",
+   "value": "5V",
+   "isFitted": true,
+   "pins": {
+    "1": "VCC"
+   }
+  },
+  {
+   "ref": "TP3",
+   "value": "GND",
+   "isFitted": true,
+   "pins": {
+    "1": "GND"
+   }
+  },
+  {
+   "ref": "TP4",
+   "value": "GND",
+   "isFitted": true,
+   "pins": {
+    "1": "GND"
+   }
+  },
+  {
+   "ref": "TP5",
+   "value": "TxRxD",
+   "isFitted": true,
+   "pins": {
+    "1": "TXRX_BUS"
+   }
+  },
+  {
+   "ref": "TP6",
+   "value": "RX",
+   "isFitted": true,
+   "pins": {
+    "1": "RX_PIC"
+   }
+  },
+  {
+   "ref": "TP7",
+   "value": "TX",
+   "isFitted": true,
+   "pins": {
+    "1": "TX_PIC"
+   }
+  },
+  {
+   "ref": "TP8",
+   "value": "MCLR",
+   "isFitted": true,
+   "pins": {
+    "1": "MCLR"
+   }
+  },
+  {
+   "ref": "TP9",
+   "value": "EN",
+   "isFitted": true,
+   "pins": {
+    "1": "MOT_EN"
+   }
+  },
+  {
+   "ref": "U1",
+   "value": "L7805",
+   "isFitted": true,
+   "pins": {
+    "1": "D12V",
+    "2": "GND",
+    "3": "VCC_REG"
+   }
+  },
+  {
+   "ref": "U5",
+   "value": "PIC16F886-I/SP",
+   "isFitted": true,
+   "pins": {
+    "1": "MCLR",
+    "2": "RA0_PIN",
+    "3": "RA1_PIN",
+    "4": "RA2_PIN",
+    "5": "RA3_PIN",
+    "6": "DROP_PIC",
+    "7": "RA5_PIN",
+    "8": "GND",
+    "9": "OSC1",
+    "10": "OSC2",
+    "11": "MOT_EN",
+    "12": "PWM_B",
+    "13": "PWM_A",
+    "15": "RC4_LED",
+    "17": "TX_PIC",
+    "18": "RX_PIC",
+    "19": "GND",
+    "20": "VCC_U5",
+    "21": "RB0_PD",
+    "22": "RB1_PD",
+    "23": "RB2_PIN",
+    "24": "RB3_PIN",
+    "25": "RB4_PIN",
+    "26": "RB5_PIN",
+    "27": "PGC",
+    "28": "PGD"
+   }
+  },
+  {
+   "ref": "U6",
+   "value": "L293D",
+   "isFitted": true,
+   "pins": {
+    "1": "L293_EN",
+    "2": "IN1",
+    "3": "MOT_A",
+    "4": "GND",
+    "5": "GND",
+    "6": "MOT_B",
+    "7": "IN2",
+    "8": "VMOT",
+    "9": "GND",
+    "10": "GND",
+    "12": "GND",
+    "13": "GND",
+    "15": "GND",
+    "16": "VCC_U6"
+   }
+  },
+  {
+   "ref": "U7",
+   "value": "LM2902N",
+   "isFitted": true,
+   "pins": {
+    "1": "OUTA",
+    "2": "INA_N",
+    "3": "ENC_M_B",
+    "4": "VCC_U7",
+    "5": "ENC_M_A",
+    "6": "INB_N",
+    "7": "OUTB",
+    "8": "OUTC",
+    "9": "INC_N",
+    "10": "ENC_A_B",
+    "11": "GND",
+    "12": "ENC_A_A",
+    "13": "IND_N",
+    "14": "OUTD"
+   }
+  },
+  {
+   "ref": "U8",
+   "value": "74HC14",
+   "isFitted": true,
+   "pins": {
+    "1": "OUTB",
+    "2": "ENC_RB4",
+    "3": "TX_BUF",
+    "4": "TX_INV",
+    "5": "COM_SENSE",
+    "6": "COM_LED",
+    "7": "GND",
+    "8": "ENC_RB2",
+    "9": "OUTD",
+    "10": "ENC_RB3",
+    "11": "OUTA",
+    "12": "ENC_RB5",
+    "13": "OUTC",
+    "14": "VCC_U8"
+   }
+  },
+  {
+   "ref": "Y1",
+   "value": "20MHz",
+   "isFitted": true,
+   "pins": {
+    "1": "OSC1",
+    "2": "OSC2"
+   }
+  }
+ ]
+}

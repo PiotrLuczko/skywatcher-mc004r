@@ -21,6 +21,21 @@ jobs:
       # The firmware is not in the repository, so the tests that run it are skipped here.
       - run: npm test
 
+  # The board definition of both boards (netlist.py and its two parts lists); the tests that need KiCad's own
+  # footprint library are skipped here.
+  definition:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kicad
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python3 -B -m unittest discover -s tests
+
+  # The PCBWay parts list of every board against its design.
   parts-list:
     runs-on: ubuntu-latest
     steps:

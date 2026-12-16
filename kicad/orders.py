@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""All order files in one place: python3 orders.py [smd4|all] (default: every board in variants.py)
+"""All order files in one place: python3 orders.py [smd4|tht|all] (default: every board in variants.py)
 
 mc004r/orders/
   UPLOAD_GUIDE.md
   pcbway/smd_4layer/   full SMD assembly on both sides (PCBWay buys everything)
+  pcbway/tht_2layer/   full through-hole assembly, chips in sockets (PCBWay buys everything)
 Files: <name>_gerber.zip, <name>_BOM.csv, <name>_CPL.csv, <name>_assembly_top/bottom.pdf, ASSEMBLY_NOTES.txt,
-ORDER.md, MC004d.hex, preview/ (renders, do not upload). 1:1 print for a test fit: mc004r/smd_4layer/render/.
-(The JLCPCB packages and the through-hole variant were retired on 2026-11-26; archive: mc004r/single_board_archive_2026-11-26.zip.)
+ORDER.md, MC004d.hex, preview/ (renders, do not upload). 1:1 print for a test fit: mc004r/<board folder>/render/.
+(The JLCPCB packages were retired on 2026-11-26.)
 """
 import gc, os, shutil, sys
 from pathlib import Path
@@ -20,8 +21,13 @@ NOT_READY = []      # e.g. ['what blocks the order'] -> DO_NOT_SEND.txt and a DR
 
 INFO = f"""# What to upload where
 
-One order: `pcbway/smd_4layer/` (SMD board, 4 layers, {orig.SIZE_TEXT}; PCBWay, full assembly on both
-sides, they buy all parts, including the ICSP header J6).
+One order per board you choose; each folder is complete on its own:
+
+- `pcbway/smd_4layer/`: SMD board, 4 layers, {orig.SIZE_TEXT} (the size of the original); full assembly on both sides.
+- `pcbway/tht_2layer/`: through-hole board, 2 layers, bigger than the original (it needs its own enclosure), easy to
+  repair with a soldering iron; full assembly, the chips in sockets.
+
+PCBWay buys all parts of both, including the ICSP header J6.
 
 | File | On the site |
 |---|---|

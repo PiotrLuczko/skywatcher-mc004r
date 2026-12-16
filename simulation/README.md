@@ -1,12 +1,14 @@
 # Telescope simulation with MC004-R boards
 
 The real `MC004d.hex` firmware runs on an emulated PIC16F886 in two boards at once. The circuit is read from the KiCad
-board file, and the hand controller sends commands bit by bit on the shared data line. Motors and encoders are a
+board file of each design (`circuit/smd4.json`: the SMD board, `circuit/tht.json`: the through-hole board; the tests run
+on both), and the hand controller sends commands bit by bit on the shared data line. Motors and encoders are a
 mechanical model.
 
 - `npm test` runs the tests (Node 24). The firmware is not in this repository: the main [README](../README.md) says
   where the tests expect it. Without it the tests that run it are skipped, as on GitHub Actions.
-- `npm run circuit` reads the circuit again. Run it after every change to the board; a test checks that they match.
+- `npm run circuit` reads the circuits of both boards again. Run it after every change to a board; a test checks that
+  they match.
 
 ## Assumptions (nothing on this list has been measured)
 
@@ -16,7 +18,10 @@ mechanical model.
 - Hand controller: draws 100 mA at 12 V, has no pull-up of its own on the data line, high-level threshold 2.5 V.
 - PIC inputs switch at the guaranteed thresholds (DS40001291H, p. 245), i.e. in the worst case.
 - The TX pin is released while the transmitter is off. Holding it high gives the same replies.
-- Fuses have only their cold resistance; tripping is not modelled.
+- Fuses have only their cold resistance; tripping is not modelled. The polymer fuses of the through-hole board have
+  the largest resistance the Bourns MF-R datasheet allows for a new part (Rmax at 23 °C).
+- Through-hole ferrite beads (ZE ZER6H): 0.03 Ω each; their datasheet gives no DC resistance.
+- The 5 A blade fuse (ATO) of the through-hole board: 0.01 Ω, like the 5 A SMD fuse.
 
 ## Results from 2026-12-13
 

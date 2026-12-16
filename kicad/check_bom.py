@@ -2,7 +2,7 @@
 """Checks the parts list of each board's PCBWay package: every board part exactly once, BOM = CPL,
 references -> values in the design, values encoded in the R/C part numbers.
 
-python3 check_bom.py [smd4|all]   (default: every board in variants.py)
+python3 check_bom.py [smd4|tht|all]   (default: every board in variants.py)
 """
 import csv, re, sys
 from dataclasses import dataclass, field
@@ -86,7 +86,7 @@ def code_val(code, digits):   # EIA: '1002' -> 100*10^2 ; '104' -> 10*10^4
 
 
 def mpn_value(mpn):
-    m = re.search(r'0805W8F(\d{4})', mpn)
+    m = re.search(r'(?:0805W8F|MFR0W4F)(\d{4})', mpn)      # UNI-ROYAL SMD 0805 / through-hole 0.25 W
     if m: return 'R', code_val(m.group(1), 3)
     m = re.search(r'CC0805KRX7R9BB(\d{3})|CL21[BC](\d{3})|CL31A(\d{3})|1210B(\d{3})', mpn)
     if m:
