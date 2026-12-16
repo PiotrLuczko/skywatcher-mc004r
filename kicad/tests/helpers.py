@@ -1,11 +1,11 @@
 """Shared helpers for the tests of the board definition."""
 import copy
 
-import netlist
 import netlist_smd
+import netlist_tht
 
 # the two parts lists made from netlist.py: through-hole footprints and the 4-layer SMD board
-BOARD_PART_LISTS = {'tht': netlist.PARTS, 'smd4': netlist_smd.PARTS4}
+BOARD_PART_LISTS = {'tht': netlist_tht.PARTS_THT, 'smd4': netlist_smd.PARTS4}
 
 
 def part(parts, ref):

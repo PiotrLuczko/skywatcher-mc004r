@@ -22,6 +22,7 @@ TO = pcbnew.ToMM
 PAD_GAP = 0.15     # gap between text and pads (solder mask)
 SILK_GAP = 0.15    # gap between texts
 EDGE_GAP = 0.3     # from the board edge
+SECTION_TITLE_DROPS = (0, 0.25, 0.5)    # a section title not kept in place may move this far down, into its section
 CELL = 2.0
 SILK_LAYERS = (pcbnew.F_SilkS, pcbnew.B_SilkS)
 LABEL_RADII = (0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0)     # mm from the original position, for board texts
@@ -230,9 +231,9 @@ def main(pcb, min_size):
                                   (cx0 - g - tw / 2, my + f * (cy1 - cy0)), (cx1 + g + tw / 2, my + f * (cy1 - cy0))]
                     for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
                         cands.append((mx + dx * ((cx1 - cx0) / 2 + g + tw / 2), my + dy * ((cy1 - cy0) / 2 + g + th / 2)))
-                elif TO(h0) >= 1.5:     # section title: horizontal only, does not jump over section lines
+                elif TO(h0) >= 1.5:     # section title: along its section line, or a little lower, off the line
                     for dx in [0] + [s * k * 0.5 for k in range(1, 81) for s in (1, -1)]:
-                        cands.append((x + dx, y))
+                        cands += [(x + dx, y + dy) for dy in SECTION_TITLE_DROPS]
                 else:
                     for rr in (FALLBACK_LABEL_RADII if is_fallback else LABEL_RADII):
                         for dx, dy in ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1)):

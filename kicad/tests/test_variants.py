@@ -2,6 +2,7 @@ import unittest
 from pathlib import Path
 
 import netlist_smd
+import netlist_tht
 from variants import VARIANTS, parse_build_args
 
 KICAD = Path(__file__).resolve().parent.parent
@@ -30,6 +31,16 @@ class SmdVariantTest(unittest.TestCase):
 
     def test_smd_parts_are_the_4_layer_list(self):
         self.assertIs(VARIANTS['smd4'].parts(), netlist_smd.PARTS4)
+
+
+class ThroughHoleVariantTest(unittest.TestCase):
+    def test_tht_files_have_their_own_folder(self):
+        tht = VARIANTS['tht']
+        self.assertEqual(tht.pcb, KICAD / 'mc004r' / 'tht_2layer' / 'mc004r_tht.kicad_pcb')
+        self.assertEqual(tht.order_directory, KICAD / 'mc004r' / 'orders' / 'pcbway' / 'tht_2layer')
+
+    def test_tht_parts_are_the_through_hole_list(self):
+        self.assertIs(VARIANTS['tht'].parts(), netlist_tht.PARTS_THT)
 
 
 if __name__ == '__main__':

@@ -1,10 +1,12 @@
-"""Parts table of the SMD variant (4 layers): value from netlist_smd.py -> LCSC number and manufacturer part.
+"""Parts tables of both boards: value -> LCSC number and manufacturer part (LCSC: the SMD board, LCSC_THT: the THT board).
 
-Used by export_assembly.py (BOM for PCBWay; LCSC as the preferred supplier), netlist_smd.py (hidden LCSC / MPN fields
-in the schematic) and check_bom.py. Numbers checked on lcsc.com on 2026-11-19/20 and 2026-11-26
-(SMAJ18CA, PTC 2.0 A and 1.5 A, 5 A fuse, power ferrite); stock levels change.
+Used by export_assembly.py (BOM for PCBWay; LCSC as the preferred supplier), netlist_smd.py and netlist_tht.py (hidden
+LCSC / MPN fields in the schematic, with_order_fields) and check_bom.py. SMD numbers checked on lcsc.com on 2026-11-19/20
+and 2026-11-26 (SMAJ18CA, PTC 2.0 A and 1.5 A, 5 A fuse, power ferrite); THT numbers on 2026-12-16 (NOT_CHECKED_THT lists
+what could not be confirmed); stock levels change.
 (Formerly export_jlcpcb.py; the JLCPCB packages were retired on 2026-11-26.)
 """
+import copy
 import re
 
 # value -> (LCSC, manufacturer description); checked on the product pages / LCSC search results
@@ -51,7 +53,8 @@ EN = {
     'PTC 1812 0,75 A': 'PTC resettable fuse 0.75A 1812',
     'MF-R010 (0,1 A)': 'PTC resettable fuse 0.1A radial', 'MF-R020 (0,2 A)': 'PTC resettable fuse 0.2A radial',
     'MF-R050 (0,5 A)': 'PTC resettable fuse 0.5A radial', 'MF-R075 (0,75 A)': 'PTC resettable fuse 0.75A radial',
-    'MF-R160 (1,6 A)': 'PTC resettable fuse 1.6A radial', 'MF-R200 (2,0 A)': 'PTC resettable fuse 2.0A radial',
+    'MF-R160 (1,6 A)': 'PTC resettable fuse 1.6A radial', 'MF-R185 (1,85 A)': 'PTC resettable fuse 1.85A radial',
+    'power ferrite 3A axial': 'Power ferrite bead 600R 3A axial',
     'SF-1206F500 (5 A)': 'Fuse 5A fast 1206', 'ATO 5A': 'ATO blade fuse holder + 5A fuse',
     'L78M05ABDT (-40 C)': '5V regulator L78M05ABDT', 'L7805': '5V regulator L7805ABV',
     'JMP 5V': 'Jumper header 1x2 (5V)', 'JMP 12V OUT': 'Jumper header 1x2 (12V OUT)',
@@ -105,13 +108,87 @@ DNP = {
     'C28': 'TxRxD line filter, empty on the original',
     'C31': 'DROP line filter, empty on the original',
 }
-# jacks and the UART header: no LCSC number (PCBWay buys them by manufacturer part number, e.g. Digi-Key / Mouser)
-LCSC.update({
+# jacks of both boards: no LCSC number (PCBWay buys them by manufacturer part number, e.g. Digi-Key / Mouser)
+JACKS = {
     'DC 12V 5.5/2.1': ('', 'SameSky(CUI) PJ-006A DC jack 5.5x2.0mm pin (mates with 5.5x2.1mm plug) VERTICAL, height 13.2mm'),
     'HC': ('', 'On-Shore PJ012-6P6CX RJ12 6P6C jack VERTICAL (top entry), unshielded, height 16.4mm'),
     'AZ MOTOR': ('', 'On-Shore PJ012-8P8CX RJ45 8P8C jack VERTICAL (top entry), unshielded, height 16.4mm'),
+}
+LCSC.update({
+    **JACKS,
     'UART 5V': ('', 'Amphenol 95293-401A04LF 1x4 SMD pin header'),
     'ALT/AZ': ('', 'Amphenol 95293-401A03LF 1x3 SMD pin header (optional 2.54mm jumper shunt e.g. LCSC C132447, see ASSEMBLY_NOTES item 4)'),
+    'ICSP': ('C178297', 'Amphenol 95293-401A06LF 1x6 SMD pin header'),
 })
 NO_PART = ('TestPoint', 'MountingHole', 'SolderJumper')     # bare copper pads
-LCSC['ICSP'] = ('C178297', 'Amphenol 95293-401A06LF 1x6 SMD pin header')
+
+# THT board: value from netlist.py -> (LCSC or '' when PCBWay buys by manufacturer part, manufacturer part and description)
+SHUNT = '2.54mm jumper shunt e.g. LCSC C132447'
+LCSC_THT = {
+    '10k': ('C57436', 'UNI-ROYAL MFR0W4F1002A50 0.25W 1%'), '1k': ('C57435', 'UNI-ROYAL MFR0W4F1001A50 0.25W 1%'),
+    '4k7': ('C57204', 'UNI-ROYAL MFR0W4F4701A50 0.25W 1%'), '220R': ('C57439', 'UNI-ROYAL MFR0W4F2200A50 0.25W 1%'),
+    '100R': ('C57438', 'UNI-ROYAL MFR0W4F1000A50 0.25W 1%'), '2k2': ('C176489', 'YAGEO MFR-25JT-52-2K2 0.25W 5%'),
+    '47k': ('C410613', 'TyoHM RN1/4W-47K 0.25W 1%'), '100k': ('C119369', 'CCO MF1/4W-100K 0.25W 1%'),
+    '100n': ('C84772', 'FH CT4-0805B104K500F3 X7R 50V P5.08'), '100n/50V': ('C84772', 'FH CT4-0805B104K500F3 X7R 50V P5.08'),
+    '1n': ('C5632431', 'KNSCHA 178MU0007 1nF X7R 50V P5.08'),
+    '22p': ('', 'KEMET C315C220J5G5TA 22pF 50V C0G radial P5.08'),
+    '10u/50V X7R': ('', 'TDK FG20X7R1H106KRT06 10uF 50V X7R radial P5.0, -55..125C (Digi-Key)'),
+    '10u/50V': ('C46867109', 'Econd 10UF50VC110GL 10uF 50V 5x11 P2.0 -40..105C'),
+    '100u/50V': ('C116229', 'Nichicon UHE1H101MPD 100uF 50V 8x11.5 P3.5 -40..105C'),
+    '20MHz': ('C2842311', 'HCI X49ST2-20.000-F20JGDT HC-49S 20pF -40..85C'),
+    '1N4007': ('C2457', 'MDD 1N4007G DO-41'), '1N4148': ('C258182', 'onsemi 1N4148 DO-35'),
+    '1N5822': ('C2476', 'MDD 1N5822 DO-201AD'), 'BAT85': ('C134301', 'Nexperia BAT85,133 DO-34'),
+    'P6KE18A': ('C1975053', 'Vishay P6KE18A-E3/54 DO-15'), 'P6KE6.8A': ('C409413', 'Littelfuse P6KE6.8A DO-15'),
+    'P4KE22CA': ('C3718430', 'DIOTEC P4KE22CA bidirectional 400W DO-15'),
+    '2N7000': ('C9114', 'JSCJ 2N7000 TO-92'), 'L7805': ('C16807', 'ST L7805ABV TO-220 -40..125C'),
+    'axial ferrite': ('C42381113', 'ZE ZER6H-6*10-2.5T 600R@100MHz 3A, 6-hole bead D6xL10 axial'),
+    'power ferrite 3A axial': ('C42381113', 'ZE ZER6H-6*10-2.5T 600R@100MHz 3A, 6-hole bead D6xL10 axial'),
+    'green 3mm': ('C598416', 'Kingbright L-34GD 3mm green diffused'),
+    'yellow 3mm': ('C85160', 'Everlight 204-10UYD/S530-A3-L 3mm yellow diffused'),
+    'red 3mm': ('C99772', 'Everlight 204-10SURD/S530-A3 3mm red diffused'),
+    'MF-R010 (0,1 A)': ('C89660', 'Bourns MF-R010 PTC 0.1A 60V'), 'MF-R020 (0,2 A)': ('', 'Bourns MF-R020 PTC 0.2A 60V radial'),
+    'MF-R050 (0,5 A)': ('C208476', 'Bourns MF-R050 PTC 0.5A 60V'), 'MF-R075 (0,75 A)': ('C208478', 'Bourns MF-R075 PTC 0.75A 60V'),
+    'MF-R160 (1,6 A)': ('C208483', 'Bourns MF-R160 PTC 1.6A 30V'), 'MF-R185 (1,85 A)': ('', 'Bourns MF-R185 PTC 1.85A 30V radial'),
+    'ATO 5A': ('C207061', 'Littelfuse 178.6165.0002 ATO fuse holder + fuse Littelfuse 0287005.PXCN (ATO blade 5A)'),
+    'ON/OFF': ('C131337', 'JST B2B-PH-K-S(LF)(SN)'), 'MOTOR': ('C131339', 'JST B3B-PH-K-S(LF)(SN)'),
+    'MOTOR-IR': ('C131334', 'JST B4B-PH-K-S(LF)(SN)'), 'AXIS-IR': ('C131334', 'JST B4B-PH-K-S(LF)(SN)'),
+    'ICSP': ('C37208', 'BOOMELE 2.54-1x6P 1x6 pin header straight'),
+    'UART 5V': ('C124378', 'Ckmtw B-2100S04P-A110 1x4 pin header straight'),
+    'ALT/AZ': ('C49257', f'BOOMELE 2.54-1*3P 1x3 pin header straight + {SHUNT}'),
+    'P4 JP1-JP3': ('C65114', 'BOOMELE 2.54-2*3P 2x3 pin header straight (shunts only where a P4 jumper is wanted)'),
+    # integrated circuits: PCBWay solders the socket and inserts the chip (the PIC blank, programmed by the owner)
+    'PIC16F886-I/SP': ('C46335', 'Microchip PIC16F886-I/SP (blank) in DIP-28 socket XFCN IC254V-12-28-0743 (LCSC C2874014)'),
+    'L293D': ('C12340', 'ST L293D in DIP-16 socket XFCN IC254V-12-16-0743 (LCSC C2874010)'),
+    'LM2902N': ('C163647', 'TI LM2902KN (LM2902 pinout, -40..125C) in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)'),
+    '74HC14': ('C2907', 'TI SN74HC14N in DIP-14 socket XFCN IC254V-12-14-0743 (LCSC C2874009)'),
+    **JACKS,
+}
+# THT parts whose number or parameters could not be confirmed on 2026-12-16 (listed in the order notes)
+FERRITE_DOUBT = 'ZE datasheet unreadable: lead diameter and DC resistance unknown; rated -25..85 C'
+STRAIGHT_PINS_DOUBT = 'the LCSC page does not say straight or right-angle: straight pins are needed'
+NOT_CHECKED_THT = {
+    '22p': 'the former LCSC C123150 (TORCH) is gone; the KEMET part was not looked up',
+    'MF-R020 (0,2 A)': 'not found on LCSC (exists in the Bourns MF-R datasheet)',
+    'MF-R185 (1,85 A)': 'not found on LCSC (exists in the Bourns MF-R datasheet; MF-R200 does not exist)',
+    'ATO 5A': 'the 5 A blade fuse is not on LCSC; any ATO (regular size, not mini) 5 A fuse fits',
+    'axial ferrite': FERRITE_DOUBT, 'power ferrite 3A axial': FERRITE_DOUBT,
+    'ICSP': STRAIGHT_PINS_DOUBT, 'UART 5V': STRAIGHT_PINS_DOUBT, 'ALT/AZ': STRAIGHT_PINS_DOUBT,
+    'P4 JP1-JP3': STRAIGHT_PINS_DOUBT,
+}
+
+
+def with_order_fields(parts, table):
+    """Copies of the parts with the order fields (LCSC, MPN from table: value -> (LCSC, MPN)); pads deliberately
+    left empty are marked DNP."""
+    return [part_with_order_fields(part, table) for part in parts]
+
+
+def part_with_order_fields(part, table):
+    ordered = copy.deepcopy(part)
+    ordered['dnp'] = ordered['ref'] in DNP
+    if ordered['dnp']:
+        ordered['fields'] = {'LCSC': '', 'MPN': '', 'Assembly': 'DNP: ' + ascii_only(DNP[ordered['ref']])}
+    elif ordered['value'] in table:
+        lcsc, mpn = table[ordered['value']]
+        ordered['fields'] = {'LCSC': lcsc, 'MPN': mpn, 'Assembly': 'PCBWay'}
+    return ordered

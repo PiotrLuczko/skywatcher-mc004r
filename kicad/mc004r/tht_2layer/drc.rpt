@@ -1,0 +1,38 @@
+** Drc report for mc004r_tht.kicad_pcb **
+** Created on 2026-12-16T02:25:32+0100 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 9 Footprint errors **
+[net_conflict]: Pad missing net given by schematic (unconnected-(J4-Pad1)).
+    Local override; warning
+    @(193.4250 mm, 210.5850 mm): PTH pad 1 [<no net>] of J4
+[net_conflict]: Pad missing net given by schematic (unconnected-(J5-Pad2)).
+    Local override; warning
+    @(178.2250 mm, 210.5850 mm): PTH pad 2 [<no net>] of J5
+[net_conflict]: Pad missing net given by schematic (unconnected-(J6-Pin_6-Pad6)).
+    Local override; warning
+    @(120.3500 mm, 89.0000 mm): PTH pad 6 [<no net>] of J6
+[net_conflict]: Pad missing net given by schematic (unconnected-(J9-Pin_3-Pad3)).
+    Local override; warning
+    @(190.0000 mm, 114.5400 mm): PTH pad 3 [<no net>] of J9
+[net_conflict]: Pad missing net given by schematic (unconnected-(J10-Pin_2-Pad2)).
+    Local override; warning
+    @(160.3000 mm, 175.6500 mm): PTH pad 2 [<no net>] of J10
+[net_conflict]: Pad missing net given by schematic (unconnected-(U5-RC3{slash}SCK{slash}SCL-Pad14)).
+    Local override; warning
+    @(171.5100 mm, 108.8100 mm): PTH pad 14 [<no net>] of U5
+[net_conflict]: Pad missing net given by schematic (unconnected-(U5-RC5{slash}SDO-Pad16)).
+    Local override; warning
+    @(168.9700 mm, 101.1900 mm): PTH pad 16 [<no net>] of U5
+[net_conflict]: Pad missing net given by schematic (unconnected-(U6-3Y-Pad11)).
+    Local override; warning
+    @(171.8100 mm, 152.1900 mm): PTH pad 11 [<no net>] of U6
+[net_conflict]: Pad missing net given by schematic (unconnected-(U6-4Y-Pad14)).
+    Local override; warning
+    @(164.1900 mm, 152.1900 mm): PTH pad 14 [<no net>] of U6
+
+** End of Report **

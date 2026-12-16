@@ -1,7 +1,7 @@
 """MC004-R: the full list of parts and connections (single source of truth for the schematic and the PCB).
 
-This file holds the CONNECTIONS and part descriptions; the footprints here are through-hole (historically: the single-board "jedna_plytka"
-variant, retired on 2026-11-26, archive mc004r/single_board_archive_2026-11-26.zip). The produced SMD board is made
+This file holds the CONNECTIONS and part descriptions; the footprints here are through-hole: the THT board
+(netlist_tht.py -> PARTS_THT, mc004r/tht_2layer/, the former single-board "jedna_plytka" variant). The SMD board is made
 from this list by netlist_smd.py (footprints and values swapped for SMD -> PARTS4).
 
 PIC16F886 connections read from the ozarchie schematic (Schematic_MC004V1_2025-09-29.pdf) and checked against
@@ -10,7 +10,7 @@ RB2-RB5) follows the tracks on photos of the original and the firmware, because 
 the original are marked in the `note` field with NEW or CHANGED.
 
 Net names (power, in order from the jack):
-  PWR_IN → [F10 fuse 5 A] → PWR_FUSED → [F1 PTC 2 A] → 12V_F → [D1] → 12V_P (LED "IN")
+  PWR_IN → [F10 fuse 5 A] → PWR_FUSED → [F1 PTC about 2 A] → 12V_F → [D1] → 12V_P (LED "IN")
   → switch in the cover → 12V_SW → [L1] → D12V (TVS D4) → 7805 → VCC_REG → [J13] → VCC (5 V)
   D12V → [J15] → D12V_OUT → [F2] → hand controller;  D12V_OUT → [F3] → other board;  D12V → [J14] → [F8] → [L2] → VMOT (motor)
   VCC → [J17] → [F4] → VCC_U5 (PIC + its pull-ups);  VCC → [F6] → VCC_U8 (74HC14, transmitting too)
@@ -24,16 +24,28 @@ Komunikacja:
 
 FP_R = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
 FP_C = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
-FP_L = 'Inductor_THT:L_Axial_L5.3mm_D2.2mm_P10.16mm_Horizontal_Vishay_IM-1'
+# ZE ZER6H-6*10-2.5T: 6-hole bead D6 x L10 mm, 2.5 turns, axial leads; standing, one lead bent back along the body
+FP_FERRITE = 'Inductor_THT:L_Axial_L16.0mm_D6.3mm_P5.08mm_Vertical_Fastron_VHBCC'
 FP_LED = 'LED_THT:LED_D3.0mm'
 FP_DO35 = 'Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal'
 FP_DO41 = 'Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal'
 FP_DO15 = 'Diode_THT:D_DO-15_P12.70mm_Horizontal'
+FP_DO15_STANDING = 'Diode_THT:D_DO-15_P5.08mm_Vertical_KathodeUp'
 FP_DO201 = 'Diode_THT:D_DO-201AD_P15.24mm_Horizontal'
-FP_PTC = 'Fuse:Fuse_Bourns_MF-RHT050'          # radial PTC, 5.1 mm pitch (Bourns MF-R series)
-FP_PTC_BIG = 'Fuse:Fuse_Bourns_MF-RHT200'      # bigger body (MF-R160 / MF-R200), the same 5.1 mm pitch
+# Bourns MF-R radial PTCs (5.1 mm pitch): KiCad draws only the MF-RHT series, so each model takes the smallest MF-RHT
+# footprint whose courtyard holds the MF-R body ("A max" in the MF-R datasheet) with 0.25 mm on each side
+PTC_FOOTPRINTS = {
+    'MF-R010': 'Fuse:Fuse_Bourns_MF-RHT050', 'MF-R020': 'Fuse:Fuse_Bourns_MF-RHT050',      # 7.4 mm
+    'MF-R050': 'Fuse:Fuse_Bourns_MF-RHT100',                                               # 7.9 mm
+    'MF-R075': 'Fuse:Fuse_Bourns_MF-RHT500', 'MF-R160': 'Fuse:Fuse_Bourns_MF-RHT500',      # 10.4 / 10.2 mm
+    'MF-R185': 'Fuse:Fuse_Bourns_MF-RHT650',                                               # 12.0 mm
+}
+FP_SECTION_JUMPER = 'MC004R:SolderJumper_1x02_P2.54mm_Bridged_THT'   # holes on 2.54 mm: a header fits after a cut
 FP_TO92 = 'Package_TO_SOT_THT:TO-92_Inline_Wide'
 FP_TP = 'TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm'
+
+# ferrites in the 12 V path, the motor and the ground return: they carry the whole current, so they are rated 3 A
+POWER_BEADS = ('L1', 'L2', 'L3', 'L4', 'L6', 'L12', 'L13', 'L22', 'L24')
 
 PARTS = []
 
@@ -51,11 +63,19 @@ def C(ref, value, a, b, note='', group='misc'):
 
 
 def FB(ref, a, b, note='', group='misc'):
-    P(ref, 'Device:FerriteBead', 'axial ferrite', FP_L, {'1': a, '2': b}, note, group)
+    value = 'power ferrite 3A axial' if ref in POWER_BEADS else 'axial ferrite'
+    P(ref, 'Device:FerriteBead', value, FP_FERRITE, {'1': a, '2': b}, note, group)
 
 
 def PTC(ref, value, a, b, note='', group='misc'):
-    P(ref, 'Device:Polyfuse', value, FP_PTC, {'1': a, '2': b}, note, group)
+    """value: 'MF-Rxxx (hold current)', a Bourns MF-R model."""
+    P(ref, 'Device:Polyfuse', value, PTC_FOOTPRINTS[value.split()[0]], {'1': a, '2': b}, note, group)
+
+
+def SJ(ref, value, a, b, note, group):
+    """Section jumper: a solder bridge closed at the factory."""
+    P(ref, 'Jumper:SolderJumper_2_Bridged', value, FP_SECTION_JUMPER, {'1': a, '2': b},
+      note + '; solder jumper: closed at the factory, cut the track = open', group)
 
 
 def D(ref, value, fp, k, a, note='', group='misc', lib='Device:D'):
@@ -64,7 +84,7 @@ def D(ref, value, fp, k, a, note='', group='misc', lib='Device:D'):
 
 # ---------------------------------------------------------------- power
 g = 'power'
-P('J2', 'Connector:Barrel_Jack_Switch', 'DC 12V 5.5/2.1', 'Connector_BarrelJack:BarrelJack_Horizontal',
+P('J2', 'Connector:Barrel_Jack_Switch', 'DC 12V 5.5/2.1', 'MC004R:BarrelJack_SameSky_PJ-006A_Vertical',
   {'1': 'PWR_IN', '2': 'PWR_RET2', '3': 'PWR_RET3'}, '"Power DC 12V" jack, on the bottom of the board', g)
 FB('L3', 'PWR_RET2', 'GND', group=g)
 FB('L22', 'PWR_RET3', 'GND', group=g)
@@ -72,9 +92,9 @@ P('F10', 'Device:Fuse', 'ATO 5A', 'Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.
   {'1': 'PWR_IN', '2': 'PWR_FUSED'},
   'NEW: replaceable automotive fuse (ATO 5 A blade); last-resort protection when powered from a car; '
   '5 A so that the PTC F1 (trips at about 4 A) acts first', g)
-P('F1', 'Device:Polyfuse', 'MF-R200 (2,0 A)', FP_PTC_BIG, {'1': 'PWR_FUSED', '2': '12V_F'},
-  'NEW: polymer fuse, resets itself after cooling down. The current of the WHOLE telescope flows through it (both boards, '
-  'both motors, the hand controller), hence 2 A; confirm the value by measuring the draw with both axes moving', g)
+PTC('F1', 'MF-R185 (1,85 A)', 'PWR_FUSED', '12V_F',
+    'NEW: polymer fuse, resets itself after cooling down. The current of the WHOLE telescope flows through it (both boards, '
+    'both motors, the hand controller), hence about 2 A; confirm the value by measuring the draw with both axes moving', g)
 D('D1', '1N5822', FP_DO201, '12V_P', '12V_F',
   'CHANGED: at the input; blocks reverse polarity at any current (3 A, 40 V)', g, 'Device:D_Schottky')
 D('D4', 'P6KE18A', FP_DO15, 'D12V', 'GND',
@@ -90,27 +110,28 @@ P('J3', 'Connector_Generic:Conn_01x02', 'ON/OFF', 'Connector_JST:JST_PH_B2B-PH-K
   {'1': '12V_P', '2': '12V_SW'}, 'ON/OFF switch in the cover; JST-PH 2.0 mm as on the original', g)
 C('C12', '100n/50V', '12V_SW', 'GND', group=g)
 FB('L1', '12V_SW', 'D12V', group=g)
-P('C1', 'Device:C_Polarized', '47u/50V', 'Capacitor_THT:CP_Radial_D6.3mm_P2.50mm', {'1': 'D12V', '2': 'GND'},
-  'CHANGED: 50 V instead of 25 V', g)
+P('C1', 'Device:C', '10u/50V X7R', 'Capacitor_THT:C_Rect_L7.0mm_W4.5mm_P5.00mm', {'1': 'D12V', '2': 'GND'},
+  'CHANGED: 50 V instead of 25 V; X7R ceramic instead of an electrolytic: keeps its capacitance in frost '
+  '(the 7805 needs only 0.33 uF at its input)', g)
 C('C2', '100n/50V', 'D12V', 'GND', group=g)
 P('U1', 'Regulator_Linear:L7805', 'L7805', 'Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown',
   {'1': 'D12V', '2': 'GND', '3': 'VCC_REG'}, 'CHANGED: TO-220 lying flat (was DPAK); has internal current and thermal limiting', g)
 D('D17', '1N4007', FP_DO41, 'D12V', 'VCC_REG', 'NEW: protects the 7805 when 5 V is higher than its input', g)
-P('C3', 'Device:C_Polarized', '10u/50V', 'Capacitor_THT:CP_Radial_D6.3mm_P2.50mm', {'1': 'VCC_REG', '2': 'GND'}, group=g)
+P('C3', 'Device:C_Polarized', '10u/50V', 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm', {'1': 'VCC_REG', '2': 'GND'}, group=g)
 C('C4', '100n', 'VCC_REG', 'GND', group=g)
-P('J13', 'Connector_Generic:Conn_01x02', 'JMP 5V', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', {'1': 'VCC_REG', '2': 'VCC'},
-  'NEW: section jumper; removed = 5 V from the 7805 disconnected from the rest of the board (regulator test)', g)
+SJ('J13', 'JMP 5V', 'VCC_REG', 'VCC',
+   'NEW: section jumper; removed = 5 V from the 7805 disconnected from the rest of the board (regulator test)', g)
 D('D16', 'P6KE6.8A', FP_DO15, 'VCC', 'GND',
   'NEW: clamps 5 V if the 7805 fails short (partial protection: until F1/F10 trip the voltage can reach 8-10 V; '
   'the diode then usually fails short and has to be replaced)', g, 'Device:D_TVS')
 
 # ---------------------------------------------------------------- hand controller and other board jacks
 g = 'bus'
-P('J4', 'Connector:RJ12', 'HC', 'Connector_RJ:RJ12_Amphenol_54601-x06_Horizontal',
+P('J4', 'Connector:RJ12', 'HC', 'MC004R:RJ12_OST_PJ012-6P6CX_Vertical',
   {'1': None, '2': 'HC_TXRX', '3': 'HC_12V', '4': 'HC_TXRX', '5': 'HC_GND', '6': 'HC_DROP'},
   'hand controller "HC" jack, on the bottom of the board', g)
-P('J15', 'Connector_Generic:Conn_01x02', 'JMP 12V OUT', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', {'1': 'D12V', '2': 'D12V_OUT'},
-  'NEW: section jumper; removed = no 12 V to the hand controller and the AZ board', 'power')
+SJ('J15', 'JMP 12V OUT', 'D12V', 'D12V_OUT',
+   'NEW: section jumper; removed = no 12 V to the hand controller and the AZ board', 'power')
 PTC('F2', 'MF-R050 (0,5 A)', 'D12V_OUT', 'D12V_HC', 'NEW: 12 V to the hand controller; a short in a badly plugged cable will not burn the board', 'power')
 FB('L8', 'D12V_HC', 'HC_12V', group=g)
 FB('L9', 'HC_TXRX', 'TXRX_BUS', group=g)
@@ -118,11 +139,11 @@ FB('L10', 'HC_GND', 'GND', group=g)
 FB('L23', 'HC_GND', 'GND', group=g)
 FB('L11', 'HC_DROP', 'DROP_BUS', group=g)
 C('C33', '100n/50V', 'D12V', 'GND', group=g)
-P('J5', 'Connector:RJ45', 'AZ MOTOR', 'Connector_RJ:RJ45_Amphenol_54602-x08_Horizontal',
+P('J5', 'Connector:RJ45', 'AZ MOTOR', 'Connector_RJ:RJ45_OST_PJ012-8P8CX_Vertical',
   {'1': 'J1_12V', '2': None, '3': 'J1_TXRX', '4': 'J1_12V', '5': 'J1_TXRX', '6': 'J1_GND', '7': 'J1_DROP',
    '8': 'J1_GND'}, '"AZ MOTOR" jack to the AZ axis board, on the bottom of the board', g)
-P('F3', 'Device:Polyfuse', 'MF-R160 (1,6 A)', FP_PTC_BIG, {'1': 'D12V_OUT', '2': 'D12V_J1'},
-  'NEW: 12 V to the AZ board (also powers its motor); 1.6 A (SMD 1.5 A), below F1', 'power')
+PTC('F3', 'MF-R160 (1,6 A)', 'D12V_OUT', 'D12V_J1',
+    'NEW: 12 V to the AZ board (also powers its motor); 1.6 A (SMD 1.5 A), below F1', 'power')
 FB('L4', 'D12V_J1', 'J1_12V', group=g)
 FB('L5', 'J1_TXRX', 'TXRX_BUS', group=g)
 FB('L6', 'J1_GND', 'GND', group=g)
@@ -136,10 +157,10 @@ R('R1', '10k', 'VCC', 'DROP_BUS', 'DROP line pull-up', 'protect')
 
 # ---------------------------------------------------------------- communication line protection
 g = 'protect'
-D('D5', 'P4KE22CA', 'Diode_THT:D_DO-41_SOD81_P5.08mm_Vertical_KathodeUp', 'TXRX_BUS', 'GND',
+D('D5', 'P4KE22CA', FP_DO15_STANDING, 'TXRX_BUS', 'GND',
   'NEW: bidirectional TVS on TxRxD (ESD, spikes). 18 V working voltage (conducts from about 20 V), so that 12-15 V '
   'from a battery applied to the line by mistake does not burn the diode', 'protect', 'Device:D_TVS')
-D('D6', 'P4KE22CA', 'Diode_THT:D_DO-41_SOD81_P5.08mm_Vertical_KathodeUp', 'DROP_BUS', 'GND',
+D('D6', 'P4KE22CA', FP_DO15_STANDING, 'DROP_BUS', 'GND',
   'NEW: bidirectional TVS on DROP (like D5)', 'protect', 'Device:D_TVS')
 R('R50', '100k', 'TXRX_BUS', 'RX_PIC',
   'NEW: limits the current into RX (with 30 V on the line 0.3 mA into the PIC protection diodes, 20 mA allowed). 100 kΩ so that '
@@ -198,8 +219,8 @@ P('U5', 'MCU_Microchip_PIC16:PIC16F886-IP', 'PIC16F886-I/SP', 'Package_DIP:DIP-2
    '15': 'RC4_LED', '16': None, '17': 'TX_PIC', '18': 'RX_PIC', '19': 'GND', '20': 'VCC_U5', '21': 'RB0_PD',
    '22': 'RB1_PD', '23': 'RB2_PIN', '24': 'RB3_PIN', '25': 'RB4_PIN', '26': 'RB5_PIN', '27': 'PGC', '28': 'PGD'},
   'CHANGED: DIP-28 in a socket; pin assignment 1:1 with the original', g)
-P('J17', 'Connector_Generic:Conn_01x02', 'JMP 5V PIC', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', {'1': 'VCC', '2': 'VCC_MCU'},
-  'NEW: section jumper; removed = unpowered PIC (the data line stays free: Q2, R50, R64-R67, R76)', g)
+SJ('J17', 'JMP 5V PIC', 'VCC', 'VCC_MCU',
+   'NEW: section jumper; removed = unpowered PIC (the data line stays free: Q2, R50, R64-R67, R76)', g)
 PTC('F4', 'MF-R010 (0,1 A)', 'VCC_MCU', 'VCC_U5', 'NEW: protects a PIC inserted backwards into the socket', g)
 C('C6', '100n', 'VCC_U5', 'GND', group=g)
 R('R76', '2k2', 'VCC_U5', 'GND',
@@ -226,8 +247,10 @@ R('R61', '1k', 'RA1_PIN', 'RA1_JP2', 'NEW', g)
 R('R62', '1k', 'RA2_PIN', 'RA2_JP3', 'NEW', g)
 R('R63', '1k', 'RA3_PIN', 'ALTAZ', 'NEW', g)
 R('R3', '10k', 'VCC_U5', 'ALTAZ', group=g)
-P('J9', 'Connector_Generic:Conn_01x02', 'ALT/AZ', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
-  {'1': 'ALTAZ', '2': 'GND'}, 'CHANGED: jumper instead of R4 0 Ω; fitted = RA3 low = axis 2 = ALT (like the board with R4); removed = axis 1 = AZ', g)
+P('J9', 'Connector_Generic:Conn_01x03', 'ALT/AZ', 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical',
+  {'1': 'ALTAZ', '2': 'GND', '3': None},
+  'ALT/AZ: 1x3 header with a removable jumper. Jumper on pins 1-2 = RA3 low = axis 2 = ALT; '
+  'jumper on pins 2-3 (pin 3 unused, a place to park it) or removed = axis 1 = AZ', g)
 # the firmware does not set TRISB: RB0, RB1, RB6, RB7 are unconnected inputs (floating on the original)
 R('R90', '100k', 'RB0_PD', 'GND', 'NEW: the unused RB0 input does not float (less noise and current draw)', g)
 R('R91', '100k', 'RB1_PD', 'GND', 'NEW: the unused RB1 input does not float', g)
@@ -262,8 +285,8 @@ R('R45', '220R', 'PWM_B', 'IN1', 'CHANGED: 220 Ω instead of 0 Ω (protects the 
 R('R73', '10k', 'IN1', 'GND', 'NEW', g)
 R('R44', '220R', 'PWM_A', 'IN2', 'CHANGED: 220 Ω instead of 0 Ω (protects the RC2/CCP1 pin)', g)
 R('R74', '10k', 'IN2', 'GND', 'NEW', g)
-P('J14', 'Connector_Generic:Conn_01x02', 'JMP MOTOR', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', {'1': 'D12V', '2': 'D12V_MOT'},
-  'NEW: section jumper; removed = motor unpowered (safe tests of the rest)', g)
+SJ('J14', 'JMP MOTOR', 'D12V', 'D12V_MOT',
+   'NEW: section jumper; removed = motor unpowered (safe tests of the rest)', g)
 PTC('F8', 'MF-R075 (0,75 A)', 'D12V_MOT', 'VMOT_F',
   'NEW: shorted motor wires or a stalled motor; choose the value after measuring the motor current', g)
 FB('L2', 'VMOT_F', 'VMOT', group=g)
@@ -280,8 +303,8 @@ P('J10', 'Connector_Generic:Conn_01x03', 'MOTOR', 'Connector_JST:JST_PH_B3B-PH-K
 
 # ---------------------------------------------------------------- encoders
 g = 'encoder'
-P('J16', 'Connector_Generic:Conn_01x02', 'JMP 5V ENC', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', {'1': 'VCC', '2': 'VCC_ENCS'},
-  'NEW: section jumper; removed = encoders (sensors, LM2902) unpowered; the 74HC14 stays powered (transmitting)', g)
+SJ('J16', 'JMP 5V ENC', 'VCC', 'VCC_ENCS',
+   'NEW: section jumper; removed = encoders (sensors, LM2902) unpowered; the 74HC14 stays powered (transmitting)', g)
 PTC('F9', 'MF-R020 (0,2 A)', 'VCC_ENCS', 'VCC_ENC',
   'NEW: sensor supply; a short in a sensor cable or the motor plug in the wrong connector will not take down the 5 V', g)
 P('J11', 'Connector_Generic:Conn_01x04', 'MOTOR-IR', 'Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical',

@@ -22,6 +22,7 @@ FOOTPRINTS = [
     # (name, pairs, kind, labels under the even pads: the PIC pin each pair feeds, for rewiring)
     ('SolderJumper_2x04_P2.54mm_Bridged_THT', 4, 'THT', ('RB2', 'RB3', 'RB4', 'RB5')),
     ('SolderJumper_2x04_P2.54mm_Bridged_SMD', 4, 'SMD', ('RB2', 'RB3', 'RB4', 'RB5')),
+    ('SolderJumper_1x02_P2.54mm_Bridged_THT', 1, 'THT', ()),          # power section jumpers J13-J17
 ]
 
 

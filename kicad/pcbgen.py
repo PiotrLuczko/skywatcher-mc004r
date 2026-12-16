@@ -409,7 +409,17 @@ def build(cfg):
     board.SetFileName(str(out))
     pcbnew.SaveBoard(str(out), board)
     set_netclasses(out.with_suffix('.kicad_pro'), cfg.get('netclasses', {}), cfg.get('rules'))
+    if 'same_part_pad_clearance' in cfg:
+        write_same_part_pad_rule(out.with_suffix('.kicad_dru'), cfg['same_part_pad_clearance'])
     return unplaced
+
+
+def write_same_part_pad_rule(path, clearance):
+    """Custom DRC rule: pads of one part may be closer than their net classes allow, down to `clearance` mm. Their
+    spacing is the part's own (a solder jumper's 0.3 mm gap, a 2 mm pitch capacitor), not a routing decision."""
+    path.write_text('(version 1)\n(rule "pads of one part"\n'
+                    '  (condition "A.Type == \'Pad\' && B.Type == \'Pad\' && A.Parent.Reference == B.Parent.Reference")\n'
+                    f'  (constraint clearance (min {clearance}mm)))\n')
 
 
 def set_netclasses(pro, netclasses, rules=None):

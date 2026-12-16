@@ -8,8 +8,10 @@ LIBRARY = Path(__file__).resolve().parent.parent / 'lib' / 'MC004R.pretty'
 BRIDGED_FOOTPRINTS = {
     'SolderJumper_2x04_P2.54mm_Bridged_THT': ['1, 2', '3, 4', '5, 6', '7, 8'],
     'SolderJumper_2x04_P2.54mm_Bridged_SMD': ['1, 2', '3, 4', '5, 6', '7, 8'],
+    'SolderJumper_1x02_P2.54mm_Bridged_THT': ['1, 2'],
 }
-THT_FOOTPRINTS = ('SolderJumper_2x04_P2.54mm_Bridged_THT',)
+THT_FOOTPRINTS = ('SolderJumper_2x04_P2.54mm_Bridged_THT', 'SolderJumper_1x02_P2.54mm_Bridged_THT')
+ENCODER_SELECTORS = ('SolderJumper_2x04_P2.54mm_Bridged_THT', 'SolderJumper_2x04_P2.54mm_Bridged_SMD')
 MAX_BRIDGE_WIDTH = 0.4        # a narrow copper strip, easy to cut with a knife
 MIN_PAIR_GAP = 0.5            # room for the blade between the two pads of a pair
 GOLDPIN_PITCH = 2.54
@@ -67,7 +69,7 @@ class SolderJumperFootprintTest(unittest.TestCase):
                     self.assertGreaterEqual(copper_gap, MIN_PAIR_GAP)
 
     def test_pair_labels_are_readable_on_the_silkscreen(self):
-        for name in BRIDGED_FOOTPRINTS:
+        for name in ENCODER_SELECTORS:
             with self.subTest(footprint=name):
                 silk_texts = [text for text in find(footprint(name), 'fp_text') if first(text, 'layer')[1] == 'F.SilkS']
                 self.assertEqual([text[2] for text in silk_texts], ['RB2', 'RB3', 'RB4', 'RB5'])

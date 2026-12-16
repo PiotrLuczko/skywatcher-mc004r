@@ -43,6 +43,8 @@ class Variant:
 VARIANTS = {
     'smd4': Variant(key='smd4', title='MC004-R SMD 4-layer', project='mc004r_smd4', folder='smd_4layer',
                     board_script='board_smd.py', parts_source='netlist_smd:PARTS4'),
+    'tht': Variant(key='tht', title='MC004-R THT 2-layer', project='mc004r_tht', folder='tht_2layer',
+                   board_script='board_tht.py', parts_source='netlist_tht:PARTS_THT'),
 }
 DEFAULT_KEY = 'smd4'
 

@@ -1,4 +1,4 @@
 (sym_lib_table
   (version 7)
-  (lib (name "MC004R")(type "KiCad")(uri "${KIPRJMOD}/../../lib/MC004R.kicad_sym")(options "")(descr "Symbole projektu MC004-R"))
+  (lib (name "MC004R")(type "KiCad")(uri "${KIPRJMOD}/../../lib/MC004R.kicad_sym")(options "")(descr "MC004-R project symbols"))
 )

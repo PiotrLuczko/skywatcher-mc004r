@@ -44,7 +44,7 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | D29 | bottom | 60.0 | 12.8 | E3: RB4, motor encoder A (MOTOR-IR 3) |
 | D30 | bottom | 22.1 | 5.8 | E4: RB5, axis encoder B (AXIS-IR 4) |
 
-## Jumpers (J9 removable; the others are solder jumpers: closed at the factory except JP1-JP3, cut = open)
+## Jumpers (headers with a removable shunt: J9, on THT also J8; solder jumpers: closed at the factory except JP1-JP3, cut = open)
 
 | Part | Side | X | Y | Description |
 |---|---|---|---|---|

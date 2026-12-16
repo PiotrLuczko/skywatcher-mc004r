@@ -29,7 +29,9 @@ LED = {'D18': 'IN: 12 V from this board\'s DC jack (before the switch); stays of
 JUMP = {'J9': 'ALT/AZ, 3-pin header with a removable jumper: pins 1-2 = axis 2 (ALT); pins 2-3 or none = axis 1 (AZ)', 'J13': '5 V from U1 to the rest of the board',
         'J14': '12 V to the motor', 'J15': '12 V to the hand controller and the other board', 'J16': '5 V for the encoders and LM2902 (74HC14 stays powered)',
         'J17': 'PIC 5 V (once cut, the PIC does not load the data line)', 'JP1': 'P4 JP1 (RA0): open', 'JP2': 'P4 JP2 (RA1): open',
-        'JP3': 'P4 JP3 (RA2): open'}
+        'JP3': 'P4 JP3 (RA2): open',
+        'J8': 'P4, 2x3 header: a shunt on pins 1-2 = JP1 (RA0), 3-4 = JP2 (RA1), 5-6 = JP3 (RA2); none fitted (mount model as on the original)'}
+# the tables cover both boards; each map lists the parts its board has (JP1-JP3 on SMD, the J8 header on THT)
 # what each fallback is set to at the factory and how to switch it (fallbacks.py)
 FALLBACK = {
     'JP4': 'ENC SEL, encoder lines. Factory: 4 copper bridges; the pad marked RB2..RB5 goes to that PIC pin (through R64-R67), '
@@ -75,11 +77,11 @@ def write(variant):
            '', '## Test points', '', '| Point | Side | X | Y | Signal: what to expect |', '|---|---|---|---|---|']
     for r in sorted((r for r in val if r.startswith('TP')), key=key):
         out.append(row(r, f'**{val[r]}** (net `{net[r]}`): {EXPECT.get(val[r], "")}'))
-    for title, table in (('LEDs', LED), ('Jumpers (J9 removable; the others are solder jumpers: closed at the factory except JP1-JP3, cut = open)', JUMP),
+    for title, table in (('LEDs', LED), ('Jumpers (headers with a removable shunt: J9, on THT also J8; solder jumpers: closed at the factory except JP1-JP3, cut = open)', JUMP),
                          ('Fallbacks: to correct a doubtful connection without a new board', FALLBACK),
                          ('Connectors', CONN)):
         out += ['', f'## {title}', '', '| Part | Side | X | Y | Description |', '|---|---|---|---|---|']
-        out += [row(r, t) for r, t in sorted(table.items(), key=lambda kv: key(kv[0]))]
+        out += [row(r, t) for r, t in sorted(table.items(), key=lambda kv: key(kv[0])) if r in val]
     out += ['', '## Bring-up order for a new board', '',
             '1. No cables: ohmmeter 12 V–GND and 5 V–GND (no short).',
             '2. 12 V supply limited to about 0.3 A into the DC jack, J3 (switch) closed: LEDs IN, 5V, PIC, ENC, MOT, OUT light up;',

@@ -7759,7 +7759,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NEW: polymer fuse, resets itself after cooling down. The current of the WHOLE telescope flows through it (both boards, both motors, the hand controller), hence 2 A; confirm the value by measuring the draw with both axes moving"
+		(property "Description" "NEW: polymer fuse, resets itself after cooling down. The current of the WHOLE telescope flows through it (both boards, both motors, the hand controller), hence about 2 A; confirm the value by measuring the draw with both axes moving"
 			(at 264.16 35.56 0)
 			(effects
 				(font
@@ -8855,7 +8855,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "CHANGED: 50 V instead of 25 V; 4-layer variant: 1210 ceramic instead of an electrolytic"
+		(property "Description" "CHANGED: 50 V instead of 25 V; X7R ceramic instead of an electrolytic: keeps its capacitance in frost (the 7805 needs only 0.33 uF at its input)"
 			(at 48.26 101.6 0)
 			(effects
 				(font
@@ -21035,7 +21035,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ALT/AZ: 1x3 SMD header with a removable jumper. Jumper on pins 1-2 = RA3 low = axis 2 = ALT; jumper on pins 2-3 (pin 3 unused, a place to park it) or removed = axis 1 = AZ"
+		(property "Description" "ALT/AZ: 1x3 header with a removable jumper. Jumper on pins 1-2 = RA3 low = axis 2 = ALT; jumper on pins 2-3 (pin 3 unused, a place to park it) or removed = axis 1 = AZ"
 			(at 421.64 477.52 0)
 			(effects
 				(font

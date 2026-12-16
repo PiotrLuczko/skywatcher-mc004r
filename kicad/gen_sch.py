@@ -225,11 +225,23 @@ def build(parts=None, pwr_flags=None, out=None, project=None, title='MC004-R SMD
           [['sheet_instances', ['path', Str('/'), ['page', Str('1')]]], ['embedded_fonts', 'no']]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f'{PROJECT}.kicad_sch').write_text(dump(sch) + '\n')
+    write_library_tables(OUT)
     pro = OUT / f'{PROJECT}.kicad_pro'
     if not pro.exists() or json.loads(pro.read_text()).get('meta', {}).get('version', 0) < 3:
         pro.write_text(json.dumps({'meta': {'filename': f'{PROJECT}.kicad_pro', 'version': 3}}, indent=2))
     print(f'OK: {len(parts)} parts, {sum(1 for i in items if i[0]=="label")} labels, '
           f'{sum(1 for i in items if i[0]=="no_connect")} NC')
+
+
+
+def write_library_tables(directory):
+    """The project's own symbol and footprint library (lib/), found relative to the board folder."""
+    (directory / 'fp-lib-table').write_text(
+        '(fp_lib_table\n  (version 7)\n  (lib (name "MC004R")(type "KiCad")(uri "${KIPRJMOD}/../../lib/MC004R.pretty")'
+        '(options "")(descr "MC004-R project footprints (vertical jacks, solder jumpers)"))\n)\n')
+    (directory / 'sym-lib-table').write_text(
+        '(sym_lib_table\n  (version 7)\n  (lib (name "MC004R")(type "KiCad")(uri "${KIPRJMOD}/../../lib/MC004R.kicad_sym")'
+        '(options "")(descr "MC004-R project symbols"))\n)\n')
 
 
 if __name__ == '__main__':

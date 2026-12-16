@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "MC004R")(type "KiCad")(uri "${KIPRJMOD}/../../lib/MC004R.pretty")(options "")(descr "MC004-R project footprints (vertical jacks, solder jumpers)"))
+)
