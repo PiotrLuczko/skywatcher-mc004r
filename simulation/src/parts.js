@@ -59,8 +59,7 @@ const PART_MODELS = [
   [/^L\d+$/, ({ pins, value }) => [new Resistor(pins[1], pins[2], modelFor(FERRITE_OHMS, value))]],
   [/^F\d+$/, ({ pins, value }) => [new Resistor(pins[1], pins[2], modelFor(FUSE_MODELS, value).ohms)]],
   [/^D\d+$/, ({ pins, value }) => [new Diode(pins[2], pins[1], diodeModel(value))]],
-  [/^J1[34567]$/, ({ pins }) => [new Resistor(pins[1], pins[2], CLOSED_LINK_OHMS)]],
-  [/^(J9|JP\d)$/, ({ pins, isClosed }) => (isClosed ? [new Resistor(pins[1], pins[2], CLOSED_LINK_OHMS)] : [])],
+  [/^(J9|J1[3-7]|JP\d+)$/, jumperElements],
   [/^U1$/, ({ pins }) => [new LinearRegulator({ input: pins[1], ground: pins[2], output: pins[3] })]],
   [/^U5$/, picElements],
   [/^U6$/, bridgeElements],
@@ -116,6 +115,23 @@ function parseScaled(text, pattern, multipliers) {
   if (!match) throw new Error(`Unrecognised value "${text}"`);
   const [, whole, unit, fraction] = match;
   return Number(`${whole}.${fraction || 0}`) * multipliers[unit];
+}
+
+/**
+ * Jumpers: a closed link for each factory copper bridge that is not cut, each soldered link (solder or a wire between two
+ * pads) and, when a removable jumper is fitted (`isClosed`), for pins 1-2.
+ */
+function jumperElements({ ref, pins, bridges = [], cutBridges = [], links = [], isClosed }) {
+  const isCut = (pair) => cutBridges.some((cut) => samePair(cut, pair));
+  const closedPairs = [...bridges.filter((pair) => !isCut(pair)), ...links, ...(isClosed ? [['1', '2']] : [])];
+  return closedPairs.map((pair) => new Resistor(...pair.map((pin) => netOfPin(ref, pins, pin)), CLOSED_LINK_OHMS));
+}
+
+const samePair = ([a, b], [c, d]) => (a === c && b === d) || (a === d && b === c);
+
+function netOfPin(ref, pins, pin) {
+  if (!pins[pin]) throw new Error(`Pin ${pin} of ${ref} has no net`);
+  return pins[pin];
 }
 
 function picElements({ pins, pinDrives }) {

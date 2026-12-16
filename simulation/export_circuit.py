@@ -14,22 +14,40 @@ import pcbnew
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'kicad'))
 from variants import variant  # noqa: E402  (the kicad folder is not a package)
+from sexpr import find, first, parse  # noqa: E402
 
 
-def part_record(footprint):
+def part_record(footprint, bridges):
     nets_by_pin = {pad.GetNumber(): pad.GetNetname() for pad in footprint.Pads() if pad.GetNumber()}
-    return {
+    record = {
         'ref': footprint.GetReference(),
         'value': footprint.GetValue(),
         'isFitted': not footprint.IsDNP(),
         'pins': {pin: net for pin, net in sorted(nets_by_pin.items(), key=lambda item: int(item[0])) if net},
     }
+    if bridges:
+        record['bridges'] = bridges
+    return record
+
+
+def bridges_by_reference(board_path):
+    """Reference -> pad groups joined by copper inside the footprint (net_tie_pad_groups), e.g. [['1', '2']]: bridged
+    solder jumpers. Read from the file because pcbnew's Python binding does not expose the list."""
+    bridges = {}
+    for footprint in find(parse(board_path.read_text())[0], 'footprint'):
+        groups = first(footprint, 'net_tie_pad_groups')
+        if groups:
+            reference = next(prop[2] for prop in find(footprint, 'property') if prop[1] == 'Reference')
+            bridges[reference] = [[pad.strip() for pad in group.split(',')] for group in groups[1:]]
+    return bridges
 
 
 def main(board_key):
     board_path = variant(board_key).pcb
     circuit_path = HERE / 'circuit' / f'{board_key}.json'
-    parts = [part_record(footprint) for footprint in pcbnew.LoadBoard(str(board_path)).GetFootprints()]
+    bridges = bridges_by_reference(board_path)
+    parts = [part_record(footprint, bridges.get(footprint.GetReference(), []))
+             for footprint in pcbnew.LoadBoard(str(board_path)).GetFootprints()]
     circuit = {
         'boardFile': str(board_path.relative_to(HERE.parent)),
         'boardSha256': hashlib.sha256(board_path.read_bytes()).hexdigest(),

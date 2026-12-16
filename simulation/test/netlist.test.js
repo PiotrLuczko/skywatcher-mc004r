@@ -2,13 +2,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { EncoderGain, EncoderWiring, prefixNets, withEncoderGain, withEncoderWiring } from '../src/netlist.js';
+import {
+  EncoderGain, EncoderWiring, prefixNets, withCutBridges, withEncoderGain, withEncoderWiring, withLinks,
+} from '../src/netlist.js';
 import { partsFor, parseOhms } from '../src/parts.js';
 import { circuitFile, repositoryPath } from './helpers/project.js';
 
 const findPart = (parts, ref) => parts.find((part) => part.ref === ref);
 const gainResistorPins = (parts) => ['R31', 'R37', 'R34', 'R40'].map((ref) => Object.values(findPart(parts, ref).pins));
 const INVERTING_INPUTS_TO_GROUND = [['INA_N', 'GND'], ['INB_N', 'GND'], ['INC_N', 'GND'], ['IND_N', 'GND']];
+const jumper = (ref, bridges = []) => ({ ref, value: ref, isFitted: true, pins: { 1: 'A', 2: 'B', 3: 'C', 4: 'D' }, bridges });
+const linkedNets = (parts) => partsFor(parts).flatMap(({ elements }) => elements.map((element) => element.nets));
 
 test('the emulator circuit comes from the current board file', () => {
   const board = readFileSync(repositoryPath(circuitFile.boardFile));
@@ -47,7 +51,37 @@ test('variants do not change the loaded parts list', () => {
   const before = JSON.stringify(circuitFile.parts);
   withEncoderGain(circuitFile.parts, EncoderGain.ONE);
   withEncoderWiring(circuitFile.parts, EncoderWiring.FORUM_SCHEMATIC);
+  withCutBridges(circuitFile.parts, 'J13', [['1', '2']]);
+  withLinks(circuitFile.parts, 'J13', [['1', '2']]);
   assert.equal(JSON.stringify(circuitFile.parts), before);
+});
+
+test('a bridged jumper is closed until its bridge is cut', () => {
+  const parts = [jumper('JP4', [['1', '2'], ['3', '4']])];
+  assert.deepEqual(linkedNets(parts), [['A', 'B'], ['C', 'D']]);
+  assert.deepEqual(linkedNets(withCutBridges(parts, 'JP4', [['1', '2']])), [['C', 'D']]);
+});
+
+test('a wire soldered between two pads links them', () => {
+  assert.deepEqual(linkedNets(withLinks([jumper('JP4')], 'JP4', [['1', '4']])), [['A', 'D']]);
+});
+
+test('an open solder jumper stays open until it is soldered', () => {
+  assert.deepEqual(linkedNets([jumper('JP6')]), []);
+  assert.deepEqual(linkedNets(withLinks([jumper('JP6')], 'JP6', [['1', '2']])), [['A', 'B']]);
+});
+
+test('cutting a bridge of a part that is not on the board is refused', () => {
+  assert.throws(() => withCutBridges([jumper('JP4')], 'JP9', [['1', '2']]), /JP9/);
+});
+
+test('a link to a pad without a net is refused', () => {
+  assert.throws(() => partsFor(withLinks([jumper('JP4')], 'JP4', [['1', '9']])), /Pin 9 of JP4/);
+});
+
+test('the power jumpers J13–J17 come from the board as bridged links', () => {
+  assert.deepEqual(['J13', 'J14', 'J15', 'J16', 'J17'].map((ref) => findPart(circuitFile.parts, ref).bridges),
+    Array(5).fill([['1', '2']]));
 });
 
 test('the prefix tells the nets of the two boards apart', () => {

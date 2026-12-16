@@ -34,8 +34,19 @@ export const withoutParts = (parts, refs) => parts.filter((part) => !refs.includ
 /** Closes the jumpers (J9, JP1–JP3); without this they are open. */
 export const withClosedJumpers = (parts, refs) => parts.map((part) => (refs.includes(part.ref) ? { ...part, isClosed: true } : part));
 
+/** Cuts factory copper bridges of a solder jumper; `pinPairs` like [['1', '2']]. */
+export const withCutBridges = (parts, ref, pinPairs) => withPinPairs(parts, ref, 'cutBridges', pinPairs);
+
+/** Solder or a wire between two pads of a part: a solder jumper closed by hand or a rewired line. */
+export const withLinks = (parts, ref, pinPairs) => withPinPairs(parts, ref, 'links', pinPairs);
+
 /** Two identical boards: only jumper J9, fitted on the altitude (ALT) board, decides the axis number. */
 export const telescopeBoards = (parts) => ({ ALT: withClosedJumpers(parts, ['J9']), AZ: parts });
+
+function withPinPairs(parts, ref, field, pinPairs) {
+  if (!parts.some((part) => part.ref === ref)) throw new Error(`No part ${ref} on the board`);
+  return parts.map((part) => (part.ref === ref ? { ...part, [field]: [...(part[field] ?? []), ...pinPairs] } : part));
+}
 
 function withPins(parts, pinsByRef) {
   return parts.map((part) => ({ ...part, pins: { ...part.pins, ...pinsByRef[part.ref] } }));
