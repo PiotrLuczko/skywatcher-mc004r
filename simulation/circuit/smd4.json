@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/smd_4layer/mc004r_smd4.kicad_pcb",
- "boardSha256": "ec9263223b3d7a8a40afe4747625e69f77bcf99648ec6fed57cfa69efba06c7f",
+ "boardSha256": "187ec25edba4e1e24ad1b0ce52a5bf2dcbf8af9ae626b75a6fcf48b11ba62f62",
  "parts": [
   {
    "ref": "C1",
