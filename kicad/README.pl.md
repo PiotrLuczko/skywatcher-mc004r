@@ -172,12 +172,15 @@ nadruku). Mają je obie płytki; gdzie leżą: `BRINGUP_MAP.md` danej płytki.
 ### Diody LED
 
 IN (12 V z gniazda DC tej płytki, przed wyłącznikiem; na płytce zasilanej przez RJ45 nie świeci), 5V, COM, RC4,
-MOT, OUT, PIC, ENC (zgaszona = przecięta zworka albo zadziałał bezpiecznik), M> / M< (kierunek silnika),
+MOT i PIC (zgaszona = przecięta zworka albo zadziałał bezpiecznik: J14/F8, J17/F4), OUT i ENC (zgaszona = przecięta
+zworka J15 lub J16; siedzą przed dwoma bezpiecznikami swojej sekcji i świecą dalej, gdy jeden zadziała: po F2 gaśnie
+pilot, po F3 gaśnie dioda 5V na drugiej płytce, po F5 lub F9 E1–E4 przestają migać), M> / M< (kierunek silnika),
 E1–E4 (enkodery). Położenie i opis: `mc004r/<folder płytki>/BRINGUP_MAP.md`.
 
 ### Praca na mrozie
 
-Części −40 °C z wyjątkiem: kwarc SMD (−20 °C), złącza JST-PH (−25 °C), **U6 HGSEMI L293DDM (−20…85 °C; oryginalny
+Części −40 °C z wyjątkiem: kwarc SMD (−20 °C), złącza JST-PH (−25 °C), gniazdo DC J2 Same Sky PJ-006A
+(−25…70 °C), gniazdo RJ12 J4 On-Shore PJ012-6P6CX (−25…90 °C), **U6 HGSEMI L293DDM (−20…85 °C; oryginalny
 ST L293DD ma 0…70 °C)**. Na płytce THT: **U6 ST L293D (0…70 °C, w podstawce: łatwo wymienić)** i ferryty
 (−25…85 °C). Po montażu warto dać lakier ochronny (rosa i szron).
 

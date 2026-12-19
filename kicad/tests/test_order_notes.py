@@ -78,6 +78,11 @@ class OrderNotesTest(unittest.TestCase):
     def test_tht_order_guide_warns_that_the_motor_driver_is_not_rated_for_frost(self):
         self.assertIn('U6 (ST L293D) is rated 0..70 C', order_guide('tht', ORDER))
 
+    def test_tht_order_guide_names_the_jacks_not_rated_for_minus_40(self):
+        guide = order_guide('tht', ORDER)
+        self.assertIn('the DC jack J2 (-25..70 C)', guide)
+        self.assertIn('the RJ12 jack J4 (-25..90 C)', guide)
+
     def test_tht_order_form_counts_the_through_hole_parts(self):
         self.assertIn('Number of Through-Hole Parts | **150**', order_guide('tht', ORDER))
 

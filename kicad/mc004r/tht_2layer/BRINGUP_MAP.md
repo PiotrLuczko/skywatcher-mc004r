@@ -34,9 +34,9 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | D12 | top | 42.0 | 159.1 | RC4: signal from the PIC (the firmware toggles it) |
 | D18 | top | 13.6 | 159.1 | 12V IN: 12 V from this board's DC jack (before the switch); stays off on a board powered through RJ45 |
 | D21 | top | 51.5 | 159.1 | 12V MOT: motor 12 V (after J14, F8) |
-| D22 | top | 61.0 | 159.1 | 12V OUT: 12 V to the hand controller and the other board (after J15) |
+| D22 | top | 61.0 | 159.1 | 12V OUT: 12 V to the hand controller and the other board (after J15, before F2 and F3: stays lit when they trip) |
 | D23 | top | 70.5 | 159.1 | 5V PIC: PIC 5 V (after J17, F4) |
-| D24 | top | 80.0 | 159.1 | 5V ENC: 5 V for the encoders and LM2902 (after J16) |
+| D24 | top | 80.0 | 159.1 | 5V ENC: 5 V for the encoders and LM2902 (after J16, before F5 and F9: stays lit when they trip) |
 | D25 | top | 89.5 | 159.1 | MOT >: motor turning one way |
 | D26 | top | 99.0 | 159.1 | MOT <: motor turning the other way |
 | D27 | top | 108.5 | 159.1 | ENC1: RB2, axis encoder A (AXIS-IR 3) |

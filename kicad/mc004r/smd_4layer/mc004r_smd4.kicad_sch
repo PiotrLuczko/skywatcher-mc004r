@@ -32748,7 +32748,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NEW: \"12V MOTOR\" LED; off = jumper removed or the section fuse has tripped"
+		(property "Description" "NEW: \"12V MOTOR\" LED; off = J14 cut or F8 tripped"
 			(at 1214.12 30.48 0)
 			(effects
 				(font
@@ -33022,7 +33022,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NEW: \"12V OUT\" LED; off = jumper removed or the section fuse has tripped"
+		(property "Description" "NEW: \"12V OUT\" LED; off = J15 cut. It sits before F2 and F3, so it stays lit when one of them trips: a tripped F2 leaves the hand controller dark, a tripped F3 turns off the 5V LED of the other board"
 			(at 1330.96 30.48 0)
 			(effects
 				(font
@@ -33296,7 +33296,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NEW: \"5V PIC\" LED; off = jumper removed or the section fuse has tripped"
+		(property "Description" "NEW: \"5V PIC\" LED; off = J17 cut or F4 tripped"
 			(at 1160.78 63.5 0)
 			(effects
 				(font
@@ -33570,7 +33570,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NEW: \"5V ENC\" LED; off = jumper removed or the section fuse has tripped"
+		(property "Description" "NEW: \"5V ENC\" LED; off = J16 cut. It sits before F5 and F9, so it stays lit when one of them trips: the encoder LEDs then stop blinking"
 			(at 1277.62 63.5 0)
 			(effects
 				(font

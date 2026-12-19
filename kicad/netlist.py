@@ -366,11 +366,19 @@ C('C27', '100n', 'VCC_U8', 'GND', group=g)
 
 # ---------------------------------------------------------------- diagnostics (NEW)
 g = 'diag'
-for i, (net, lbl, col, rv) in enumerate([('VMOT', '12V MOTOR', 'green', '4k7'), ('D12V_OUT', '12V OUT', 'green', '4k7'),
-                                         ('VCC_U5', '5V PIC', 'green', '4k7'), ('VCC_ENCS', '5V ENC', 'green', '4k7')]):
-    R(f'R{80+i}', rv, net, f'LED_S{i+1}_A', f'NEW: section power LED "{lbl}"', g)
-    D(f'D{21+i}', f'{col} 3mm', FP_LED, 'GND', f'LED_S{i+1}_A',
-      f'NEW: "{lbl}" LED; off = jumper removed or the section fuse has tripped', g, 'Device:LED')
+# (net, label, when the LED is off). 12V OUT and 5V ENC sit before a branch into two fuses, so they show only the jumper;
+# a tripped fuse there shows elsewhere.
+SECTION_LEDS = [
+    ('VMOT', '12V MOTOR', 'J14 cut or F8 tripped'),
+    ('D12V_OUT', '12V OUT', 'J15 cut. It sits before F2 and F3, so it stays lit when one of them trips: a tripped F2 '
+                            'leaves the hand controller dark, a tripped F3 turns off the 5V LED of the other board'),
+    ('VCC_U5', '5V PIC', 'J17 cut or F4 tripped'),
+    ('VCC_ENCS', '5V ENC', 'J16 cut. It sits before F5 and F9, so it stays lit when one of them trips: '
+                           'the encoder LEDs then stop blinking'),
+]
+for i, (net, lbl, off_when) in enumerate(SECTION_LEDS):
+    R(f'R{80+i}', '4k7', net, f'LED_S{i+1}_A', f'NEW: section power LED "{lbl}"', g)
+    D(f'D{21+i}', 'green 3mm', FP_LED, 'GND', f'LED_S{i+1}_A', f'NEW: "{lbl}" LED; off = {off_when}', g, 'Device:LED')
 R('R84', '2k2', 'MOT_A', 'LED_MOT', 'NEW: motor direction LEDs', g)
 D('D25', 'red 3mm', FP_LED, 'MOT_B', 'LED_MOT', 'NEW: "MOTOR →" LED, lights while turning one way', g, 'Device:LED')
 D('D26', 'green 3mm', FP_LED, 'LED_MOT', 'MOT_B', 'NEW: "MOTOR ←" LED, lights while turning the other way', g, 'Device:LED')

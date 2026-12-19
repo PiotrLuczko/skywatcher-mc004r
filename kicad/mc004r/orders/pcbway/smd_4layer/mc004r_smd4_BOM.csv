@@ -23,26 +23,26 @@ Item,Qty,Designator,Manufacturer,Mfr Part Number,Description,Value,Footprint,Typ
 22,1,J3,JST,S2B-PH-K-S(LF)(SN),JST S2B-PH-K-S(LF)(SN),JST PH 2-pin (ON/OFF switch),JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,THT,LCSC,C173752,https://www.lcsc.com/product-detail/C173752.html
 23,1,J10,JST,S3B-PH-K-S(LF)(SN),JST S3B-PH-K-S(LF)(SN),JST PH 3-pin (MOTOR),JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,THT,LCSC,C157929,https://www.lcsc.com/product-detail/C157929.html
 24,2,"J11,J12",JST,S4B-PH-K-S(LF)(SN),JST S4B-PH-K-S(LF)(SN),JST PH 4-pin (encoder),JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal,THT,LCSC,C157926,https://www.lcsc.com/product-detail/C157926.html
-25,2,"D12,D25",NATIONSTAR,NCD0805R1,NATIONSTAR NCD0805R1,LED red 0805,LED_0805_2012Metric,SMD,LCSC,C84256,https://www.lcsc.com/product-detail/C84256.html
-26,7,"D10,D18,D21,D22,D23,D24,D26",KENTO,KT-0805G,KENTO KT-0805G,LED green 0805,LED_0805_2012Metric,SMD,LCSC,C2297,https://www.lcsc.com/product-detail/C2297.html
+25,7,"D10,D18,D21,D22,D23,D24,D26",KENTO,KT-0805G,KENTO KT-0805G,LED green 0805,LED_0805_2012Metric,SMD,LCSC,C2297,https://www.lcsc.com/product-detail/C2297.html
+26,2,"D12,D25",NATIONSTAR,NCD0805R1,NATIONSTAR NCD0805R1,LED red 0805,LED_0805_2012Metric,SMD,LCSC,C84256,https://www.lcsc.com/product-detail/C84256.html
 27,5,"D11,D27,D28,D29,D30",KENTO,KT-0805Y,KENTO KT-0805Y,LED yellow 0805,LED_0805_2012Metric,SMD,LCSC,C2296,https://www.lcsc.com/product-detail/C2296.html
-28,9,"L1,L2,L3,L4,L6,L12,L13,L22,L24",muRata,BLM21PG121SN1D,muRata BLM21PG121SN1D 120R@100MHz 3A 30mR,Power ferrite bead 120R 3A 0805,L_0805_2012Metric,SMD,LCSC,C79382,https://www.lcsc.com/product-detail/C79382.html
-29,15,"L5,L7,L8,L9,L10,L11,L14,L15,L16,L17,L18,L19,L20,L21,L23",FH,CBW201209U601T,FH CBW201209U601T 600R@100MHz 1.5A,Ferrite bead 600R 0805,L_0805_2012Metric,SMD,LCSC,C21286,https://www.lcsc.com/product-detail/C21286.html
+28,15,"L5,L7,L8,L9,L10,L11,L14,L15,L16,L17,L18,L19,L20,L21,L23",FH,CBW201209U601T,FH CBW201209U601T 600R@100MHz 1.5A,Ferrite bead 600R 0805,L_0805_2012Metric,SMD,LCSC,C21286,https://www.lcsc.com/product-detail/C21286.html
+29,9,"L1,L2,L3,L4,L6,L12,L13,L22,L24",muRata,BLM21PG121SN1D,muRata BLM21PG121SN1D 120R@100MHz 3A 30mR,Power ferrite bead 120R 3A 0805,L_0805_2012Metric,SMD,LCSC,C79382,https://www.lcsc.com/product-detail/C79382.html
 30,1,J9,Amphenol,95293-401A03LF,Amphenol 95293-401A03LF 1x3 SMD pin header,Pin header 1x3 (ALT/AZ),PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Right,SMD,,,
 31,1,J7,Amphenol,95293-401A04LF,Amphenol 95293-401A04LF 1x4 SMD pin header,Pin header 1x4 (UART),PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Right,SMD,,,
 32,1,J6,Amphenol,95293-401A06LF,Amphenol 95293-401A06LF 1x6 SMD pin header,Pin header 1x6 (ICSP),PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Right,SMD,LCSC,C178297,https://www.lcsc.com/product-detail/C178297.html
 33,1,J4,On-Shore,PJ012-6P6CX,"On-Shore PJ012-6P6CX RJ12 6P6C jack VERTICAL (top entry), unshielded, height 16.4mm",RJ12 6P6C jack (hand controller),RJ12_OST_PJ012-6P6CX_Vertical,THT,,,
 34,1,J5,On-Shore,PJ012-8P8CX,"On-Shore PJ012-8P8CX RJ45 8P8C jack VERTICAL (top entry), unshielded, height 16.4mm",RJ45 8P8C jack,RJ45_OST_PJ012-8P8CX_Vertical,THT,,,
-35,11,"R55,R56,R70,R80,R81,R82,R83,R85,R86,R87,R88",UNI-ROYAL,0805W8F4701T5E,UNI-ROYAL 0805W8F4701T5E,Resistor 4.7k,R_0805_2012Metric,SMD,LCSC,C17673,https://www.lcsc.com/product-detail/C17673.html
-36,8,"R50,R51,R53,R71,R90,R91,R92,R93",UNI-ROYAL,0805W8F1003T5E,UNI-ROYAL 0805W8F1003T5E,Resistor 100k,R_0805_2012Metric,SMD,LCSC,C149504,https://www.lcsc.com/product-detail/C149504.html
-37,12,"R1,R2,R3,R20,R32,R35,R38,R41,R52,R72,R73,R74",UNI-ROYAL,0805W8F1002T5E,UNI-ROYAL 0805W8F1002T5E,Resistor 10k,R_0805_2012Metric,SMD,LCSC,C17414,https://www.lcsc.com/product-detail/C17414.html
-38,1,R77,UNI-ROYAL,0805W8F1000T5E,UNI-ROYAL 0805W8F1000T5E,Resistor 100 ohm,R_0805_2012Metric,SMD,LCSC,C17408,https://www.lcsc.com/product-detail/C17408.html
-39,13,"R30,R31,R33,R34,R36,R37,R39,R40,R60,R61,R62,R63,R89",UNI-ROYAL,0805W8F1001T5E,UNI-ROYAL 0805W8F1001T5E,Resistor 1k,R_0805_2012Metric,SMD,LCSC,C17513,https://www.lcsc.com/product-detail/C17513.html
+35,13,"R30,R31,R33,R34,R36,R37,R39,R40,R60,R61,R62,R63,R89",UNI-ROYAL,0805W8F1001T5E,UNI-ROYAL 0805W8F1001T5E,Resistor 1k,R_0805_2012Metric,SMD,LCSC,C17513,https://www.lcsc.com/product-detail/C17513.html
+36,12,"R1,R2,R3,R20,R32,R35,R38,R41,R52,R72,R73,R74",UNI-ROYAL,0805W8F1002T5E,UNI-ROYAL 0805W8F1002T5E,Resistor 10k,R_0805_2012Metric,SMD,LCSC,C17414,https://www.lcsc.com/product-detail/C17414.html
+37,11,"R55,R56,R70,R80,R81,R82,R83,R85,R86,R87,R88",UNI-ROYAL,0805W8F4701T5E,UNI-ROYAL 0805W8F4701T5E,Resistor 4.7k,R_0805_2012Metric,SMD,LCSC,C17673,https://www.lcsc.com/product-detail/C17673.html
+38,8,"R50,R51,R53,R71,R90,R91,R92,R93",UNI-ROYAL,0805W8F1003T5E,UNI-ROYAL 0805W8F1003T5E,Resistor 100k,R_0805_2012Metric,SMD,LCSC,C149504,https://www.lcsc.com/product-detail/C149504.html
+39,1,R77,UNI-ROYAL,0805W8F1000T5E,UNI-ROYAL 0805W8F1000T5E,Resistor 100 ohm,R_0805_2012Metric,SMD,LCSC,C17408,https://www.lcsc.com/product-detail/C17408.html
 40,4,"R44,R45,R68,R69",UNI-ROYAL,0805W8F2200T5E,UNI-ROYAL 0805W8F2200T5E,Resistor 220 ohm,R_0805_2012Metric,SMD,LCSC,C17557,https://www.lcsc.com/product-detail/C17557.html
 41,7,"R8,R9,R10,R64,R65,R66,R67",UNI-ROYAL,0805W8F4702T5E,UNI-ROYAL 0805W8F4702T5E,Resistor 47k,R_0805_2012Metric,SMD,LCSC,C17713,https://www.lcsc.com/product-detail/C17713.html
 42,3,"R54,R76,R84",UNI-ROYAL,0805W8F2201T5E,UNI-ROYAL 0805W8F2201T5E,Resistor 2.2k,R_0805_2012Metric,SMD,LCSC,C17520,https://www.lcsc.com/product-detail/C17520.html
-43,1,U8,Nexperia,"74HC14D,653","Nexperia 74HC14D,653",Hex Schmitt inverter 74HC14,SOIC-14_3.9x8.7mm_P1.27mm,SMD,LCSC,C5605,https://www.lcsc.com/product-detail/C5605.html
-44,1,U7,TI,LM2902DR,TI LM2902DR -40..125C,Quad op-amp LM2902,SOIC-14_3.9x8.7mm_P1.27mm,SMD,LCSC,C350545,https://www.lcsc.com/product-detail/C350545.html
+43,1,U7,TI,LM2902DR,TI LM2902DR -40..125C,Quad op-amp LM2902,SOIC-14_3.9x8.7mm_P1.27mm,SMD,LCSC,C350545,https://www.lcsc.com/product-detail/C350545.html
+44,1,U8,Nexperia,"74HC14D,653","Nexperia 74HC14D,653",Hex Schmitt inverter 74HC14,SOIC-14_3.9x8.7mm_P1.27mm,SMD,LCSC,C5605,https://www.lcsc.com/product-detail/C5605.html
 45,1,U6,HGSEMI,L293DDM/TR,"HGSEMI L293DDM/TR SOP-20W -20..85C, pin-compatible with ST L293DD",Motor driver L293DD,SOIC-20W_7.5x12.8mm_P1.27mm,SMD,LCSC,C2973803,https://www.lcsc.com/product-detail/C2973803.html
 46,1,U5,Microchip,PIC16F886-I/SO,Microchip PIC16F886-I/SO,Microcontroller PIC16F886-I/SO,SOIC-28W_7.5x17.9mm_P1.27mm,SMD,LCSC,C40447,https://www.lcsc.com/product-detail/C40447.html
 47,2,"Q1,Q2",JSCJ,2N7002,JSCJ 2N7002 SOT-23,N-MOSFET 2N7002,SOT-23,SMD,LCSC,C8545,https://www.lcsc.com/product-detail/C8545.html

@@ -191,7 +191,8 @@ min hole 0.3 mm (vias), Solder mask green, Silkscreen white, Quantity 5 (PCB) / 
 {not_checked}
 ## Frost
 U6 (ST L293D) is rated 0..70 C: in frost it may stop driving the motor. It sits in a socket, so a DIP-16 L293D with a wider
-range can replace it later; the other parts are rated to -40 C except the ferrite beads (-25 C) and the JST connectors (-25 C).
+range can replace it later; the other parts are rated to -40 C except the ferrite beads (-25 C), the JST connectors (-25 C),
+the DC jack J2 (-25..70 C) and the RJ12 jack J4 (-25..90 C).
 
 """,
     original_checks="""- Print `kicad/mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf` at 100 % scale on A3 and plan the enclosure with it:

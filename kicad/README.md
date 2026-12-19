@@ -173,13 +173,16 @@ the labels are on the silkscreen). Both boards have them; where they are: `BRING
 
 ### LEDs
 
-IN (12 V from this board's DC jack, before the switch; off on a board powered through RJ45), 5V, COM, RC4, MOT, OUT,
-PIC, ENC (off = cut jumper or tripped fuse), M> / M< (motor direction), E1–E4 (encoders). Position and description:
-`mc004r/<board folder>/BRINGUP_MAP.md`.
+IN (12 V from this board's DC jack, before the switch; off on a board powered through RJ45), 5V, COM, RC4,
+MOT and PIC (off = cut jumper or tripped fuse: J14/F8, J17/F4), OUT and ENC (off = cut jumper J15 or J16; they sit
+before the two fuses of their section and stay lit when one trips: a tripped F2 leaves the hand controller dark,
+a tripped F3 turns off the 5V LED of the other board, a tripped F5 or F9 stops E1–E4 blinking), M> / M< (motor
+direction), E1–E4 (encoders). Position and description: `mc004r/<board folder>/BRINGUP_MAP.md`.
 
 ### Working in frost
 
-Parts rated to −40 °C except: the SMD crystal (−20 °C), the JST-PH connectors (−25 °C), **U6 HGSEMI L293DDM
+Parts rated to −40 °C except: the SMD crystal (−20 °C), the JST-PH connectors (−25 °C), the DC jack J2 Same Sky
+PJ-006A (−25…70 °C), the RJ12 jack J4 On-Shore PJ012-6P6CX (−25…90 °C), **U6 HGSEMI L293DDM
 (−20…85 °C; the original ST L293DD is 0…70 °C)**. On the THT board: **U6 ST L293D (0…70 °C, in a socket: easy to
 swap)** and the ferrite beads (−25…85 °C). A conformal coating after assembly is worth it (dew and frost).
 

@@ -23,8 +23,10 @@ LED_ROLES = {
     'D18': '12 V from this board\'s DC jack (before the switch); stays off on a board powered through RJ45',
     'D10': 'regulator output', 'D11': 'blinks when the data line is pulled low (talking to the hand controller)',
     'D12': 'signal from the PIC (the firmware toggles it)', 'D21': 'motor 12 V (after J14, F8)',
-    'D22': '12 V to the hand controller and the other board (after J15)', 'D23': 'PIC 5 V (after J17, F4)',
-    'D24': '5 V for the encoders and LM2902 (after J16)', 'D25': 'motor turning one way', 'D26': 'motor turning the other way',
+    'D22': '12 V to the hand controller and the other board (after J15, before F2 and F3: stays lit when they trip)',
+    'D23': 'PIC 5 V (after J17, F4)',
+    'D24': '5 V for the encoders and LM2902 (after J16, before F5 and F9: stays lit when they trip)',
+    'D25': 'motor turning one way', 'D26': 'motor turning the other way',
     **{led: f'{pin}, {signal}' for led, (pin, signal) in zip(('D27', 'D28', 'D29', 'D30'), ENCODER_SIGNALS.items())}}
 JUMP = {'J9': 'ALT/AZ, 3-pin header with a removable jumper: pins 1-2 = axis 2 (ALT); pins 2-3 or none = axis 1 (AZ)', 'J13': '5 V from U1 to the rest of the board',
         'J14': '12 V to the motor', 'J15': '12 V to the hand controller and the other board', 'J16': '5 V for the encoders and LM2902 (74HC14 stays powered)',
