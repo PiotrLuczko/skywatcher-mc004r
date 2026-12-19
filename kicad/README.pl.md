@@ -17,7 +17,7 @@ Stan (2026-12-16, rewizja D: zworki awaryjne na obu płytkach):
 | Płytka | Elementy | ERC | Netlista | DRC |
 |---|---|---|---|---|
 | SMD | 194 | 0 | 455/455 | 0 naruszeń, 0 niepołączonych |
-| THT | 192 | 0 | 451/451 | 0 naruszeń, 0 niepołączonych |
+| THT | 196 | 0 | 451/451 | 0 naruszeń, 0 niepołączonych |
 
 Na obu tor enkoderów i jego wzmocnienie zgadzają się z oryginałem, zabezpieczenia awaryjne są w stanie fabrycznym,
 a oryginalny firmware działa na emulowanych płytkach (`../simulation`). DRC zgłasza na każdej 9 „net_conflict”:
@@ -78,22 +78,28 @@ pracy (zmienne `PWRW` i `REACH` w `board_smd.py`).
 
 ## Płytka THT
 
-- 2 warstwy, wylewka GND na obu, 150 × 166 mm. Elementy leżą na wierzchu; jak na płytce SMD nie ma sekcji: element
-  leży jak najbliżej nóżek, z którymi się łączy. Diody diagnostyczne stoją w jednym opisanym rzędzie wzdłuż górnej
-  krawędzi. Gniazda J2, J4, J5 to te same pionowe co na płytce SMD, od spodu, z nazwami nad nimi; złącza JST-PH stoją
-  na wierzchu.
+- 2 warstwy, wylewka GND na obu, 150 × 166 mm. Cztery otwory oryginału H1–H4, gniazda i złącza JST-PH zachowują
+  wzajemne położenie na środku płytki, więc wystaje ona tak samo daleko poza oryginał z każdej strony (43 mm w lewo
+  i w prawo, 56 mm w górę i w dół); cztery kolejne otwory M3 H5–H8 są 5 mm od rogów, do własnej obudowy. Gniazda J2,
+  J4, J5 to te same pionowe co na płytce SMD, od spodu (wtyczka wchodzi od dołu, przez pokrywę), z nazwami pod nimi;
+  złącza JST-PH stoją na wierzchu.
+- **Pasek serwisowy** wzdłuż prawej krawędzi, obok układów enkodera U7 i U8: wszystko, co po pierwszych testach może
+  trzeba będzie przeciąć, zmostkować, przelutować albo wymienić, z miejscem dookoła na grot: JP4 (wybór enkoderów),
+  JP5 z D3 (wybór nadawania), JP6 z R50 (tor odbioru), R89 z TP17 (RA5), punkty pomiarowe ENC-RB2..RB5
+  i kondensatory filtrów enkodera C25, C26, C29, C30 (wartość zakładana, otwarta kwestia 2). Między nimi nie ma
+  żadnej innej części.
+- Poza paskiem, jak na płytce SMD, element leży jak najbliżej nóżek, z którymi się łączy. Diody diagnostyczne stoją
+  w jednym opisanym rzędzie wzdłuż górnej krawędzi.
 - Wyłącznie elementy przewlekane: układy DIP w podstawkach (PCBWay je wkłada, PIC czysty), rezystory osiowe, stojące
   ferryty 3 A, bezpieczniki polimerowe Bourns MF-R (footprinty dobrane do korpusów), bezpiecznik samochodowy ATO 5 A
   F10 w gnieździe, L7805 leżący, C1 ceramiczny X7R z wyprowadzeniami.
 - Zworki zasilania J13–J17 to pola zwarte miedzią z otworami 2,54 mm: przeciąć mostek = rozłączyć, w otwory wchodzi
   drut albo listwa ze zworką. P4 (na płytce SMD JP1–JP3) to J8, listwa 2×3 bez zworek.
-- Ścieżki: sygnały 0,4 mm (0,2–0,3 mm tam, gdzie przechodzą między nóżkami), 5 V 0,6 mm, 12 V / silnik 1,0 mm;
-  tam, gdzie ścieżka 12 V przechodzi między nóżkami, zwęża się do 0,75 mm (razem ok. 14 cm, 6 krótkich odcinków do
-  0,5–0,6 mm). Pola JP5, JP6 i C3 mogą być 0,2 mm od siebie (ich własny rozstaw): osobna reguła DRC
+- Ścieżki: sygnały 0,4 mm (0,24–0,3 mm tam, gdzie przechodzą między nóżkami), 5 V 0,6 mm, 12 V / silnik 1,0 mm;
+  tam, gdzie ścieżka 12 V przechodzi między nóżkami, zwęża się do 0,75 mm (razem ok. 17 cm). Pola JP5, JP6 i C3 mogą być 0,2 mm od siebie (ich własny rozstaw): osobna reguła DRC
   w `mc004r_tht.kicad_dru`, ograniczona do tych trzech części.
-- Na nadruku są wszystkie oznaczenia i opisy poza „ENC-RB2” przy jego punkcie pomiarowym (zabrakło miejsca); komplet
-  jest na rysunkach montażowych i w `BRINGUP_MAP.md`. Żaden napis nie leży pod korpusem innej części. Wydruk 1:1
-  (`mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf`) jest na A3.
+- Na nadruku są wszystkie oznaczenia i opisy; są też na rysunkach montażowych i w `BRINGUP_MAP.md`. Żaden napis
+  nie leży pod korpusem innej części. Wydruk 1:1 (`mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf`) jest na A3.
 
 ## Zmiany względem oryginału
 

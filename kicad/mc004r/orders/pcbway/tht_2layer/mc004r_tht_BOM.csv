@@ -7,8 +7,8 @@ Item,Qty,Designator,Manufacturer,Mfr Part Number,Description,Value,Footprint,Typ
 6,2,"C7,C8",KEMET,C322C220J2G5TA,KEMET C322C220J2G5TA 22pF 200V C0G radial P5.08,22pF,C_Disc_D5.0mm_W2.5mm_P5.00mm,THT,,,
 7,1,C1,TDK,FG20X7R1H106KRT06,"TDK FG20X7R1H106KRT06 10uF 50V X7R radial P5.0, -55..125C (Digi-Key)",10uF 50V X7R,C_Rect_L7.0mm_W4.5mm_P5.00mm,THT,,,
 8,1,Y1,HCI,X49ST2-20.000-F20JGDT,HCI X49ST2-20.000-F20JGDT HC-49S 20pF -40..85C,Crystal 20MHz,Crystal_HC49-4H_Vertical,THT,LCSC,C2842311,https://www.lcsc.com/product-detail/C2842311.html
-9,1,U7,TI,LM2902KN,"TI LM2902KN (LM2902 pinout, -40..125C)",Quad op-amp LM2902,DIP-14_W7.62mm_Socket,THT,LCSC,C163647,https://www.lcsc.com/product-detail/C163647.html
-10,1,U8,TI,SN74HC14N,TI SN74HC14N,Hex Schmitt inverter 74HC14,DIP-14_W7.62mm_Socket,THT,LCSC,C2907,https://www.lcsc.com/product-detail/C2907.html
+9,1,U8,TI,SN74HC14N,TI SN74HC14N,Hex Schmitt inverter 74HC14,DIP-14_W7.62mm_Socket,THT,LCSC,C2907,https://www.lcsc.com/product-detail/C2907.html
+10,1,U7,TI,LM2902KN,"TI LM2902KN (LM2902 pinout, -40..125C)",Quad op-amp LM2902,DIP-14_W7.62mm_Socket,THT,LCSC,C163647,https://www.lcsc.com/product-detail/C163647.html
 11,1,U6,ST,L293D,ST L293D,Motor driver L293D,DIP-16_W7.62mm_Socket,THT,LCSC,C12340,https://www.lcsc.com/product-detail/C12340.html
 12,1,U5,Microchip,PIC16F886-I/SP,Microchip PIC16F886-I/SP (blank),Microcontroller PIC16F886-I/SP,DIP-28_W7.62mm_Socket,THT,LCSC,C46335,https://www.lcsc.com/product-detail/C46335.html
 13,1,D4,Littelfuse,P6KE22A,Littelfuse P6KE22A DO-15,TVS diode P6KE22A unidirectional,D_DO-15_P12.70mm_Horizontal,THT,LCSC,C1974964,https://www.lcsc.com/product-detail/C1974964.html
@@ -19,18 +19,18 @@ Item,Qty,Designator,Manufacturer,Mfr Part Number,Description,Value,Footprint,Typ
 18,1,D15,Nexperia,"BAT85,133","Nexperia BAT85,133 DO-34",Schottky diode BAT85,D_DO-35_SOD27_P7.62mm_Horizontal,THT,LCSC,C134301,https://www.lcsc.com/product-detail/C134301.html
 19,1,D17,MDD,1N4007G,MDD 1N4007G DO-41,Rectifier diode 1N4007 1A 1000V,D_DO-41_SOD81_P10.16mm_Horizontal,THT,LCSC,C2457,https://www.lcsc.com/product-detail/C2457.html
 20,1,F10,Littelfuse,178.6165.0002,Littelfuse 178.6165.0002 ATO fuse holder,ATO blade fuse holder (5A fuse: separate line),FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165,THT,LCSC,C207061,https://www.lcsc.com/product-detail/C207061.html
-21,3,"F4,F5,F6",Bourns,MF-R010,Bourns MF-R010 PTC 0.1A 60V,PTC resettable fuse 0.1A radial,Fuse_Bourns_MF-RHT050,THT,LCSC,C89660,https://www.lcsc.com/product-detail/C89660.html
-22,2,"F7,F9",Bourns,MF-R020,Bourns MF-R020 PTC 0.2A 60V radial,PTC resettable fuse 0.2A radial,Fuse_Bourns_MF-RHT050,THT,,,
+21,2,"F7,F9",Bourns,MF-R020,Bourns MF-R020 PTC 0.2A 60V radial,PTC resettable fuse 0.2A radial,Fuse_Bourns_MF-RHT050,THT,,,
+22,3,"F4,F5,F6",Bourns,MF-R010,Bourns MF-R010 PTC 0.1A 60V,PTC resettable fuse 0.1A radial,Fuse_Bourns_MF-RHT050,THT,LCSC,C89660,https://www.lcsc.com/product-detail/C89660.html
 23,1,F2,Bourns,MF-R050,Bourns MF-R050 PTC 0.5A 60V,PTC resettable fuse 0.5A radial,Fuse_Bourns_MF-RHT100,THT,LCSC,C208476,https://www.lcsc.com/product-detail/C208476.html
-24,1,F3,Bourns,MF-R160,Bourns MF-R160 PTC 1.6A 30V,PTC resettable fuse 1.6A radial,Fuse_Bourns_MF-RHT500,THT,LCSC,C208483,https://www.lcsc.com/product-detail/C208483.html
-25,1,F8,Bourns,MF-R075,Bourns MF-R075 PTC 0.75A 60V,PTC resettable fuse 0.75A radial,Fuse_Bourns_MF-RHT500,THT,LCSC,C208478,https://www.lcsc.com/product-detail/C208478.html
+24,1,F8,Bourns,MF-R075,Bourns MF-R075 PTC 0.75A 60V,PTC resettable fuse 0.75A radial,Fuse_Bourns_MF-RHT500,THT,LCSC,C208478,https://www.lcsc.com/product-detail/C208478.html
+25,1,F3,Bourns,MF-R160,Bourns MF-R160 PTC 1.6A 30V,PTC resettable fuse 1.6A radial,Fuse_Bourns_MF-RHT500,THT,LCSC,C208483,https://www.lcsc.com/product-detail/C208483.html
 26,1,F1,Bourns,MF-R185,Bourns MF-R185 PTC 1.85A 30V radial,PTC resettable fuse 1.85A radial,Fuse_Bourns_MF-RHT650,THT,,,
 27,1,J3,JST,B2B-PH-K-S(LF)(SN),JST B2B-PH-K-S(LF)(SN),JST PH 2-pin (ON/OFF switch),JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,THT,LCSC,C131337,https://www.lcsc.com/product-detail/C131337.html
 28,1,J10,JST,B3B-PH-K-S(LF)(SN),JST B3B-PH-K-S(LF)(SN),JST PH 3-pin (MOTOR),JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,THT,LCSC,C131339,https://www.lcsc.com/product-detail/C131339.html
 29,2,"J11,J12",JST,B4B-PH-K-S(LF)(SN),JST B4B-PH-K-S(LF)(SN),JST PH 4-pin (encoder),JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,THT,LCSC,C131334,https://www.lcsc.com/product-detail/C131334.html
-30,7,"D10,D18,D21,D22,D23,D24,D26",Kingbright,L-34GD,Kingbright L-34GD 3mm green diffused,LED green 3mm,LED_D3.0mm,THT,LCSC,C598416,https://www.lcsc.com/product-detail/C598416.html
-31,5,"D11,D27,D28,D29,D30",Everlight,204-10UYD/S530-A3-L,Everlight 204-10UYD/S530-A3-L 3mm yellow diffused,LED yellow 3mm,LED_D3.0mm,THT,LCSC,C85160,https://www.lcsc.com/product-detail/C85160.html
-32,2,"D12,D25",Everlight,204-10SURD/S530-A3,Everlight 204-10SURD/S530-A3 3mm red diffused,LED red 3mm,LED_D3.0mm,THT,LCSC,C99772,https://www.lcsc.com/product-detail/C99772.html
+30,5,"D11,D27,D28,D29,D30",Everlight,204-10UYD/S530-A3-L,Everlight 204-10UYD/S530-A3-L 3mm yellow diffused,LED yellow 3mm,LED_D3.0mm,THT,LCSC,C85160,https://www.lcsc.com/product-detail/C85160.html
+31,2,"D12,D25",Everlight,204-10SURD/S530-A3,Everlight 204-10SURD/S530-A3 3mm red diffused,LED red 3mm,LED_D3.0mm,THT,LCSC,C99772,https://www.lcsc.com/product-detail/C99772.html
+32,7,"D10,D18,D21,D22,D23,D24,D26",Kingbright,L-34GD,Kingbright L-34GD 3mm green diffused,LED green 3mm,LED_D3.0mm,THT,LCSC,C598416,https://www.lcsc.com/product-detail/C598416.html
 33,24,"L1,L2,L3,L4,L5,L6,L7,L8,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24",ZE,ZER6H-6*10-2.5T,"ZE ZER6H-6*10-2.5T 600R@100MHz 3A, 6-hole bead D6xL10 axial",Ferrite bead axial 600R / Power ferrite bead 600R 3A axial,L_Axial_L16.0mm_D6.3mm_P5.08mm_Vertical_Fastron_VHBCC,THT,LCSC,C42381113,https://www.lcsc.com/product-detail/C42381113.html
 34,1,J9,BOOMELE,2.54-1*3P,BOOMELE 2.54-1*3P 1x3 pin header straight,Pin header 1x3 (ALT/AZ),PinHeader_1x03_P2.54mm_Vertical,THT,LCSC,C49257,https://www.lcsc.com/product-detail/C49257.html
 35,1,J7,Ckmtw,B-2100S04P-A110,Ckmtw B-2100S04P-A110 1x4 pin header straight,Pin header 1x4 (UART),PinHeader_1x04_P2.54mm_Vertical,THT,LCSC,C124378,https://www.lcsc.com/product-detail/C124378.html
@@ -38,18 +38,18 @@ Item,Qty,Designator,Manufacturer,Mfr Part Number,Description,Value,Footprint,Typ
 37,1,J8,BOOMELE,2.54-2*3P,BOOMELE 2.54-2*3P 2x3 pin header straight (shunts only where a P4 jumper is wanted),Pin header 2x3 (P4),PinHeader_2x03_P2.54mm_Vertical,THT,LCSC,C65114,https://www.lcsc.com/product-detail/C65114.html
 38,1,J4,On-Shore,PJ012-6P6CX,"On-Shore PJ012-6P6CX RJ12 6P6C jack VERTICAL (top entry), unshielded, height 16.4mm",RJ12 6P6C jack (hand controller),RJ12_OST_PJ012-6P6CX_Vertical,THT,,,
 39,1,J5,On-Shore,PJ012-8P8CX,"On-Shore PJ012-8P8CX RJ45 8P8C jack VERTICAL (top entry), unshielded, height 16.4mm",RJ45 8P8C jack,RJ45_OST_PJ012-8P8CX_Vertical,THT,,,
-40,11,"R55,R56,R70,R80,R81,R82,R83,R85,R86,R87,R88",UNI-ROYAL,MFR0W4F4701A50,UNI-ROYAL MFR0W4F4701A50 0.25W 1%,Resistor 4.7k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57204,https://www.lcsc.com/product-detail/C57204.html
-41,12,"R1,R2,R3,R20,R32,R35,R38,R41,R52,R72,R73,R74",UNI-ROYAL,MFR0W4F1002A50,UNI-ROYAL MFR0W4F1002A50 0.25W 1%,Resistor 10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57436,https://www.lcsc.com/product-detail/C57436.html
-42,7,"R8,R9,R10,R64,R65,R66,R67",TyoHM,RN1/4W-47K,TyoHM RN1/4W-47K 0.25W 1%,Resistor 47k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C410613,https://www.lcsc.com/product-detail/C410613.html
-43,13,"R30,R31,R33,R34,R36,R37,R39,R40,R60,R61,R62,R63,R89",UNI-ROYAL,MFR0W4F1001A50,UNI-ROYAL MFR0W4F1001A50 0.25W 1%,Resistor 1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57435,https://www.lcsc.com/product-detail/C57435.html
-44,4,"R44,R45,R68,R69",UNI-ROYAL,MFR0W4F2200A50,UNI-ROYAL MFR0W4F2200A50 0.25W 1%,Resistor 220 ohm,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57439,https://www.lcsc.com/product-detail/C57439.html
-45,8,"R50,R51,R53,R71,R90,R91,R92,R93",CCO,MF1/4W-100K,CCO MF1/4W-100K 0.25W 1%,Resistor 100k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C119369,https://www.lcsc.com/product-detail/C119369.html
-46,3,"R54,R76,R84",YAGEO,MFR-25JT-52-2K2,YAGEO MFR-25JT-52-2K2 0.25W 5%,Resistor 2.2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C176489,https://www.lcsc.com/product-detail/C176489.html
-47,1,R77,UNI-ROYAL,MFR0W4F1000A50,UNI-ROYAL MFR0W4F1000A50 0.25W 1%,Resistor 100 ohm,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57438,https://www.lcsc.com/product-detail/C57438.html
+40,7,"R8,R9,R10,R64,R65,R66,R67",TyoHM,RN1/4W-47K,TyoHM RN1/4W-47K 0.25W 1%,Resistor 47k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C410613,https://www.lcsc.com/product-detail/C410613.html
+41,8,"R50,R51,R53,R71,R90,R91,R92,R93",CCO,MF1/4W-100K,CCO MF1/4W-100K 0.25W 1%,Resistor 100k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C119369,https://www.lcsc.com/product-detail/C119369.html
+42,3,"R54,R76,R84",YAGEO,MFR-25JT-52-2K2,YAGEO MFR-25JT-52-2K2 0.25W 5%,Resistor 2.2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C176489,https://www.lcsc.com/product-detail/C176489.html
+43,11,"R55,R56,R70,R80,R81,R82,R83,R85,R86,R87,R88",UNI-ROYAL,MFR0W4F4701A50,UNI-ROYAL MFR0W4F4701A50 0.25W 1%,Resistor 4.7k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57204,https://www.lcsc.com/product-detail/C57204.html
+44,13,"R30,R31,R33,R34,R36,R37,R39,R40,R60,R61,R62,R63,R89",UNI-ROYAL,MFR0W4F1001A50,UNI-ROYAL MFR0W4F1001A50 0.25W 1%,Resistor 1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57435,https://www.lcsc.com/product-detail/C57435.html
+45,12,"R1,R2,R3,R20,R32,R35,R38,R41,R52,R72,R73,R74",UNI-ROYAL,MFR0W4F1002A50,UNI-ROYAL MFR0W4F1002A50 0.25W 1%,Resistor 10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57436,https://www.lcsc.com/product-detail/C57436.html
+46,1,R77,UNI-ROYAL,MFR0W4F1000A50,UNI-ROYAL MFR0W4F1000A50 0.25W 1%,Resistor 100 ohm,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57438,https://www.lcsc.com/product-detail/C57438.html
+47,4,"R44,R45,R68,R69",UNI-ROYAL,MFR0W4F2200A50,UNI-ROYAL MFR0W4F2200A50 0.25W 1%,Resistor 220 ohm,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,LCSC,C57439,https://www.lcsc.com/product-detail/C57439.html
 48,1,U1,ST,L7805ABV,ST L7805ABV TO-220 -40..125C,5V regulator L7805ABV,TO-220-3_Horizontal_TabDown,THT,LCSC,C16807,https://www.lcsc.com/product-detail/C16807.html
 49,2,"Q1,Q2",JSCJ,2N7000,JSCJ 2N7000 TO-92,N-MOSFET 2N7000,TO-92_Inline_Wide,THT,LCSC,C9114,https://www.lcsc.com/product-detail/C9114.html
-50,1,U5,XFCN,IC254V-12-28-0743,XFCN IC254V-12-28-0743 DIP-28 IC socket 7.62mm,IC socket DIP-28,none (accessory),THT,LCSC,C2874014,https://www.lcsc.com/product-detail/C2874014.html
-51,2,"U7,U8",XFCN,IC254V-12-14-0743,XFCN IC254V-12-14-0743 DIP-14 IC socket 7.62mm,IC socket DIP-14,none (accessory),THT,LCSC,C2874009,https://www.lcsc.com/product-detail/C2874009.html
-52,1,U6,XFCN,IC254V-12-16-0743,XFCN IC254V-12-16-0743 DIP-16 IC socket 7.62mm,IC socket DIP-16,none (accessory),THT,LCSC,C2874010,https://www.lcsc.com/product-detail/C2874010.html
-53,1,J9,Ckmtw,Z-207002P0-0000,"Ckmtw Z-207002P0-0000 2.54mm jumper shunt (one per board, see ASSEMBLY_NOTES)",Jumper shunt 2.54mm,none (accessory),THT,LCSC,C132448,https://www.lcsc.com/product-detail/C132448.html
+50,1,J9,Ckmtw,Z-207002P0-0000,"Ckmtw Z-207002P0-0000 2.54mm jumper shunt (one per board, see ASSEMBLY_NOTES)",Jumper shunt 2.54mm,none (accessory),THT,LCSC,C132448,https://www.lcsc.com/product-detail/C132448.html
+51,1,U6,XFCN,IC254V-12-16-0743,XFCN IC254V-12-16-0743 DIP-16 IC socket 7.62mm,IC socket DIP-16,none (accessory),THT,LCSC,C2874010,https://www.lcsc.com/product-detail/C2874010.html
+52,1,U5,XFCN,IC254V-12-28-0743,XFCN IC254V-12-28-0743 DIP-28 IC socket 7.62mm,IC socket DIP-28,none (accessory),THT,LCSC,C2874014,https://www.lcsc.com/product-detail/C2874014.html
+53,2,"U7,U8",XFCN,IC254V-12-14-0743,XFCN IC254V-12-14-0743 DIP-14 IC socket 7.62mm,IC socket DIP-14,none (accessory),THT,LCSC,C2874009,https://www.lcsc.com/product-detail/C2874009.html
 54,1,F10,Littelfuse,0287005.PXCN,Littelfuse 0287005.PXCN ATO blade fuse 5A,ATO blade fuse 5A,none (accessory),THT,,,

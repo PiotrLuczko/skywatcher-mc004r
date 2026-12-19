@@ -17,14 +17,17 @@ SIZE_TEXT = f'{W} x {H} mm'
 
 
 def frame(BW, BH):
-    """Position of the original within a BW x BH board: common bottom edge, centred horizontally.
-    Returns (x of the left hole, list of 4 holes, left edge of the original, top edge of the original)."""
-    x0 = (BW - HOLE_DX) / 2
-    holes = [(x0, BH - HOLE_EDGE_Y - HOLE_DY), (x0 + HOLE_DX, BH - HOLE_EDGE_Y - HOLE_DY),
-             (x0, BH - HOLE_EDGE_Y), (x0 + HOLE_DX, BH - HOLE_EDGE_Y)]
-    return x0, holes, x0 - HOLE_EDGE_X, BH - H
+    """Position of the original in the middle of a BW x BH board, so that a larger board reaches equally far past the
+    original on each side. Returns (x of the left hole, list of 4 holes, left edge of the original, top edge of the
+    original)."""
+    left, top = (BW - W) / 2, (BH - H) / 2
+    x0, y0 = left + HOLE_EDGE_X, top + HOLE_EDGE_Y
+    holes = [(x0, y0), (x0 + HOLE_DX, y0), (x0, y0 + HOLE_DY), (x0 + HOLE_DX, y0 + HOLE_DY)]
+    return x0, holes, left, top
 
 
 def jacks(BW, BH):
-    x0 = (BW - HOLE_DX) / 2
-    return {ref: (x0 + dx, JACK_OVERHANG[ref]) for ref, dx in JACK_DX.items()}
+    """{reference: (x of the centre, y of the courtyard's bottom edge)}: the jacks stand at the bottom edge of the
+    original (the vertical plug goes in from below, through the cover)."""
+    x0, _, _, top = frame(BW, BH)
+    return {ref: (x0 + dx, top + H + JACK_OVERHANG[ref]) for ref, dx in JACK_DX.items()}

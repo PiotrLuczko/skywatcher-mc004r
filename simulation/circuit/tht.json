@@ -1,6 +1,6 @@
 {
  "boardFile": "kicad/mc004r/tht_2layer/mc004r_tht.kicad_pcb",
- "boardSha256": "214af55193a27998c03f3aa42f482136bdc293d677ff4b0a59a2e44f825a8753",
+ "boardSha256": "afcb44450d0df86732b88ba4dae8b1d883ad7e7afb0820ea2d24d88cb8e8e8bc",
  "parts": [
   {
    "ref": "C1",
@@ -535,6 +535,30 @@
   },
   {
    "ref": "H4",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H5",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H6",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H7",
+   "value": "M3",
+   "isFitted": true,
+   "pins": {}
+  },
+  {
+   "ref": "H8",
    "value": "M3",
    "isFitted": true,
    "pins": {}

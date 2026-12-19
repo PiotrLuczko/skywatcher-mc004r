@@ -79,6 +79,16 @@ def overlaps(a, b, gap):
     return a[0] < b[2] + gap and b[0] < a[2] + gap and a[1] < b[3] + gap and b[1] < a[3] + gap
 
 
+def respects_reserved_area(rect, ref, reserved_area):
+    """reserved_area = (rectangle, references): these parts go inside the rectangle, all the others stay out of it."""
+    if reserved_area is None:
+        return True
+    (x0, y0, x1, y1), references = reserved_area
+    if ref in references:
+        return x0 <= rect[0] and y0 <= rect[1] and rect[2] <= x1 and rect[3] <= y1
+    return not overlaps(rect, (x0, y0, x1, y1), 0.0)
+
+
 def add_segment(board, layer, x0, y0, x1, y1, w):
     s = pcbnew.PCB_SHAPE(board); s.SetShape(pcbnew.SHAPE_T_SEGMENT)
     s.SetStart(VECTOR2I(mm(OX + x0), mm(OY + y0))); s.SetEnd(VECTOR2I(mm(OX + x1), mm(OY + y1)))
@@ -160,8 +170,8 @@ def build(cfg):
         for side in 'FB':
             occupied[side].append((f'H{i+1}', (hx - k, hy - k, hx + k, hy + k)))
 
-    # jacks on the bottom at the bottom edge; the jack opening faces outwards (+y)
-    for ref, (cx, overhang) in cfg.get('jacks', {}).items():
+    # jacks on the bottom, the courtyard's bottom edge at the given y; the jack opening faces outwards (+y)
+    for ref, (cx, bottom) in cfg.get('jacks', {}).items():
         fp = fps[ref]; best = None
         for rot in (0, 90, 180, 270):
             place_center(fp, 0, 0, rot, 'B')
@@ -172,7 +182,7 @@ def build(cfg):
                 best = (score, rot)
         place_center(fp, 0, 0, best[1], 'B')
         x0, y0, x1, y1 = crt_bbox(fp)
-        place_center(fp, cx, BH + overhang - (y1 - y0) / 2, best[1], 'B')
+        place_center(fp, cx, bottom - (y1 - y0) / 2, best[1], 'B')
         occupy(fp)
 
     placed = {f'H{i+1}' for i in range(len(cfg.get('holes', [])))} | set(cfg.get('jacks', {}))
@@ -231,7 +241,10 @@ def build(cfg):
 
     em = cfg.get('edge_margin', 1.0)
     min_dist = cfg.get('min_dist', {})        # {ref: (other_ref, mm)}: e.g. PTCs away from the warm regulator
+    reserved_area = cfg.get('reserved_area')  # (rectangle, references): e.g. the parts to rework along one edge
     def fits(rect, side='F', ref=None):
+        if not respects_reserved_area(rect, ref, reserved_area):
+            return False
         if ref in min_dist:
             other, dist = min_dist[ref]
             ox0, oy0, ox1, oy1 = crt_bbox(fps[other])
@@ -293,7 +306,7 @@ def build(cfg):
                             w, h = dims[rot]
                             r = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2 + extra)
                             if fits(r, side, part['ref']) and \
-                                    (smd_only or fits(r, 'F' if side == 'B' else 'B')):   # through-hole: both sides
+                                    (smd_only or fits(r, 'F' if side == 'B' else 'B', part['ref'])):   # through-hole: both sides
                                 place_center(fp, cx, cy, rot, side); occupy(fp, extra)
                                 placed.add(part['ref'])
                                 return True

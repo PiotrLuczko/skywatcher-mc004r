@@ -51,7 +51,15 @@ PARTS = []
 
 
 def P(ref, lib, value, fp, pins, note='', group='misc'):
-    PARTS.append(dict(ref=ref, lib=lib, value=value, fp=fp, pins=pins, note=note, group=group))
+    PARTS.append(new_part(ref, lib, value, fp, pins, note, group))
+
+
+def new_part(ref, lib, value, fp, pins, note='', group='misc'):
+    return dict(ref=ref, lib=lib, value=value, fp=fp, pins=pins, note=note, group=group)
+
+
+def mounting_hole(ref):
+    return new_part(ref, 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', {}, 'mounting hole', 'mech')
 
 
 def R(ref, value, a, b, note='', group='misc'):
@@ -372,8 +380,7 @@ for i, net in enumerate(['ENC_RB2', 'ENC_RB3', 'ENC_RB4', 'ENC_RB5']):
       f'NEW: encoder LED ({net[-3:]}); blinks while turning = the sensor works', g, 'Device:LED')
 
 # ---------------------------------------------------------------- mechanics
-for i in range(4):
-    P(f'H{i+1}', 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', {}, 'mounting hole', 'mech')
+PARTS.extend(mounting_hole(f'H{i+1}') for i in range(4))
 
 # nets that need an ERC power flag (powered through passive parts)
 PWR_FLAGS = ['GND', 'D12V', 'VMOT', 'PWR_IN', 'VCC', 'VCC_U5', 'VCC_U6', 'VCC_U7', 'VCC_U8']

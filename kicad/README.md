@@ -17,7 +17,7 @@ Status (2026-12-16, revision D: fallback jumpers on both boards):
 | Board | Parts | ERC | Netlist | DRC |
 |---|---|---|---|---|
 | SMD | 194 | 0 | 455/455 | 0 violations, 0 unconnected |
-| THT | 192 | 0 | 451/451 | 0 violations, 0 unconnected |
+| THT | 196 | 0 | 451/451 | 0 violations, 0 unconnected |
 
 On both the encoder path and its gain match the original, the fallbacks are in their factory state, and the original
 firmware runs on the emulated boards (`../simulation`). DRC lists 9 "net_conflict" on each: pins deliberately left
@@ -79,21 +79,28 @@ not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
 
 ## THT board
 
-- 2 layers, GND pour on both, 150 × 166 mm. The parts sit on the top; as on the SMD board there are no sections: a
-  part sits as close as possible to the pins it connects to. The diagnostic LEDs stand in one labelled row along the
-  top edge. The jacks J2, J4, J5 are the same vertical ones as on the SMD board, on the bottom, with their names
-  above them; the JST-PH connectors stand on the top.
+- 2 layers, GND pour on both, 150 × 166 mm. The original's four holes H1–H4, the jacks and the JST-PH connectors keep
+  their places relative to each other in the middle of the board, so that it reaches equally far past the original on
+  each side (43 mm left and right, 56 mm above and below); four more M3 holes H5–H8 sit 5 mm from the corners for an
+  own enclosure. The jacks J2, J4, J5 are the same vertical ones as on the SMD board, on the bottom (the plug goes in
+  from below, through the cover), with their names under them; the JST-PH connectors stand on the top.
+- **Service strip** along the right edge, next to the encoder chips U7 and U8: everything one may have to cut,
+  bridge, rewire or change after the first tests, with room around it for the iron: JP4 (encoder selector), JP5
+  with D3 (transmit selector), JP6 with R50 (receive path), R89 with TP17 (RA5), the test points ENC-RB2..RB5 and
+  the encoder filter capacitors C25, C26, C29, C30 (value assumed, open issue 2). No other part sits between them.
+- Elsewhere, as on the SMD board, a part sits as close as possible to the pins it connects to. The diagnostic LEDs
+  stand in one labelled row along the top edge.
 - Only through-hole parts: DIP chips in sockets (PCBWay inserts them, the PIC blank), axial resistors, standing
   3 A ferrite beads, Bourns MF-R polymer fuses (footprints sized to the bodies), a 5 A ATO blade fuse F10 in a holder,
   the L7805 lying flat, C1 a radial X7R ceramic.
 - The power jumpers J13–J17 are copper-bridged pads with 2.54 mm holes: cut the bridge to disconnect, the holes take
   a wire or a header with a shunt. P4 (JP1–JP3 on the SMD board) is J8, a 2×3 header without shunts.
-- Tracks: signals 0.4 mm (0.2–0.3 mm where they pass between pins), 5 V 0.6 mm, 12 V / motor 1.0 mm; where a 12 V
-  track passes between pins it narrows to 0.75 mm (about 14 cm in all, 6 short pieces down to 0.5–0.6 mm). The pads
+- Tracks: signals 0.4 mm (0.24–0.3 mm where they pass between pins), 5 V 0.6 mm, 12 V / motor 1.0 mm; where a 12 V
+  track passes between pins it narrows to 0.75 mm (about 17 cm in all). The pads
   of JP5, JP6 and C3 may be 0.2 mm apart (their own spacing): a custom DRC rule in `mc004r_tht.kicad_dru`, limited to
   these three parts.
-- The silkscreen has every reference and every label except "ENC-RB2" at its test point (no room); all of them are
-  on the assembly drawings and in `BRINGUP_MAP.md`. No text lies under the body of another part. The 1:1 print
+- The silkscreen has every reference and every label; they are also on the assembly drawings and in
+  `BRINGUP_MAP.md`. No text lies under the body of another part. The 1:1 print
   (`mc004r/tht_2layer/render/mc004r_tht_print_1to1.pdf`) is on A3.
 
 ## Changes from the original

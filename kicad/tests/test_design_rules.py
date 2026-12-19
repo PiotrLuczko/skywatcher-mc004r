@@ -1,7 +1,6 @@
-import importlib.util
 import unittest
 
-HAS_KICAD = importlib.util.find_spec('pcbnew') is not None
+from tests.helpers import HAS_KICAD
 
 
 @unittest.skipUnless(HAS_KICAD, 'pcbgen needs KiCad (pcbnew)')

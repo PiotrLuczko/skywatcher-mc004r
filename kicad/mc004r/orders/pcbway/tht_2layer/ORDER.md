@@ -29,7 +29,7 @@ into sockets, so you can swap them yourself. On arrival only programming the PIC
 
 ## Board parameters
 Layers **2**, 150 x 166 mm, FR-4, **1.6 mm**, Surface finish **HASL lead free**, Copper **1 oz**,
-Min track/spacing 6/6 mil (on the board: tracks from 0.2 mm, gaps from 0.2 mm inside JP5, JP6 and C3),
+Min track/spacing 6/6 mil (on the board: tracks from 0.24 mm, gaps from 0.2 mm inside JP5, JP6 and C3),
 min hole 0.3 mm (vias), Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 
 ## Parts I could not confirm (check them in PCBWay's quote)

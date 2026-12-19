@@ -51,6 +51,14 @@ class ThroughHoleDefinitionTest(unittest.TestCase):
         self.assertEqual(alt_az['lib'], 'Connector_Generic:Conn_01x03')
         self.assertEqual(alt_az['pins'], {'1': 'ALTAZ', '2': 'GND', '3': None})
 
+    def test_tht_board_has_four_more_mounting_holes_for_its_corners(self):
+        holes = [p['ref'] for p in self.tht_parts if 'MountingHole' in p['fp']]
+        self.assertEqual(holes, ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8'])
+
+    def test_smd_board_keeps_the_four_holes_of_the_original(self):
+        holes = [p['ref'] for p in BOARD_PART_LISTS['smd4'] if 'MountingHole' in p['fp']]
+        self.assertEqual(holes, ['H1', 'H2', 'H3', 'H4'])
+
     def test_tht_power_beads_carry_3_amps(self):
         self.assertEqual({part(self.tht_parts, ref)['value'] for ref in netlist.POWER_BEADS}, {'power ferrite 3A axial'})
 
