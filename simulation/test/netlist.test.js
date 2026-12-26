@@ -77,6 +77,12 @@ test('a wire soldered between two pads links them', () => {
   assert.deepEqual(linkedNets(withLinks([jumper('JP4')], 'JP4', [['1', '4']])), [['A', 'D']]);
 });
 
+test('tht: linking a P4 jumper pair on J8 pulls that mount-selector input to ground', () => {
+  const thtWithJp2 = withLinks(circuitFiles.tht.parts, 'J8', [['3', '4']]);
+  const j8 = partsFor(thtWithJp2).find((part) => part.ref === 'J8');
+  assert.deepEqual(j8.elements.map((element) => element.nets), [['RA1_JP2', 'GND']]);
+});
+
 test('an open solder jumper stays open until it is soldered', () => {
   assert.deepEqual(linkedNets([jumper('JP6')]), []);
   assert.deepEqual(linkedNets(withLinks([jumper('JP6')], 'JP6', [['1', '2']])), [['A', 'B']]);

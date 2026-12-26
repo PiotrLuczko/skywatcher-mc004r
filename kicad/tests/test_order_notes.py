@@ -86,6 +86,17 @@ class OrderNotesTest(unittest.TestCase):
     def test_tht_order_form_counts_the_through_hole_parts(self):
         self.assertIn('Number of Through-Hole Parts | **150**', order_guide('tht', ORDER))
 
+    def test_order_guides_use_english_quotes_only(self):
+        for key in VARIANTS:
+            with self.subTest(board=key):
+                guide = order_guide(key, ORDER)
+                self.assertNotIn('„', guide)
+                self.assertNotIn('”', guide)
+
+    def test_smd_order_guide_lists_all_five_parts_without_lcsc_numbers(self):
+        guide = order_guide('smd4', ORDER)
+        self.assertIn('J2, J4, J5 and the headers J7, J9 have no LCSC numbers', guide)
+
 
 if __name__ == '__main__':
     unittest.main()

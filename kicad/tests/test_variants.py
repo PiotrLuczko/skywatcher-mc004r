@@ -39,6 +39,10 @@ class SmdVariantTest(unittest.TestCase):
     def test_smd_order_buys_the_alt_az_shunt_on_its_own_line(self):
         self.assertEqual(set(VARIANTS['smd4'].accessories()), {'ALT/AZ'})
 
+    def test_smd_ceramic_c3_uses_unpolarized_symbol(self):
+        c3 = next(p for p in netlist_smd.PARTS4 if p['ref'] == 'C3')
+        self.assertEqual(c3['lib'], 'Device:C')
+
 
 class ThroughHoleVariantTest(unittest.TestCase):
     def test_tht_files_have_their_own_folder(self):
@@ -54,6 +58,10 @@ class ThroughHoleVariantTest(unittest.TestCase):
 
     def test_tht_order_buys_the_through_hole_accessories(self):
         self.assertIs(VARIANTS['tht'].accessories(), part_numbers.ACCESSORIES_THT)
+
+    def test_tht_electrolytic_c3_uses_polarized_symbol(self):
+        c3 = next(p for p in netlist_tht.PARTS_THT if p['ref'] == 'C3')
+        self.assertEqual(c3['lib'], 'Device:C_Polarized')
 
 
 if __name__ == '__main__':

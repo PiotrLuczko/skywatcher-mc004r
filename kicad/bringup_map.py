@@ -12,7 +12,7 @@ from variants import selected_variants
 ENCODER_SIGNALS = {'RB2': 'axis encoder A (AXIS-IR 3)', 'RB3': 'motor encoder B (MOTOR-IR 4)',
                    'RB4': 'motor encoder A (MOTOR-IR 3)', 'RB5': 'axis encoder B (AXIS-IR 4)'}
 EXPECT = {   # test point (name) -> what to expect
-    '12V': '12 V after the switch and L1 (D12V)', '5V': '4.9-5.1 V', 'GND': 'ground', 'TxRxD': 'data line: about 5 V at rest',
+    '12V': '12 V after the switch and L1 (D12V)', '5V': '4.9-5.1 V (after J13; with J13 cut, measure at U1/C3)', 'GND': 'ground', 'TxRxD': 'data line: about 5 V at rest',
     'RX': 'PIC pin 18: same as TxRxD (through 100 kΩ)', 'TX': 'PIC pin 17: 5 V at rest, pulses while replying',
     'MCLR': 'about 4.7 V (0 V = PIC held in reset)', 'EN': 'RC0: 5 V when the motor is enabled', 'PWM-A': 'RC2: PWM 19.5 kHz (direction A)',
     'PWM-B': 'RC1: PWM 19.5 kHz (direction B)', 'VMOT': '12 V at the L293 (after J14, F8, L2)',
@@ -21,7 +21,7 @@ EXPECT = {   # test point (name) -> what to expect
 }
 LED_ROLES = {
     'D18': '12 V from this board\'s DC jack (before the switch); stays off on a board powered through RJ45',
-    'D10': 'regulator output', 'D11': 'blinks when the data line is pulled low (talking to the hand controller)',
+    'D10': 'main 5 V rail (after J13; off when J13 is cut for a regulator test)', 'D11': 'blinks when the data line is pulled low (talking to the hand controller)',
     'D12': 'signal from the PIC (the firmware toggles it)', 'D21': 'motor 12 V (after J14, F8)',
     'D22': '12 V to the hand controller and the other board (after J15, before F2 and F3: stays lit when they trip)',
     'D23': 'PIC 5 V (after J17, F4)',

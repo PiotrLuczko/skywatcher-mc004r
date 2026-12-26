@@ -124,7 +124,7 @@ not finish (the `PWRW` and `REACH` variables in `board_smd.py`).
   direction (open 0x98, JP1 0x99, JP2 0x9A, JP3 0x9B). On both original boards of this telescope the jumpers are open.
   If an axis turns the wrong way or goto misses, try JP2 on both boards (that was the case on another Flextube 300P
   from the forum).
-- **ICSP J6** in PICkit order (1 MCLR … 6 free); the original ICD2 has the reverse numbering. **UART J7**, 16 test
+- **ICSP J6** in PICkit order (1 MCLR … 6 free); the original ICD2 has the reverse numbering. **UART J7**, 17 test
   points, 14 LEDs, power jumpers.
 - The unused inputs RB0, RB1 and the PGC/PGD lines are pulled to ground through 100 kΩ (on the original they float).
 - **Fallbacks** JP4, JP5 + D3, JP6, R89 + TP17: see "Fallbacks" below.
@@ -192,13 +192,13 @@ swap)** and the ferrite beads (−25…85 °C). A conformal coating after assemb
 (through-hole parts: centre of the pads), PDF assembly drawings (top and bottom, all references and polarity),
 `ASSEMBLY_NOTES.txt`, `ORDER.md`, `MC004d.hex`, `preview/`. Origin: the bottom left corner of the board. What to upload
 where: `mc004r/orders/UPLOAD_GUIDE.md`.
-PCBWay fits **everything**, including the jacks J2, J4, J5 and the UART header J7 (these four lines have no LCSC
+PCBWay fits **everything**, including the jacks J2, J4, J5 and the headers J7, J9 (on SMD these five lines have no LCSC
 number and are bought by manufacturer part number; do not accept substitute jacks without checking the height and the
 pin spacing). What PCBWay buys for a part but does not solder as a part of its own has its own BOM line with the
 designators of the parts that need it: the J9 jumper shunt on both boards, on THT also the IC sockets and the 5 A blade
 fuse; `check_bom.py` checks that each one is there. `ASSEMBLY_NOTES.txt` is short (about 15 lines) on purpose, so
 the factory reads it to the end. `ORDER.md` has a "Before you order" checklist.
-J6/J7 on SMD: Amphenol 95293-401A06LF / -401A04LF SMD headers (footprint `…SMD_Pin1Right`, matching the
+J6/J7/J9 on SMD: Amphenol 95293-401A06LF / -401A04LF / -401A03LF SMD headers (footprint `…SMD_Pin1Right`, matching the
 manufacturer drawing). THT: PCBWay solders the IC sockets and inserts the chips; the parts whose numbers could not be
 confirmed (`NOT_CHECKED_THT` in `part_numbers.py`) are listed in its `ORDER.md`. The JLCPCB packages were retired on
 2026-11-26.

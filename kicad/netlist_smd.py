@@ -75,6 +75,8 @@ def convert():
         elif q['lib'] in ('Device:D', 'Device:D_Schottky'):
             q['fp'] = 'Diode_SMD:D_SOD-123'
         q['value'] = VALUE.get(q['ref'], BY_VALUE.get(q['value'], q['value']))
+        if q['ref'] == 'C3':                       # ceramic MLCC 1206 (unpolarized), unlike the THT electrolytic
+            q['lib'] = 'Device:C'
         if q['ref'] in ('Q1', 'Q2'):               # 2N7002: 1 G, 2 S, 3 D
             q['lib'], q['value'], q['fp'] = 'Transistor_FET:2N7002', '2N7002', 'Package_TO_SOT_SMD:SOT-23'
             q['pins'] = {'1': p['pins']['2'], '2': p['pins']['1'], '3': p['pins']['3']}

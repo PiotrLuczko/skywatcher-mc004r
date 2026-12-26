@@ -102,7 +102,7 @@ const PART_MODELS = [
   [/^L\d+$/, ({ pins, value }) => [new Resistor(pins[1], pins[2], modelFor(FERRITE_OHMS, value))]],
   [/^F\d+$/, ({ pins, value }) => [new Resistor(pins[1], pins[2], modelFor(FUSE_MODELS, value).ohms)]],
   [/^D\d+$/, ({ pins, value }) => [new Diode(pins[2], pins[1], diodeModel(value))]],
-  [/^(J9|J1[3-7]|JP\d+)$/, jumperElements],
+  [/^(J[89]|J1[3-7]|JP\d+)$/, jumperElements],
   [/^U1$/, ({ pins }) => [new LinearRegulator({ input: pins[1], ground: pins[2], output: pins[3] })]],
   [/^U5$/, picElements],
   [/^U6$/, bridgeElements],

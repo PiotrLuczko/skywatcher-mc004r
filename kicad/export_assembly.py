@@ -93,7 +93,8 @@ def build(variant):
     (dest / 'preview').mkdir()
     for png in (pcb.parent / 'render').glob('*.png'):
         shutil.copy(png, dest / 'preview')
-    shutil.copy(HEX, dest)
+    if HEX.exists():
+        shutil.copy(HEX, dest)
     order = BoardOrder(size=outline_size(b), unique_parts=len(merge_rows(rows, 4, (1, 2, 3, 4, 5, 6))),
                        smd_parts=n_smd, tht_parts=n_tht)
     (dest / 'ASSEMBLY_NOTES.txt').write_text(assembly_notes(variant.key, order))

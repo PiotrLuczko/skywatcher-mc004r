@@ -1,14 +1,14 @@
 # PCBWay order: MC004-R SMD, 4 layers (full assembly)
 
 PCBWay buys all parts in the BOM (by manufacturer part number) and solders **everything**, including the jacks J2, J4, J5
-and the UART header J7. On arrival only programming the PIC and checking jumper J9 remain (pins 1-2 = ALT, 2-3 or none = AZ).
+and the headers J7, J9. On arrival only programming the PIC and checking jumper J9 remain (pins 1-2 = ALT, 2-3 or none = AZ).
 
 ## Files
 | File | Where to upload |
 |---|---|
-| `mc004r_smd4_gerber.zip` | PCB: „Upload Gerber File” |
-| `mc004r_smd4_BOM.csv` | Assembly: „BOM file” |
-| `mc004r_smd4_CPL.csv` | Assembly: „Centroid / Pick&Place file” |
+| `mc004r_smd4_gerber.zip` | PCB: "Upload Gerber File" |
+| `mc004r_smd4_BOM.csv` | Assembly: "BOM file" |
+| `mc004r_smd4_CPL.csv` | Assembly: "Centroid / Pick&Place file" |
 | `mc004r_smd4_assembly_top.pdf`, `mc004r_smd4_assembly_bottom.pdf` | Assembly: attach as the assembly drawing (or email it to the order contact) |
 | `ASSEMBLY_NOTES.txt` | Assembly: the "Notes / Remarks" field (paste the text) |
 | `preview/` | 3D renders, for viewing only (do not upload) |
@@ -53,7 +53,7 @@ Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).
 - PCBWay checks the files and the BOM (1-2 days) and may propose substitutes. Resistors, capacitors, LEDs, ferrites:
   accept. ICs, U1, diodes, fuses, connectors, jacks: send me the proposal before accepting.
 - If they ask about the rotation/polarity of a part: the assembly drawing (PDF) applies, not the silkscreen.
-- The jacks J2, J4, J5 and the header J7 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept
+- The jacks J2, J4, J5 and the headers J7, J9 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept
   substitute jacks without checking the drawing (height, pin spacing). I have not checked the availability of these parts.
 - Before the first power-up check the finished board with a meter: the DC jack centre pin = plus, no short
   12 V–GND, and which RJ12/RJ45 contacts are 12 V and GND (compare with the original board), before plugging in the hand controller.

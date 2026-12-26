@@ -8,7 +8,7 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 | Point | Side | X | Y | Signal: what to expect |
 |---|---|---|---|---|
 | TP1 | top | 11.6 | 24.4 | **12V** (net `D12V`): 12 V after the switch and L1 (D12V) |
-| TP2 | top | 2.1 | 11.3 | **5V** (net `VCC`): 4.9-5.1 V |
+| TP2 | top | 2.1 | 11.3 | **5V** (net `VCC`): 4.9-5.1 V (after J13; with J13 cut, measure at U1/C3) |
 | TP3 | top | 14.1 | 24.4 | **GND** (net `GND`): ground |
 | TP4 | top | 40.1 | 47.9 | **GND** (net `GND`): ground |
 | TP5 | top | 55.6 | 15.3 | **TxRxD** (net `TXRX_BUS`): data line: about 5 V at rest |
@@ -29,7 +29,7 @@ Generated file (`python3 bringup_map.py`). X, Y coordinates in mm from the botto
 
 | Part | Side | X | Y | Description |
 |---|---|---|---|---|
-| D10 | top | 19.6 | 27.9 | 5V: regulator output |
+| D10 | top | 19.6 | 27.9 | 5V: main 5 V rail (after J13; off when J13 is cut for a regulator test) |
 | D11 | top | 59.0 | 17.9 | COM: blinks when the data line is pulled low (talking to the hand controller) |
 | D12 | top | 43.5 | 48.4 | RC4: signal from the PIC (the firmware toggles it) |
 | D18 | top | 20.6 | 13.3 | IN: 12 V from this board's DC jack (before the switch); stays off on a board powered through RJ45 |

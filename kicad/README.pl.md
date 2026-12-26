@@ -122,7 +122,7 @@ pracy (zmienne `PWRW` i `REACH` w `board_smd.py`).
   Firmware (0x1185) wybiera nimi model montażu: przełożenia, impulsy na obrót i kierunek silnika (rozwarte 0x98,
   JP1 0x99, JP2 0x9A, JP3 0x9B). Na obu oryginalnych płytkach tego teleskopu zworki są rozwarte. Jeśli oś kręci się
   w złą stronę albo goto chybia, warto spróbować JP2 na obu płytkach (tak było w innym Flextube 300P z forum).
-- **ICSP J6** w kolejności PICkit (1 MCLR … 6 wolny); oryginalne ICD2 ma numerację odwrotną. **UART J7**, 16 punktów
+- **ICSP J6** w kolejności PICkit (1 MCLR … 6 wolny); oryginalne ICD2 ma numerację odwrotną. **UART J7**, 17 punktów
   testowych, 14 diod LED, zworki zasilania.
 - Nieużywane wejścia RB0, RB1 i linie PGC/PGD ściągnięte do masy przez 100 kΩ (w oryginale „wiszą”).
 - **Zabezpieczenia awaryjne** JP4, JP5 + D3, JP6, R89 + TP17: patrz „Zabezpieczenia awaryjne” niżej.
@@ -189,13 +189,13 @@ ST L293DD ma 0…70 °C)**. Na płytce THT: **U6 ST L293D (0…70 °C, w podstaw
 `mc004r/orders/pcbway/smd_4layer/` (SMD) i `mc004r/orders/pcbway/tht_2layer/` (THT), w każdym: Gerber, BOM (części producenta + LCSC jako preferowany dostawca), CPL
 (przewlekane: środek pól), rysunki montażowe PDF (wierzch i spód, wszystkie oznaczenia i biegunowość),
 `ASSEMBLY_NOTES.txt`, `ORDER.md`, `MC004d.hex`, `preview/`. Punkt zerowy: lewy dolny róg płytki.
-PCBWay montuje **wszystko**, także gniazda J2, J4, J5 i listwę UART J7 (te cztery pozycje bez numeru LCSC, kupowane
+PCBWay montuje **wszystko**, także gniazda J2, J4, J5 i listwy J7, J9 (na SMD te pięć pozycji bez numeru LCSC, kupowane
 wg numeru producenta; zamienników gniazd nie akceptować bez sprawdzenia wysokości i rozstawu nóżek).
 To, co PCBWay kupuje do części, ale nie lutuje jako osobnej części, ma własną pozycję w BOM z oznaczeniami części,
 które tego potrzebują: zworka J9 na obu płytkach, na THT także podstawki układów i bezpiecznik samochodowy 5 A;
 `check_bom.py` sprawdza, czy każda jest. `ASSEMBLY_NOTES.txt` jest celowo krótki (ok. 15 linii), żeby fabryka
 przeczytała go do końca. `ORDER.md` ma listę „Before you order” (przed zamówieniem).
-J6/J7 na SMD: listwy SMD Amphenol 95293-401A06LF / -401A04LF (footprint `…SMD_Pin1Right`, zgodny z rysunkiem
+J6/J7/J9 na SMD: listwy SMD Amphenol 95293-401A06LF / -401A04LF / -401A03LF (footprint `…SMD_Pin1Right`, zgodny z rysunkiem
 producenta). THT: PCBWay lutuje podstawki i wkłada układy; części, których numerów nie udało się potwierdzić
 (`NOT_CHECKED_THT` w `part_numbers.py`), wypisuje jej `ORDER.md`. Paczki JLCPCB wycofane 2026-11-26.
 Co gdzie wgrać: `mc004r/orders/UPLOAD_GUIDE.md`.

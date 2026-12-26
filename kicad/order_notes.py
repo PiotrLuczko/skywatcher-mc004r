@@ -104,9 +104,9 @@ ORDER_GUIDE = """# PCBWay order: MC004-R {title} (full assembly)
 ## Files
 | File | Where to upload |
 |---|---|
-| `{project}_gerber.zip` | PCB: „Upload Gerber File” |
-| `{project}_BOM.csv` | Assembly: „BOM file” |
-| `{project}_CPL.csv` | Assembly: „Centroid / Pick&Place file” |
+| `{project}_gerber.zip` | PCB: "Upload Gerber File" |
+| `{project}_BOM.csv` | Assembly: "BOM file" |
+| `{project}_CPL.csv` | Assembly: "Centroid / Pick&Place file" |
 | `{project}_assembly_top.pdf`, `{project}_assembly_bottom.pdf` | Assembly: attach as the assembly drawing (or email it to the order contact) |
 | `ASSEMBLY_NOTES.txt` | Assembly: the "Notes / Remarks" field (paste the text) |
 | `preview/` | 3D renders, for viewing only (do not upload) |
@@ -159,7 +159,7 @@ ORDER_GUIDE = """# PCBWay order: MC004-R {title} (full assembly)
 GUIDE_SMD = BoardGuide(
     title='SMD, 4 layers',
     summary="""PCBWay buys all parts in the BOM (by manufacturer part number) and solders **everything**, including the jacks J2, J4, J5
-and the UART header J7. On arrival only programming the PIC and checking jumper J9 remain (pins 1-2 = ALT, 2-3 or none = AZ).""",
+and the headers J7, J9. On arrival only programming the PIC and checking jumper J9 remain (pins 1-2 = ALT, 2-3 or none = AZ).""",
     sides='**Both sides**',
     board_parameters="""Layers **4**, {size}, FR-4, **1.6 mm**, Surface finish **ENIG** (fine SOIC pins),
 Copper: **outer 1 oz, inner 1 oz** (the inner layers carry 12 V at up to 2 A; the default 0.5 oz is too little),
@@ -173,7 +173,7 @@ Solder mask green, Silkscreen white, Quantity 5 (PCB) / 2 (Assembly).""",
   J4: On-Shore **PJ012-6P6CX** RJ12 vertical; J5: On-Shore **PJ012-8P8CX** RJ45 vertical, both 16.4 mm high; 17.0 mm was
   measured on the original). **Measure with a caliper on the original board the height of the DC jack above the laminate**
   (13.2 mm in the design) and the pin diameter (2.0 or 2.1 mm), and the mounting hole spacing (55.9 x 45.6 mm in the design).""",
-    sourcing="""- The jacks J2, J4, J5 and the header J7 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept
+    sourcing="""- The jacks J2, J4, J5 and the headers J7, J9 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept
   substitute jacks without checking the drawing (height, pin spacing). I have not checked the availability of these parts.""",
     mount_jumpers='JP1-JP3 stay open (as on the original boards; they select the mount model).',
 )
@@ -199,7 +199,7 @@ the DC jack J2 (-25..70 C) and the RJ12 jack J4 (-25..90 C).
   mounting holes, jacks, JST connectors.
 - **Measure with a caliper on the original board the height of the DC jack above the laminate** (13.2 mm in the design)
   and the pin diameter (2.0 or 2.1 mm); the jacks are the same as on the SMD board.""",
-    sourcing="""- The jacks J2, J4, J5 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept substitute jacks
+    sourcing="""- The jacks J2, J4, J5 (and C1 plus the unconfirmed parts listed above) have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept substitute jacks
   without checking the drawing (height, pin spacing). I have not checked the availability of these parts.""",
     mount_jumpers='J8 (P4) stays without shunts (as on the original boards; it selects the mount model).',
 )

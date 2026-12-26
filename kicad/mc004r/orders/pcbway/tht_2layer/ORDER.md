@@ -7,9 +7,9 @@ into sockets, so you can swap them yourself. On arrival only programming the PIC
 ## Files
 | File | Where to upload |
 |---|---|
-| `mc004r_tht_gerber.zip` | PCB: „Upload Gerber File” |
-| `mc004r_tht_BOM.csv` | Assembly: „BOM file” |
-| `mc004r_tht_CPL.csv` | Assembly: „Centroid / Pick&Place file” |
+| `mc004r_tht_gerber.zip` | PCB: "Upload Gerber File" |
+| `mc004r_tht_BOM.csv` | Assembly: "BOM file" |
+| `mc004r_tht_CPL.csv` | Assembly: "Centroid / Pick&Place file" |
 | `mc004r_tht_assembly_top.pdf`, `mc004r_tht_assembly_bottom.pdf` | Assembly: attach as the assembly drawing (or email it to the order contact) |
 | `ASSEMBLY_NOTES.txt` | Assembly: the "Notes / Remarks" field (paste the text) |
 | `preview/` | 3D renders, for viewing only (do not upload) |
@@ -67,7 +67,7 @@ the DC jack J2 (-25..70 C) and the RJ12 jack J4 (-25..90 C).
 - PCBWay checks the files and the BOM (1-2 days) and may propose substitutes. Resistors, capacitors, LEDs, ferrites:
   accept. ICs, U1, diodes, fuses, connectors, jacks: send me the proposal before accepting.
 - If they ask about the rotation/polarity of a part: the assembly drawing (PDF) applies, not the silkscreen.
-- The jacks J2, J4, J5 have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept substitute jacks
+- The jacks J2, J4, J5 (and C1 plus the unconfirmed parts listed above) have no LCSC numbers (PCBWay buys them e.g. from Digi-Key / Mouser); do not accept substitute jacks
   without checking the drawing (height, pin spacing). I have not checked the availability of these parts.
 - Before the first power-up check the finished board with a meter: the DC jack centre pin = plus, no short
   12 V–GND, and which RJ12/RJ45 contacts are 12 V and GND (compare with the original board), before plugging in the hand controller.
