@@ -4,7 +4,6 @@
 forum-stargazerslounge-351363/
 node_modules/
 __pycache__/
-docs/superpowers/
 
 # Original photos with their metadata, kept out of the public repository
 photos/*.zip
